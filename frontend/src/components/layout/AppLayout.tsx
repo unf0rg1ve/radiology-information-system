@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { Layout, Button, Avatar, Dropdown, Badge, Typography } from 'antd';
+import { Layout, Button, Avatar, Dropdown, Badge, Typography, notification } from 'antd';
 import dayjs from 'dayjs';
 import 'dayjs/locale/kk';
 import 'dayjs/locale/ru';
@@ -25,6 +25,7 @@ import {
   FileAddOutlined,
   WarningOutlined,
   ExperimentOutlined as LabOutlined,
+  FolderOutlined,
 } from '@ant-design/icons';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -47,7 +48,7 @@ const ROLE_MENU_MAP: Record<string, string[]> = {
   RADIOLOGIST: ['/reports', '/worklist'],
   HEAD: ['/dashboard', '/reports', '/worklist', '/references'],
   REFERRER: ['/patients', '/orders', '/reports'],
-  ADMIN: ['/dashboard', '/patients', '/orders', '/schedule', '/worklist', '/reports', '/references', '/admin'],
+  ADMIN: ['/dashboard', '/patients', '/orders', '/schedule', '/worklist', '/reports', '/references', '/archive', '/admin'],
 };
 
 export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
@@ -92,6 +93,12 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
     if (msg.type === 'cito_notification') {
       fetchCitoCount();
       fetchNotifications(true);
+      notification.error({
+        message: 'CITO: критическая находка',
+        description: 'Получено срочное заключение. Откройте раздел заключений и проверьте уведомления.',
+        placement: 'topRight',
+        duration: 0,
+      });
     }
   });
 
@@ -115,6 +122,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
     { key: '/worklist', icon: <ExperimentOutlined />, label: t('nav.worklist') },
     { key: '/reports', icon: <MedicineBoxOutlined />, label: t('nav.reports'), badge: citoCount },
     { key: '/references', icon: <BookOutlined />, label: t('nav.references') },
+    { key: '/archive', icon: <FolderOutlined />, label: t('nav.archive') },
     { key: '/admin', icon: <SettingOutlined />, label: t('nav.admin') },
   ];
 

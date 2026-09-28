@@ -147,6 +147,31 @@ export const dicomApi = {
     }),
 };
 
+export const archiveApi = {
+  run: () => apiClient.post('/archive/run'),
+  list: (params?: { page?: number; limit?: number }) =>
+    apiClient.get('/archive/patients', { params }),
+  get: (patientId: string) => apiClient.get(`/archive/patients/${patientId}`),
+  restore: (patientId: string) => apiClient.post(`/archive/patients/${patientId}/restore`),
+};
+
+export const aiApi = {
+  draft: (data: { clinical_notes?: string; modality?: string; body_part?: string; template_id?: string }) =>
+    apiClient.post('/ai/draft', data),
+  icd10: (data: { conclusion_text: string }) =>
+    apiClient.post('/ai/icd10', data),
+  review: (data: { description_text: string; conclusion_text: string; structured_fields: Record<string, unknown>; template_id?: string }) =>
+    apiClient.post('/ai/review', data),
+  patientSummary: (patientId: string) => apiClient.get(`/ai/patients/${patientId}/summary`),
+  search: (data: { query: string; patient_id?: string; limit?: number }) => apiClient.post('/ai/search', data),
+  providers: () => apiClient.get('/ai/providers'),
+  audit: () => apiClient.get('/ai/audit'),
+  saveProvider: (data: any) => apiClient.post('/ai/providers', data),
+  deleteProvider: (id: string) => apiClient.delete(`/ai/providers/${id}`),
+  testProvider: (id: string) => apiClient.post(`/ai/providers/${id}/test`),
+  health: () => apiClient.get('/ai/health'),
+};
+
 export const notificationsApi = {
   cito: () => apiClient.get('/notifications/cito'),
   list: () => apiClient.get('/notifications/list'),

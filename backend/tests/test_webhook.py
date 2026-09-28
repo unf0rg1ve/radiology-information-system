@@ -63,6 +63,9 @@ class TestUnmatchedStudy:
         """Unmatched webhook payload creates UnmatchedStudy record in DB."""
         from app.api import webhook
         monkeypatch.setattr(webhook.settings, 'WEBHOOK_SECRET', 'test-secret')
+        async def resolve_study_id(uid):
+            return "orthanc-study-unmatched"
+        monkeypatch.setattr(webhook.orthanc_adapter, "resolve_orthanc_study_id", resolve_study_id)
 
         payload = {
             "study_instance_uid": "1.2.826.0.1.3680043.9.7433.unmatched",
@@ -101,6 +104,9 @@ class TestUnmatchedStudy:
         """Repeated webhook with same study_instance_uid updates raw_payload, not duplicate."""
         from app.api import webhook
         monkeypatch.setattr(webhook.settings, 'WEBHOOK_SECRET', 'test-secret')
+        async def resolve_study_id(uid):
+            return "orthanc-study-existing"
+        monkeypatch.setattr(webhook.orthanc_adapter, "resolve_orthanc_study_id", resolve_study_id)
         from app.models.unmatched_study import UnmatchedStudy
 
         uid = "1.2.826.0.1.3680043.9.7433.dup-test"
@@ -141,3 +147,60 @@ class TestUnmatchedStudy:
         updated = records[0]
         assert updated.accession_number == "FIRST-AN"  # untouched on upsert
         assert updated.raw_payload["accession_number"] == "SECOND-AN"  # raw_payload updated
+
+    @pytest.mark.asyncio
+    async def test_matched_webhook_stores_study_id_not_instance_id(self, monkeypatch, client, test_db):
+        from datetime import date
+        from app.api import webhook
+        from app.models.order import Order, OrderStatus
+        from app.models.patient import Patient
+        from app.models.service import Service
+        from app.models.study import Study
+
+        monkeypatch.setattr(webhook.settings, "WEBHOOK_SECRET", "test-secret")
+        async def resolve_study_id(uid):
+            assert uid == "1.2.3.4.5.matched"
+            return "orthanc-parent-study-id"
+        monkeypatch.setattr(webhook.orthanc_adapter, "resolve_orthanc_study_id", resolve_study_id)
+
+        patient = Patient(
+            iin="900101300015",
+            last_name="Webhook",
+            first_name="Patient",
+            birth_date=date(1990, 1, 1),
+            gender="M",
+        )
+        service = Service(
+            code_gombp="WH-MATCH-01",
+            name_ru="КТ",
+            modality="CT",
+            duration_min=20,
+            valid_from=date(2020, 1, 1),
+        )
+        test_db.add_all([patient, service])
+        await test_db.flush()
+        order = Order(
+            accession_number="WH-MATCH-001",
+            patient_id=patient.id,
+            service_id=service.id,
+            modality="CT",
+            status=OrderStatus.SCHEDULED,
+        )
+        test_db.add(order)
+        await test_db.flush()
+
+        response = await client.post(
+            "/api/webhook/orthanc/stored",
+            json={
+                "study_instance_uid": "1.2.3.4.5.matched",
+                "accession_number": "WH-MATCH-001",
+                "orthanc_instance_id": "orthanc-instance-id",
+            },
+            headers={"X-Webhook-Secret": "test-secret"},
+        )
+
+        assert response.status_code == 200, response.text
+        study = (await test_db.execute(select(Study).where(Study.order_id == order.id))).scalar_one()
+        assert study.study_instance_uid == "1.2.3.4.5.matched"
+        assert study.orthanc_study_id == "orthanc-parent-study-id"
+        assert study.orthanc_study_id != "orthanc-instance-id"

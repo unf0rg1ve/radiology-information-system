@@ -9,6 +9,8 @@ from app.models.device import Device
 from app.models.order import Order, OrderStatus
 from app.models.patient import Patient
 from app.models.service import Service
+from app.models.device_downtime import DeviceDowntime
+from app.models.study import Study
 from app.core.utils import utc_now
 
 
@@ -163,6 +165,75 @@ async def test_registrar_cannot_create_appointment_in_past(client, test_db, test
 
     assert response.status_code == 422
     assert "прошедшее" in response.json()["detail"]
+
+
+@pytest.mark.asyncio
+async def test_appointment_overlapping_device_downtime_is_rejected(client, test_db, test_registrar, monkeypatch):
+    from app.api import schedule as schedule_module
+    from app.auth import jwt as jwt_module
+
+    async def unexpected_publish(**kwargs):
+        raise AssertionError("MWL must not be published for an unavailable device slot")
+
+    monkeypatch.setattr(jwt_module.settings, "SECRET_KEY", "test-secret-key-for-jwt")
+    monkeypatch.setattr(schedule_module.orthanc_adapter, "publish_mwl", unexpected_publish)
+
+    service = Service(
+        code_gombp="SCH-DOWN-01",
+        name_ru="КТ простой",
+        modality="CT",
+        duration_min=30,
+        valid_from=date(2020, 1, 1),
+    )
+    patient = Patient(
+        iin="900101300014",
+        last_name="Пациент",
+        first_name="Простой",
+        birth_date=date(1990, 1, 1),
+        gender="M",
+    )
+    device = Device(name="CT-DOWN", modality_type="CT", ae_title="CT_DOWN_1", status="ACTIVE")
+    test_db.add_all([service, patient, device])
+    await test_db.flush()
+    order = Order(
+        accession_number="SCH-DOWN-001",
+        patient_id=patient.id,
+        service_id=service.id,
+        modality="CT",
+        status=OrderStatus.NEW,
+        created_by=test_registrar.id,
+    )
+    test_db.add(order)
+    await test_db.flush()
+
+    slot_start = (utc_now() + timedelta(days=2)).replace(hour=9, minute=0, second=0, microsecond=0)
+    test_db.add(DeviceDowntime(
+        device_id=device.id,
+        starts_at=slot_start + timedelta(minutes=10),
+        ends_at=slot_start + timedelta(minutes=40),
+        reason="Плановое обслуживание",
+    ))
+    await test_db.flush()
+
+    token = create_access_token(
+        str(test_registrar.id), test_registrar.login, test_registrar.role,
+        test_registrar.first_name, test_registrar.last_name,
+    )
+    response = await client.post(
+        "/api/schedule/appointments",
+        json={
+            "order_id": str(order.id),
+            "device_id": str(device.id),
+            "slot_start": slot_start.isoformat(),
+            "slot_end": (slot_start + timedelta(minutes=30)).isoformat(),
+        },
+        headers={"Authorization": f"Bearer {token}"},
+    )
+
+    assert response.status_code == 409
+    assert "простоя" in response.json()["detail"]
+    assert (await test_db.execute(select(Appointment).where(Appointment.order_id == order.id))).scalar_one_or_none() is None
+    assert (await test_db.execute(select(Study).where(Study.order_id == order.id))).scalar_one_or_none() is None
 
 
 @pytest.mark.asyncio

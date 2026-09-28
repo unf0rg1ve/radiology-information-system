@@ -25,6 +25,8 @@ class Report(Base):
     signed_at = Column(DateTime(timezone=True))
     content_hash = Column(String(64))
     issued_at = Column(DateTime(timezone=True))
+    archived = Column(Boolean, default=False, index=True)
+    archived_at = Column(DateTime(timezone=True), nullable=True)
     created_at = Column(DateTime(timezone=True), default=utc_now)
     updated_at = Column(DateTime(timezone=True), default=utc_now, onupdate=utc_now)
 

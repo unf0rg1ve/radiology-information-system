@@ -18,6 +18,7 @@ from app.services.ws_manager import ws_manager
 from app.core.utils import utc_now
 from app.services.audit import json_safe
 from app.services.status_machine import validate_status_transition, InvalidStatusTransition
+from app.services.access_control import apply_order_scope
 
 router = APIRouter(prefix="/worklist", tags=["Worklist"])
 
@@ -135,6 +136,7 @@ async def get_worklist(
         else_=2,
     )
     query = select(Order).order_by(priority_order, Order.created_at.asc())
+    query = apply_order_scope(query, current_user)
 
     if status:
         query = query.where(Order.status == _parse_order_status(status))

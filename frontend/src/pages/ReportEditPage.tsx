@@ -1,16 +1,18 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
-  Alert, Button, Checkbox, Descriptions, Divider, Form, Input, InputNumber, message,
+  Alert, Button, Checkbox, Descriptions, Divider, Form, Input, InputNumber, message, Modal,
   Select, Space, Spin, Tag, Tooltip, Typography,
 } from 'antd';
 import {
   ArrowLeftOutlined, CheckCircleOutlined, EyeOutlined, FileDoneOutlined,
   SaveOutlined, SendOutlined, FullscreenOutlined, FullscreenExitOutlined,
+  ThunderboltOutlined,
 } from '@ant-design/icons';
-import { ordersApi, refsApi, reportsApi } from '../api/client';
+import { aiApi, ordersApi, refsApi, reportsApi } from '../api/client';
 import { useAuthStore } from '../stores/authStore';
 import { DicomViewer } from '../components/dicom/DicomViewer';
+import { DictationButton } from '../components/report/DictationButton';
 
 const { Title, Text } = Typography;
 const { TextArea } = Input;
@@ -46,6 +48,11 @@ export const ReportEditPage: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const [signing, setSigning] = useState(false);
   const [issuing, setIssuing] = useState(false);
+  const [aiGenerating, setAiGenerating] = useState(false);
+  const [aiReviewing, setAiReviewing] = useState(false);
+  const [aiIssues, setAiIssues] = useState<any[]>([]);
+  const [aiIcdSuggestions, setAiIcdSuggestions] = useState<any[]>([]);
+  const [dictationTarget, setDictationTarget] = useState<'description' | 'conclusion'>('description');
   const [viewerVisible, setViewerVisible] = useState(true);
   const { user } = useAuthStore();
   const isAdmin = user?.role === 'ADMIN';
@@ -194,6 +201,36 @@ export const ReportEditPage: React.FC = () => {
     if (readonly) return;
     setSigning(true);
     try {
+      const values = form.getFieldsValue(true);
+      setAiReviewing(true);
+      let reviewComments: any[] = [];
+      try {
+        const review = await aiApi.review({
+          description_text: values.description_text || '',
+          conclusion_text: values.conclusion_text || '',
+          structured_fields: values.structured_fields || {},
+          template_id: values.protocol_template_id || undefined,
+        });
+        reviewComments = review.data.comments || [];
+        setAiIssues(reviewComments);
+      } catch (error: any) {
+        const proceed = await new Promise<boolean>((resolve) => Modal.confirm({
+          title: 'ИИ-проверка недоступна',
+          content: 'Не удалось выполнить автоматическую проверку. Продолжить подписание без неё?',
+          okText: 'Продолжить без проверки', cancelText: 'Отмена', onOk: () => resolve(true), onCancel: () => resolve(false),
+        }));
+        if (!proceed) return;
+      } finally { setAiReviewing(false); }
+      if (reviewComments.length) {
+        const proceed = await new Promise<boolean>((resolve) => Modal.confirm({
+          title: `ИИ-проверка: замечаний ${reviewComments.length}`,
+          content: <div>{reviewComments.slice(0, 8).map((item: any, index: number) =>
+            <div key={index}><b>{item.section || 'Замечание'}:</b> {item.issue || 'Требует проверки'}</div>)}</div>,
+          okText: 'Всё равно подписать', cancelText: 'Вернуться к правкам', width: 640,
+          onOk: () => resolve(true), onCancel: () => resolve(false),
+        }));
+        if (!proceed) return;
+      }
       const draft = await saveDraft(true);
       const res = await reportsApi.sign(draft.id);
       setReport(res.data);
@@ -221,6 +258,32 @@ export const ReportEditPage: React.FC = () => {
     } finally {
       setIssuing(false);
     }
+  };
+
+  const generateAiDraft = async () => {
+    if (readonly || !orderInfo) return;
+    setAiGenerating(true);
+    try {
+      const res = await aiApi.draft({
+        clinical_notes: orderInfo.clinical_notes,
+        modality: orderInfo.modality,
+        body_part: orderInfo.body_part,
+        template_id: selectedTemplateId || undefined,
+      });
+      const { description_text, conclusion_text } = res.data;
+      if (description_text) form.setFieldValue('description_text', description_text);
+      if (conclusion_text) form.setFieldValue('conclusion_text', conclusion_text);
+      message.success('Черновик сгенерирован AI');
+    } catch (error: any) {
+      message.error(error.response?.data?.detail || 'AI сервис недоступен');
+    } finally {
+      setAiGenerating(false);
+    }
+  };
+
+  const handleTranscript = (text: string) => {
+    const current = form.getFieldValue(dictationTarget) || '';
+    form.setFieldValue(dictationTarget, current + (current ? ' ' : '') + text);
   };
 
   useEffect(() => {
@@ -409,6 +472,20 @@ export const ReportEditPage: React.FC = () => {
                 Отдельная вкладка
               </Button>
             </Tooltip>
+            <Select
+              value={dictationTarget}
+              onChange={setDictationTarget}
+              style={{ width: 160 }}
+              disabled={readonly}
+              options={[
+                { value: 'description', label: '→ Описание' },
+                { value: 'conclusion', label: '→ Заключение' },
+              ]}
+            />
+            <DictationButton
+              onTranscriptReady={handleTranscript}
+              disabled={readonly}
+            />
             {!isAdmin && (
               <>
                 <Button
@@ -423,7 +500,7 @@ export const ReportEditPage: React.FC = () => {
                   type="primary"
                   icon={<CheckCircleOutlined />}
                   onClick={signReport}
-                  loading={signing}
+                  loading={signing || aiReviewing}
                   disabled={readonly}
                 >
                   Подписать
@@ -510,6 +587,17 @@ export const ReportEditPage: React.FC = () => {
             >
               Вставить норму
             </Button>
+            <Button
+              block
+              icon={<ThunderboltOutlined />}
+              disabled={!orderInfo || readonly}
+              loading={aiGenerating}
+              onClick={generateAiDraft}
+              style={{ marginTop: 8 }}
+            >
+              AI Черновик
+              </Button>
+              <Text type="secondary" style={{ display: 'block', marginTop: 6, fontSize: 11 }}>ИИ-сгенерированный текст нужно проверить и отредактировать. Он не сохраняется и не подписывается автоматически.</Text>
             {report?.content_hash && (
               <>
                 <Divider />
@@ -539,6 +627,8 @@ export const ReportEditPage: React.FC = () => {
                 style={{ fontFamily: 'var(--font-main)', fontSize: 13 }}
               />
             </Form.Item>
+            {aiIssues.length > 0 && <Alert type="warning" showIcon message="Замечания ИИ — проверьте перед подписанием"
+              description={<div>{aiIssues.map((item, index) => <div key={index}><b>{item.section || 'Замечание'}:</b> {item.issue}</div>)}</div>} style={{ marginTop: 12 }} />}
           </section>
 
           <section className="report-editor-panel">
@@ -560,6 +650,21 @@ export const ReportEditPage: React.FC = () => {
                 filterOption={(input, option) => (option?.label ?? '').toLowerCase().includes(input.toLowerCase())}
               />
             </Form.Item>
+            <Button block loading={aiGenerating} disabled={readonly || !form.getFieldValue('conclusion_text')}
+              onClick={async () => {
+                setAiGenerating(true);
+                try { const response = await aiApi.icd10({ conclusion_text: form.getFieldValue('conclusion_text') || '' }); setAiIcdSuggestions(response.data.suggestions || []); }
+                catch (error: any) { message.error(error.response?.data?.detail || 'Не удалось подобрать коды'); }
+                finally { setAiGenerating(false); }
+              }}>Предложить коды МКБ-10 с помощью ИИ</Button>
+            {aiIcdSuggestions.length > 0 && <Alert type="info" showIcon message="Варианты ИИ — код выбирает врач"
+              description={<Space direction="vertical" style={{ width: '100%' }}>{aiIcdSuggestions.map((item: any) => <Space key={item.code} wrap>
+                <Tag>{item.code}</Tag><Text>{item.description}</Text><Text type="secondary">{item.rationale}</Text>
+                <Button size="small" disabled={readonly} onClick={() => {
+                  const current = form.getFieldValue('diagnosis_icd_codes') || [];
+                  if (!current.includes(item.code)) form.setFieldValue('diagnosis_icd_codes', [...current, item.code]);
+                }}>Выбрать</Button>
+              </Space>)}</Space>} style={{ marginTop: 12 }} />}
             <Form.Item name="critical_finding" valuePropName="checked">
               <Checkbox disabled={readonly}>Критическая находка</Checkbox>
             </Form.Item>

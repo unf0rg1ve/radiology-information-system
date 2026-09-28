@@ -25,6 +25,11 @@ class Settings(BaseSettings):
 
     WEBHOOK_SECRET: str = os.environ.get("WEBHOOK_SECRET", "")
 
+    ARCHIVE_PATH: str = os.environ.get("ARCHIVE_PATH", "/cold_data/archive")
+    OLLAMA_URL: str = os.environ.get("OLLAMA_URL", "http://ollama:11434")
+    # Fernet key for encrypting provider API keys in the database. Never use a model key here.
+    AI_ENCRYPTION_KEY: str = os.environ.get("AI_ENCRYPTION_KEY", "")
+
     DEFAULT_ORG_NAME: str = "Диагностический центр"
     DEFAULT_ORG_LICENSE: str = ""
 

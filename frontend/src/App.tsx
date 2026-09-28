@@ -12,6 +12,7 @@ import { ReferencesPage } from './pages/ReferencesPage';
 import { AdminPage } from './pages/AdminPage';
 import { DicomViewerPage } from './pages/DicomViewerPage';
 import { ReportEditPage } from './pages/ReportEditPage';
+import { ArchivePage } from './pages/ArchivePage';
 
 const ROLE_DEFAULT_ROUTE: Record<string, string> = {
   REGISTRAR: '/patients',
@@ -48,6 +49,7 @@ function App() {
         <Route path="/reports/:reportId/edit" element={<ReportEditPage />} />
         <Route path="/viewer/:orderId" element={<DicomViewerPage />} />
         <Route path="/references" element={<ReferencesPage />} />
+        <Route path="/archive" element={<ArchivePage />} />
         <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

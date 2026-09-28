@@ -12,6 +12,7 @@ from app.models.order import Order
 from app.models.audit_log import AuditLog
 from app.services.audit import json_safe
 from app.core.utils import utc_now
+from app.services.access_control import visible_patient_predicate
 
 router = APIRouter(prefix="/patients", tags=["Patients"])
 
@@ -43,6 +44,8 @@ async def list_patients(
     current_user: UserMe = Depends(any_authenticated),
 ):
     query = select(Patient)
+    if current_user.role == "REFERRER":
+        query = query.where(visible_patient_predicate(Patient.id, current_user, Patient.created_by))
 
     if search:
         search_lower = f"%{search.lower()}%"
@@ -59,6 +62,8 @@ async def list_patients(
         )
 
     count_query = select(func.count(Patient.id))
+    if current_user.role == "REFERRER":
+        count_query = count_query.where(visible_patient_predicate(Patient.id, current_user, Patient.created_by))
     if search:
         count_query = count_query.where(
             or_(
@@ -127,7 +132,10 @@ async def get_patient(
     db: AsyncSession = Depends(get_db),
     current_user: UserMe = Depends(any_authenticated),
 ):
-    result = await db.execute(select(Patient).where(Patient.id == patient_id))
+    query = select(Patient).where(Patient.id == patient_id)
+    if current_user.role == "REFERRER":
+        query = query.where(visible_patient_predicate(Patient.id, current_user, Patient.created_by))
+    result = await db.execute(query)
     patient = result.scalar_one_or_none()
     if not patient:
         raise HTTPException(status_code=404, detail="Пациент не найден")
@@ -143,7 +151,10 @@ async def get_patient_history(
     current_user: UserMe = Depends(any_authenticated),
 ):
     """История исследований пациента с фильтром по периоду (ТЗ F1.4)."""
-    result = await db.execute(select(Patient).where(Patient.id == patient_id))
+    patient_query = select(Patient).where(Patient.id == patient_id)
+    if current_user.role == "REFERRER":
+        patient_query = patient_query.where(visible_patient_predicate(Patient.id, current_user, Patient.created_by))
+    result = await db.execute(patient_query)
     patient = result.scalar_one_or_none()
     if not patient:
         raise HTTPException(status_code=404, detail="Пациент не найден")
@@ -153,6 +164,9 @@ async def get_patient_history(
         .where(Order.patient_id == patient_id)
         .order_by(Order.created_at.desc())
     )
+    if current_user.role == "REFERRER":
+        from app.services.access_control import apply_order_scope
+        query = apply_order_scope(query, current_user)
 
     if date_from:
         try:
@@ -260,7 +274,10 @@ async def update_patient(
     db: AsyncSession = Depends(get_db),
     current_user: UserMe = Depends(registrar_only),
 ):
-    result = await db.execute(select(Patient).where(Patient.id == patient_id))
+    patient_query = select(Patient).where(Patient.id == patient_id)
+    if current_user.role == "REFERRER":
+        patient_query = patient_query.where(visible_patient_predicate(Patient.id, current_user, Patient.created_by))
+    result = await db.execute(patient_query)
     patient = result.scalar_one_or_none()
     if not patient:
         raise HTTPException(status_code=404, detail="Пациент не найден")

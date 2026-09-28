@@ -20,8 +20,8 @@ echo [OK] Detected IP: %LOCAL_IP%
 echo.
 
 :: Write .env file for docker-compose
-echo HOST_IP=%LOCAL_IP%> .env
-echo [OK] Written .env: HOST_IP=%LOCAL_IP%
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$envPath='.env'; $lines=@(); if (Test-Path $envPath) { $lines=Get-Content $envPath | Where-Object { $_ -notmatch '^HOST_IP=' } }; $lines += 'HOST_IP=%LOCAL_IP%'; Set-Content -Path $envPath -Value $lines -Encoding ASCII"
+echo [OK] Updated .env: HOST_IP=%LOCAL_IP% (other settings preserved)
 echo.
 
 :: Kill old proxy if running

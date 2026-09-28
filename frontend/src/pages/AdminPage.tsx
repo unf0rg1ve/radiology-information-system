@@ -8,6 +8,7 @@ import {
 } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import { adminApi } from '../api/client';
+import { AIProviderSettings } from '../components/admin/AIProviderSettings';
 
 const { Title, Text } = Typography;
 
@@ -155,6 +156,11 @@ export const AdminPage: React.FC = () => {
           <Table dataSource={audit} columns={auditColumns} rowKey="id" size="small" pagination={{ pageSize: 50 }} />
         </Spin>
       ),
+    },
+    {
+      key: 'ai',
+      label: 'Настройки ИИ',
+      children: <AIProviderSettings />,
     },
   ];
 

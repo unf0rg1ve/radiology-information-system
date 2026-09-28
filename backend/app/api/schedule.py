@@ -4,7 +4,7 @@ from fastapi import APIRouter, HTTPException, Depends, Query
 from sqlalchemy import select, and_, func
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import get_db
-from app.auth.rbac import registrar_only, any_authenticated
+from app.auth.rbac import registrar_only, any_authenticated, head_only
 from app.schemas.auth import UserMe
 from app.models.appointment import Appointment
 from app.models.device import Device
@@ -15,6 +15,9 @@ from app.models.study import Study
 from app.services.dicom_uid import generate_study_instance_uid
 from app.schemas.schedule import AppointmentCreate, AppointmentUpdate
 from app.core.utils import utc_now
+from app.models.device_downtime import DeviceDowntime
+from app.schemas.device_downtime import DeviceDowntimeCreate, DeviceDowntimeResponse
+from app.services.access_control import can_view_order
 
 router = APIRouter(prefix="/schedule", tags=["Schedule"])
 
@@ -23,6 +26,96 @@ def _as_utc(dt: datetime) -> datetime:
     if dt.tzinfo is None:
         return dt.replace(tzinfo=timezone.utc)
     return dt.astimezone(timezone.utc)
+
+
+async def _check_device_downtime(
+    db: AsyncSession,
+    device_id: UUID,
+    starts_at: datetime,
+    ends_at: datetime,
+) -> None:
+    result = await db.execute(
+        select(DeviceDowntime.id).where(
+            DeviceDowntime.device_id == device_id,
+            DeviceDowntime.starts_at < ends_at,
+            DeviceDowntime.ends_at > starts_at,
+        ).limit(1)
+    )
+    if result.scalar_one_or_none():
+        raise HTTPException(status_code=409, detail="Выбранное время попадает в период простоя аппарата")
+
+
+@router.get("/devices/{device_id}/downtime", response_model=list[DeviceDowntimeResponse])
+async def list_device_downtime(
+    device_id: UUID,
+    date_from: date | None = Query(None),
+    date_to: date | None = Query(None),
+    db: AsyncSession = Depends(get_db),
+    current_user: UserMe = Depends(any_authenticated),
+):
+    device_result = await db.execute(select(Device.id).where(Device.id == device_id))
+    if device_result.scalar_one_or_none() is None:
+        raise HTTPException(status_code=404, detail="Аппарат не найден")
+    query = select(DeviceDowntime).where(DeviceDowntime.device_id == device_id)
+    if date_from:
+        query = query.where(DeviceDowntime.ends_at >= datetime.combine(date_from, time.min, tzinfo=timezone.utc))
+    if date_to:
+        query = query.where(DeviceDowntime.starts_at < datetime.combine(date_to + timedelta(days=1), time.min, tzinfo=timezone.utc))
+    rows = (await db.execute(query.order_by(DeviceDowntime.starts_at))).scalars().all()
+    return rows
+
+
+@router.post("/devices/{device_id}/downtime", status_code=201, response_model=DeviceDowntimeResponse)
+async def create_device_downtime(
+    device_id: UUID,
+    data: DeviceDowntimeCreate,
+    db: AsyncSession = Depends(get_db),
+    current_user: UserMe = Depends(head_only),
+):
+    device_result = await db.execute(select(Device).where(Device.id == device_id))
+    if device_result.scalar_one_or_none() is None:
+        raise HTTPException(status_code=404, detail="Аппарат не найден")
+    starts_at, ends_at = _as_utc(data.starts_at), _as_utc(data.ends_at)
+    if ends_at <= starts_at:
+        raise HTTPException(status_code=422, detail="Время окончания простоя должно быть позже времени начала")
+    overlapping_appointment = await db.execute(
+        select(Appointment.id).where(
+            Appointment.device_id == device_id,
+            Appointment.slot_start < ends_at,
+            Appointment.slot_end > starts_at,
+        ).limit(1)
+    )
+    if overlapping_appointment.scalar_one_or_none():
+        raise HTTPException(
+            status_code=409,
+            detail="В этот период уже есть записи. Перенесите или отмените их перед фиксацией простоя.",
+        )
+    downtime = DeviceDowntime(
+        device_id=device_id,
+        starts_at=starts_at,
+        ends_at=ends_at,
+        reason=data.reason,
+        created_by=current_user.id,
+    )
+    db.add(downtime)
+    await db.flush()
+    await db.refresh(downtime)
+    return downtime
+
+
+@router.delete("/downtime/{downtime_id}")
+async def delete_device_downtime(
+    downtime_id: UUID,
+    db: AsyncSession = Depends(get_db),
+    current_user: UserMe = Depends(head_only),
+):
+    result = await db.execute(select(DeviceDowntime).where(DeviceDowntime.id == downtime_id))
+    downtime = result.scalar_one_or_none()
+    if downtime is None:
+        raise HTTPException(status_code=404, detail="Период простоя не найден")
+    await db.delete(downtime)
+    await db.flush()
+    return {"status": "deleted"}
 
 
 @router.get("/slots")
@@ -51,6 +144,15 @@ async def get_slots(
         )
     )
     appointments = result.scalars().all()
+
+    downtime_result = await db.execute(
+        select(DeviceDowntime).where(
+            DeviceDowntime.device_id == device_id,
+            DeviceDowntime.starts_at < end_dt,
+            DeviceDowntime.ends_at > start_dt,
+        )
+    )
+    downtime_windows = downtime_result.scalars().all()
     
     # Generate time slots
     slots = []
@@ -65,19 +167,29 @@ async def get_slots(
             if appt.slot_start < slot_end and appt.slot_end > current:
                 occupied = appt
                 break
+        downtime = next(
+            (window for window in downtime_windows if window.starts_at < slot_end and window.ends_at > current),
+            None,
+        )
         
         slots.append({
             "start": current.isoformat(),
             "end": slot_end.isoformat(),
             "occupied": occupied is not None,
+            "downtime": {
+                "reason": downtime.reason,
+                "starts_at": downtime.starts_at.isoformat(),
+                "ends_at": downtime.ends_at.isoformat(),
+            } if downtime else None,
             "appointment": {
-                "id": str(occupied.id),
-                "order_id": str(occupied.order_id),
-                "accession_number": occupied.order.accession_number if occupied and occupied.order else None,
-                "order_status": occupied.order.status.value if occupied and occupied.order and occupied.order.status else None,
+                "is_visible": can_view_order(occupied.order, current_user) if occupied.order else False,
+                "id": str(occupied.id) if occupied.order and can_view_order(occupied.order, current_user) else None,
+                "order_id": str(occupied.order_id) if occupied.order and can_view_order(occupied.order, current_user) else None,
+                "accession_number": occupied.order.accession_number if occupied.order and can_view_order(occupied.order, current_user) else None,
+                "order_status": occupied.order.status.value if occupied.order and occupied.order.status and can_view_order(occupied.order, current_user) else None,
                 "slot_start": occupied.slot_start.isoformat(),
                 "slot_end": occupied.slot_end.isoformat(),
-                "patient_name": occupied.order.patient.last_name + " " + occupied.order.patient.first_name if occupied and occupied.order and occupied.order.patient else None,
+                "patient_name": occupied.order.patient.last_name + " " + occupied.order.patient.first_name if occupied.order and occupied.order.patient and can_view_order(occupied.order, current_user) else None,
             } if occupied else None,
         })
         current = slot_end
@@ -101,6 +213,8 @@ async def create_appointment(
     order_result = await db.execute(select(Order).where(Order.id == data.order_id))
     order = order_result.scalar_one_or_none()
     if not order:
+        raise HTTPException(status_code=404, detail="Направление не найдено")
+    if not can_view_order(order, current_user):
         raise HTTPException(status_code=404, detail="Направление не найдено")
     if slot_start < utc_now():
         raise HTTPException(status_code=422, detail="Нельзя записать пациента на прошедшее время")
@@ -129,6 +243,7 @@ async def create_appointment(
     service = service_result.scalar_one_or_none()
     duration_min = service.duration_min if service and service.duration_min else 30
     actual_slot_end = slot_start + timedelta(minutes=duration_min)
+    await _check_device_downtime(db, data.device_id, slot_start, actual_slot_end)
 
     # Check for double booking using actual duration
     result = await db.execute(
@@ -217,6 +332,8 @@ async def cancel_appointment(
     appointment = result.scalar_one_or_none()
     if not appointment:
         raise HTTPException(status_code=404, detail="Запись не найдена")
+    if appointment.order and not can_view_order(appointment.order, current_user):
+        raise HTTPException(status_code=404, detail="Запись не найдена")
     
     # Update order status back to NEW
     order_result = await db.execute(select(Order).where(Order.id == appointment.order_id))
@@ -243,8 +360,13 @@ async def update_appointment(
     appointment = result.scalar_one_or_none()
     if not appointment:
         raise HTTPException(status_code=404, detail="Запись не найдена")
+    if appointment.order and not can_view_order(appointment.order, current_user):
+        raise HTTPException(status_code=404, detail="Запись не найдена")
     if slot_start < utc_now():
         raise HTTPException(status_code=422, detail="Нельзя перенести запись на прошедшее время")
+    if slot_end <= slot_start:
+        raise HTTPException(status_code=422, detail="Время окончания записи должно быть позже времени начала")
+    await _check_device_downtime(db, appointment.device_id, slot_start, slot_end)
 
     # Проверяем конфликт с другими записями (исключая текущую)
     conflict_result = await db.execute(

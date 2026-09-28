@@ -198,7 +198,7 @@ class TestRBACReferrer:
     @pytest.mark.asyncio
     async def test_referrer_sees_only_own_orders(self, monkeypatch, client, test_db):
         """REFERRER should only see orders where referring_physician_id matches."""
-        from app.api import orders as orders_module
+        from app.api import orders as orders_module, reports as reports_module
         from app.models.user import User
         from app.models.order import Order
         from app.models.patient import Patient
@@ -518,6 +518,12 @@ class TestCITO:
 
         from app.auth import jwt as jwt_module
         monkeypatch.setattr(jwt_module.settings, 'SECRET_KEY', 'test-secret-key-for-jwt')
+        broadcast_events = []
+
+        async def capture_broadcast(channel, payload):
+            broadcast_events.append((channel, payload))
+
+        monkeypatch.setattr(reports_module.ws_manager, "broadcast", capture_broadcast)
         token = create_access_token(
             str(radiologist.id), radiologist.login, radiologist.role,
             radiologist.first_name, radiologist.last_name
@@ -539,6 +545,10 @@ class TestCITO:
         assert cito_log is not None
         assert cito_log.after_json["order_id"] == str(order.id)
         assert cito_log.after_json["accession_number"] == "CITO-TEST-001"
+        assert any(
+            channel == "cito" and payload.get("type") == "cito_notification"
+            for channel, payload in broadcast_events
+        )
 
     @pytest.mark.asyncio
     async def test_issue_non_critical_no_audit_log(self, monkeypatch, client, test_db):

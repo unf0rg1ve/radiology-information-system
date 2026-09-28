@@ -160,7 +160,7 @@ export const SchedulePage: React.FC = () => {
   const getListData = (value: dayjs.Dayjs) => {
     const dateStr = value.format('YYYY-MM-DD');
     const daySlots = monthSlots.filter((s: any) => s.start.startsWith(dateStr));
-    const occupiedCount = daySlots.filter((s: any) => s.occupied).length;
+    const occupiedCount = daySlots.filter((s: any) => s.occupied || s.downtime).length;
     const totalCount = daySlots.length;
     if (occupiedCount > 0) {
       return [{ type: 'success' as const, content: `${occupiedCount}/${totalCount}` }];
@@ -202,22 +202,32 @@ export const SchedulePage: React.FC = () => {
                 <div key={idx} style={{
                   padding: '10px 16px', borderBottom: '1px solid var(--c-border)',
                   display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                  background: slot.occupied ? 'var(--s-sch-bg)' : 'transparent',
+                  background: slot.occupied || slot.downtime ? 'var(--s-sch-bg)' : 'transparent',
                   opacity: isPastSlot(slot) ? 0.55 : 1,
                 }}>
                   <div>
                     <div style={{ fontSize: 12, fontWeight: 600 }}>
                       {dayjs(slot.appointment?.slot_start || slot.start).format('HH:mm')} - {dayjs(slot.appointment?.slot_end || slot.end).format('HH:mm')}
                     </div>
-                    {slot.occupied && slot.appointment && (
+                    {slot.occupied && slot.appointment && slot.appointment.is_visible !== false && (
                       <div style={{ fontSize: 11, color: 'var(--c-text2)' }}>
                         {slot.appointment.accession_number || 'AN'} · {slot.appointment.patient_name || 'Пациент'}
                       </div>
                     )}
+                    {slot.occupied && slot.appointment?.is_visible === false && (
+                      <div style={{ fontSize: 11, color: 'var(--c-text2)' }}>{t('schedule.occupied')}</div>
+                    )}
+                    {slot.downtime && (
+                      <div style={{ fontSize: 11, color: 'var(--c-danger)' }}>
+                        {t('schedule.downtime')}{slot.downtime.reason ? `: ${slot.downtime.reason}` : ''}
+                      </div>
+                    )}
                   </div>
                   <div>
-                    {slot.occupied ? (
-                      <Button size="small" danger disabled={isPastSlot(slot)} onClick={() => handleCancelSlot(slot.appointment?.id)}>
+                    {slot.downtime ? (
+                      <Tag color="red">{t('schedule.unavailable')}</Tag>
+                    ) : slot.occupied ? (
+                      <Button size="small" danger disabled={isPastSlot(slot) || slot.appointment?.is_visible === false} onClick={() => handleCancelSlot(slot.appointment?.id)}>
                         {t('schedule.cancel')}
                       </Button>
                     ) : (
@@ -286,11 +296,11 @@ export const SchedulePage: React.FC = () => {
                     return <div key={`${dateStr}-${timeStr}`} style={{ background: 'var(--c-surface)', minHeight: 48 }} />;
                   }
                   const orderStatus = slot.appointment?.order_status || 'SCHEDULED';
-                  const color = STATUS_COLORS[orderStatus] || STATUS_COLORS.SCHEDULED;
+                  const color = slot.downtime ? '#ff4d4f' : (STATUS_COLORS[orderStatus] || STATUS_COLORS.SCHEDULED);
                   const slotIsPast = isPastSlot(slot);
                   return (
                     <div key={`${dateStr}-${timeStr}`} style={{
-                      background: slot.occupied ? `${color}15` : 'var(--c-surface)',
+                      background: slot.occupied || slot.downtime ? `${color}15` : 'var(--c-surface)',
                       minHeight: 48,
                       padding: 4,
                       display: 'flex',
@@ -298,21 +308,37 @@ export const SchedulePage: React.FC = () => {
                       justifyContent: 'center',
                       alignItems: 'center',
                       fontSize: 11,
-                      borderLeft: slot.occupied ? `3px solid ${color}` : 'none',
+                      borderLeft: slot.occupied || slot.downtime ? `3px solid ${color}` : 'none',
                       opacity: slotIsPast ? 0.55 : 1,
                     }}>
-                      {slot.occupied ? (
+                      {slot.downtime ? (
+                        <>
+                          <Text style={{ maxWidth: '100%', fontSize: 10, fontWeight: 700 }}>
+                            {dayjs(slot.start).format('HH:mm')} - {dayjs(slot.end).format('HH:mm')}
+                          </Text>
+                          <Text type="danger" ellipsis style={{ maxWidth: '100%', fontSize: 10 }}>
+                            {t('schedule.downtime')}
+                          </Text>
+                          {slot.downtime.reason && <Text type="secondary" ellipsis style={{ maxWidth: '100%', fontSize: 10 }}>{slot.downtime.reason}</Text>}
+                        </>
+                      ) : slot.occupied ? (
                         <>
                           <Text style={{ maxWidth: '100%', fontSize: 10, fontWeight: 700 }}>
                             {dayjs(slot.appointment?.slot_start || slot.start).format('HH:mm')} - {dayjs(slot.appointment?.slot_end || slot.end).format('HH:mm')}
                           </Text>
-                          <Text ellipsis style={{ maxWidth: '100%', fontSize: 10, fontWeight: 500 }}>
-                            {slot.appointment?.patient_name || 'Пациент'}
-                          </Text>
-                          <Text type="secondary" ellipsis style={{ maxWidth: '100%', fontSize: 10 }}>
-                            {slot.appointment?.accession_number || 'AN'}
-                          </Text>
-                          {!slotIsPast && (
+                          {slot.appointment?.is_visible === false ? (
+                            <Text type="secondary" ellipsis style={{ maxWidth: '100%', fontSize: 10 }}>{t('schedule.occupied')}</Text>
+                          ) : (
+                            <>
+                              <Text ellipsis style={{ maxWidth: '100%', fontSize: 10, fontWeight: 500 }}>
+                                {slot.appointment?.patient_name || 'Пациент'}
+                              </Text>
+                              <Text type="secondary" ellipsis style={{ maxWidth: '100%', fontSize: 10 }}>
+                                {slot.appointment?.accession_number || 'AN'}
+                              </Text>
+                            </>
+                          )}
+                          {!slotIsPast && slot.appointment?.is_visible !== false && (
                             <Space size={2}>
                               <Button size="small" type="text" style={{ fontSize: 10, padding: '0 4px' }} onClick={() => setMoveModal({
                                 open: true,

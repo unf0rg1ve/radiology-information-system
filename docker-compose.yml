@@ -19,6 +19,8 @@ services:
   backend:
     build: ./backend
     container_name: ris-backend
+    env_file:
+      - ./.env.ai
     environment:
       DATABASE_URL: postgresql+asyncpg://ris:ris@db:5432/ris
       TEST_DATABASE_URL: postgresql+asyncpg://ris:ris@db:5432/ris_test
@@ -32,18 +34,39 @@ services:
       CORS_ORIGINS: '["http://${HOST_IP}:3000", "http://localhost:3000", "http://localhost:5173", "http://frontend:3000"]'
       ENVIRONMENT: development
       DEBUG: "true"
+      ARCHIVE_PATH: /cold_data/archive
+      ARCHIVE_AFTER_DAYS: "30"
+      OLLAMA_URL: http://ollama:11434
     ports:
       - "8000:8000"
     depends_on:
       db:
         condition: service_healthy
+      ollama:
+        condition: service_started
     volumes:
       - ./backend:/app
       - ./docs:/docs:ro
+      - cold_data:/cold_data
     extra_hosts:
       - "host.docker.internal:host-gateway"
     command: >
-      sh -c "alembic upgrade head && python scripts/seed_refs.py && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+      sh -c "alembic upgrade head && python scripts/seed_refs.py && (nohup python scripts/pull_ollama_model.py &) && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ris-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      OLLAMA_HOST: "0.0.0.0"
+    deploy:
+      resources:
+        limits:
+          memory: 4g
+    restart: unless-stopped
 
   frontend:
     build: ./frontend
@@ -57,3 +80,5 @@ services:
 
 volumes:
   postgres_data:
+  cold_data:
+  ollama_data:

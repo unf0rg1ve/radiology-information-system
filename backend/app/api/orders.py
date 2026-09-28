@@ -24,6 +24,7 @@ from app.services.accession_number import generate_accession_number
 from app.services.status_machine import validate_status_transition, InvalidStatusTransition
 from app.services.orthanc_sync import resolve_study_for_order
 from app.core.utils import utc_now
+from app.services.access_control import apply_order_scope, can_view_order, visible_patient_predicate
 
 router = APIRouter(prefix="/orders", tags=["Orders"])
 
@@ -92,13 +93,7 @@ async def list_orders(
     else:
         query = select(Order).order_by(Order.created_at.desc())
 
-    if current_user.role == "REFERRER":
-        query = query.where(
-            or_(
-                Order.referring_physician_id == current_user.id,
-                Order.referring_physician_id == None,
-            )
-        )
+    query = apply_order_scope(query, current_user)
 
     if status:
         query = query.where(Order.status == status)
@@ -147,7 +142,7 @@ async def get_order(
     db: AsyncSession = Depends(get_db),
     current_user: UserMe = Depends(any_authenticated),
 ):
-    result = await db.execute(select(Order).where(Order.id == order_id))
+    result = await db.execute(apply_order_scope(select(Order).where(Order.id == order_id), current_user))
     order = result.scalar_one_or_none()
     if not order:
         raise HTTPException(status_code=404, detail="Направление не найдено")
@@ -160,6 +155,16 @@ async def create_order(
     db: AsyncSession = Depends(get_db),
     current_user: UserMe = Depends(require_roles([Role.REGISTRAR.value, Role.REFERRER.value, Role.HEAD.value, Role.ADMIN.value])),
 ):
+    if current_user.role == "REFERRER":
+        patient_result = await db.execute(
+            select(Patient.id).where(
+                Patient.id == data.patient_id,
+                visible_patient_predicate(Patient.id, current_user, Patient.created_by),
+            )
+        )
+        if patient_result.scalar_one_or_none() is None:
+            raise HTTPException(status_code=404, detail="Пациент не найден")
+
     an = await generate_accession_number(db)
 
     order = Order(
@@ -170,8 +175,13 @@ async def create_order(
         body_part=data.body_part,
         priority=data.priority,
         financing_type=data.financing_type,
-        referring_physician_id=data.referring_physician_id,
-        referring_physician_name=data.referring_physician_name,
+        referring_physician_id=(current_user.id if current_user.role == "REFERRER" else data.referring_physician_id),
+        referring_physician_name=(
+            data.referring_physician_name
+            or f"{current_user.last_name} {current_user.first_name}".strip()
+            if current_user.role == "REFERRER"
+            else data.referring_physician_name
+        ),
         diagnosis_icd_id=data.diagnosis_icd_id,
         clinical_notes=data.clinical_notes,
         contrast_agent=data.contrast_agent,
@@ -216,7 +226,7 @@ async def update_order_status(
     db: AsyncSession = Depends(get_db),
     current_user: UserMe = Depends(require_roles([Role.REGISTRAR.value, Role.HEAD.value, Role.ADMIN.value])),
 ):
-    result = await db.execute(select(Order).where(Order.id == order_id))
+    result = await db.execute(apply_order_scope(select(Order).where(Order.id == order_id), current_user))
     order = result.scalar_one_or_none()
     if not order:
         raise HTTPException(status_code=404, detail="Направление не найдено")
@@ -266,7 +276,7 @@ async def get_order_study(
     db: AsyncSession = Depends(get_db),
     current_user: UserMe = Depends(any_authenticated),
 ):
-    result = await db.execute(select(Order).where(Order.id == order_id))
+    result = await db.execute(apply_order_scope(select(Order).where(Order.id == order_id), current_user))
     order = result.scalar_one_or_none()
     if not order:
         raise HTTPException(status_code=404, detail="Направление не найдено")
@@ -287,7 +297,7 @@ async def get_order_pdf(
     db: AsyncSession = Depends(get_db),
     current_user: UserMe = Depends(get_current_user_optional),
 ):
-    result = await db.execute(select(Order).where(Order.id == order_id))
+    result = await db.execute(apply_order_scope(select(Order).where(Order.id == order_id), current_user))
     order = result.scalar_one_or_none()
     if not order:
         raise HTTPException(status_code=404, detail="Направление не найдено")
@@ -328,10 +338,20 @@ async def update_order(
     db: AsyncSession = Depends(get_db),
     current_user: UserMe = Depends(require_roles([Role.REGISTRAR.value, Role.REFERRER.value, Role.HEAD.value, Role.ADMIN.value])),
 ):
-    result = await db.execute(select(Order).where(Order.id == order_id))
+    result = await db.execute(apply_order_scope(select(Order).where(Order.id == order_id), current_user))
     order = result.scalar_one_or_none()
     if not order:
         raise HTTPException(status_code=404, detail="Направление не найдено")
+
+    if current_user.role == "REFERRER":
+        if not can_view_order(order, current_user):
+            raise HTTPException(status_code=404, detail="Направление не найдено")
+        order.referring_physician_id = current_user.id
+        if "referring_physician_id" in data.model_fields_set:
+            update_data = data.model_dump(exclude_unset=True)
+            if update_data.get("referring_physician_id") not in (None, current_user.id):
+                raise HTTPException(status_code=422, detail="Нельзя переназначить направление другому врачу")
+        order.referring_physician_name = f"{current_user.last_name} {current_user.first_name}".strip()
 
     if order.status not in (OrderStatus.NEW, OrderStatus.SCHEDULED):
         raise HTTPException(
@@ -340,6 +360,9 @@ async def update_order(
         )
 
     update_data = data.model_dump(exclude_unset=True)
+    if current_user.role == "REFERRER":
+        update_data.pop("referring_physician_id", None)
+        update_data.pop("referring_physician_name", None)
     before_snapshot = json_safe({
         "service_id": str(order.service_id) if order.service_id else None,
         "modality": order.modality,
@@ -380,7 +403,7 @@ async def delete_order(
     db: AsyncSession = Depends(get_db),
     current_user: UserMe = Depends(require_roles([Role.REGISTRAR.value, Role.HEAD.value, Role.ADMIN.value])),
 ):
-    result = await db.execute(select(Order).where(Order.id == order_id))
+    result = await db.execute(apply_order_scope(select(Order).where(Order.id == order_id), current_user))
     order = result.scalar_one_or_none()
     if not order:
         raise HTTPException(status_code=404, detail="Направление не найдено")
@@ -435,7 +458,7 @@ async def get_order_history(
 ):
     from app.models.user import User
 
-    result = await db.execute(select(Order).where(Order.id == order_id))
+    result = await db.execute(apply_order_scope(select(Order).where(Order.id == order_id), current_user))
     order = result.scalar_one_or_none()
     if not order:
         raise HTTPException(status_code=404, detail="Направление не найдено")

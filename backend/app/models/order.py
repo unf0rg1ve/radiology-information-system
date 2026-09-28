@@ -44,6 +44,9 @@ class Order(Base):
     )
     cancelled_reason = Column(Text)
     arrived_at = Column(DateTime(timezone=True), nullable=True)
+    issued_at = Column(DateTime(timezone=True), nullable=True)
+    archived = Column(Boolean, default=False, index=True)
+    archived_at = Column(DateTime(timezone=True), nullable=True)
     created_at = Column(DateTime(timezone=True), default=utc_now)
     created_by = Column(UUID(as_uuid=True), ForeignKey("users.id"), nullable=True)
 

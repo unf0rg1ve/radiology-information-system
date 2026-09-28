@@ -21,6 +21,7 @@ from app.services.pdf import generate_report_pdf
 from app.services.org_utils import _get_org_data
 from app.services.ws_manager import ws_manager
 from app.core.utils import utc_now
+from app.services.access_control import apply_order_scope, can_view_order
 
 router = APIRouter(prefix="/reports", tags=["Reports"])
 
@@ -60,12 +61,8 @@ async def list_reports(
         )
 
     if current_user.role == "REFERRER":
-        query = query.join(Report.order).where(
-            or_(
-                Order.referring_physician_id == current_user.id,
-                Order.referring_physician_id == None,
-            )
-        )
+        query = query.join(Report.order)
+        query = apply_order_scope(query, current_user)
 
     result = await db.execute(query)
     reports = result.scalars().all()
@@ -119,8 +116,10 @@ async def get_report(
     if current_user.role == "REFERRER":
         order_result = await db.execute(select(Order).where(Order.id == report.order_id))
         order = order_result.scalar_one_or_none()
-        if order and order.referring_physician_id not in (None, current_user.id):
+        if order and not can_view_order(order, current_user):
             raise HTTPException(status_code=403, detail="Нет доступа к заключению")
+        if not order:
+            raise HTTPException(status_code=404, detail="Заключение не найдено")
 
     return ReportResponse(
         id=report.id,
@@ -220,6 +219,7 @@ async def new_report_version(
     report = result.scalar_one_or_none()
     if not report:
         raise HTTPException(status_code=404, detail="Заключение не найдено")
+
     if report.status not in ("SIGNED", "ISSUED"):
         raise HTTPException(status_code=403, detail="Новая версия может быть создана только из подписанного или выданного заключения")
     if current_user.id != report.radiologist_id:
@@ -439,6 +439,7 @@ async def issue_report(
     order = order_result.scalar_one_or_none()
     if order:
         order.status = OrderStatus.ISSUED
+        order.issued_at = utc_now()
 
     await ws_manager.broadcast("worklist", {
         "type": "status_changed",
@@ -609,6 +610,8 @@ async def get_report_pdf(
     order = order_result.scalar_one_or_none()
     if not order:
         raise HTTPException(status_code=404, detail="Направление не найдено")
+    if current_user and not can_view_order(order, current_user):
+        raise HTTPException(status_code=404, detail="Заключение не найдено")
 
     org_data = await _get_org_data(db, order.org_id)
 

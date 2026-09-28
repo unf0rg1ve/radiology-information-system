@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
-  Badge, Button, Card, Col, DatePicker, Drawer, Input, List, message, Row, Select, Space, Spin, Table, Tabs, Tag, Tooltip, Typography,
+  Alert, Badge, Button, Card, Col, DatePicker, Drawer, Input, List, message, Row, Select, Space, Spin, Table, Tabs, Tag, Tooltip, Typography,
 } from 'antd';
 import dayjs from 'dayjs';
 import {
@@ -9,7 +9,7 @@ import {
   MedicineBoxOutlined, PlusOutlined, ReloadOutlined, SearchOutlined, SendOutlined, WarningOutlined, EyeOutlined,
 } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
-import { ordersApi, reportsApi } from '../api/client';
+import { aiApi, ordersApi, patientsApi, reportsApi } from '../api/client';
 import { useAuthStore } from '../stores/authStore';
 
 const { Title, Text } = Typography;
@@ -50,6 +50,26 @@ export const ReportsPage: React.FC = () => {
   const [filterStatus, setFilterStatus] = useState<string | undefined>(undefined);
   const [filterModality, setFilterModality] = useState<string | undefined>(undefined);
   const [filterDate, setFilterDate] = useState<[dayjs.Dayjs | null, dayjs.Dayjs | null] | null>(null);
+  const [aiQuery, setAiQuery] = useState('');
+  const [aiSearchResults, setAiSearchResults] = useState<any[]>([]);
+  const [aiSearchLoading, setAiSearchLoading] = useState(false);
+  const [aiSearchDone, setAiSearchDone] = useState(false);
+  const [aiSearchPatient, setAiSearchPatient] = useState<string | undefined>();
+  const [aiPatientOptions, setAiPatientOptions] = useState<any[]>([]);
+
+  const runAiSearch = async () => {
+    if (!aiQuery.trim()) return;
+    setAiSearchLoading(true);
+    setAiSearchDone(false);
+    setAiSearchResults([]);
+    try {
+      const response = await aiApi.search({ query: aiQuery, patient_id: aiSearchPatient, limit: 10 });
+      setAiSearchResults(response.data.results || []);
+      setAiSearchDone(true);
+    } catch (error: any) {
+      message.error(error.response?.data?.detail || 'Не удалось выполнить поиск');
+    } finally { setAiSearchLoading(false); }
+  };
 
   const fetchReports = async () => {
     setLoading(true);
@@ -376,6 +396,25 @@ export const ReportsPage: React.FC = () => {
       </Row>
 
       <Card size="small" style={{ marginBottom: 16 }}>
+        <Row gutter={[8, 8]} style={{ marginBottom: 12 }}>
+          <Col flex="auto"><Input placeholder="Поиск по смыслу: например, плевральный выпот или предыдущие исследования грудной клетки"
+            value={aiQuery} onChange={(event) => setAiQuery(event.target.value)} onPressEnter={runAiSearch} allowClear /></Col>
+          <Col xs={24} sm={8}><Select showSearch allowClear filterOption={false} style={{ width: '100%' }}
+            placeholder="Ограничить пациентом (необязательно)" value={aiSearchPatient} options={aiPatientOptions}
+            onSearch={async (value) => {
+              if (value.trim().length < 2) return;
+              try { const response = await patientsApi.list({ search: value, limit: 20 }); setAiPatientOptions((response.data || []).map((patient: any) => ({ value: patient.id, label: patient.full_name }))); }
+              catch { setAiPatientOptions([]); }
+            }} onChange={setAiSearchPatient} /></Col>
+          <Col><Button icon={<SearchOutlined />} loading={aiSearchLoading} onClick={runAiSearch}>Интеллектуальный поиск</Button></Col>
+        </Row>
+        {aiSearchResults.length > 0 && <Alert type="info" showIcon message="Результаты интеллектуального поиска — совпадения и подсветка причин"
+          description={<List size="small" dataSource={aiSearchResults} renderItem={(item: any) => <List.Item actions={[
+            <Button size="small" onClick={() => navigate(`/reports/${item.report_id}/edit`)}>Открыть</Button>,
+          ]}><List.Item.Meta title={`${item.date} · ${item.patient_name} · ${item.modality} ${item.body_part || ''}`}
+            description={<>{item.conclusion || 'Без текста заключения'}<div>Совпало: {(item.matched_terms || []).join(', ') || 'по контексту исследования'}</div></>} /></List.Item>} />}
+          style={{ marginBottom: 12 }} />}
+        {aiSearchDone && aiSearchResults.length === 0 && <Alert type="info" message="По запросу ничего не найдено" style={{ marginBottom: 12 }} />}
         <Row gutter={[12, 12]}>
           <Col xs={24} sm={12} md={6}>
             <Input placeholder="Поиск по пациенту, ИИН..." prefix={<SearchOutlined />}

@@ -10,6 +10,7 @@ from app.models.study import Study
 from app.models.unmatched_study import UnmatchedStudy
 from app.services.ws_manager import ws_manager
 from app.core.utils import utc_now
+from app.adapters.orthanc import orthanc_adapter
 
 settings = get_settings()
 router = APIRouter(prefix="/webhook", tags=["Webhook"])
@@ -39,6 +40,16 @@ async def orthanc_stored(
     """
     if not x_webhook_secret or not hmac.compare_digest(x_webhook_secret, settings.WEBHOOK_SECRET):
         raise HTTPException(status_code=403, detail="Invalid webhook secret")
+
+    # OnStoredInstance carries an Orthanc instance ID, while Study.orthanc_study_id
+    # must store the parent study's Orthanc ID. Resolve that ID from the DICOM UID.
+    orthanc_study_id = None
+    if payload.study_instance_uid:
+        try:
+            orthanc_study_id = await orthanc_adapter.resolve_orthanc_study_id(payload.study_instance_uid)
+        except Exception:
+            # Background Orthanc sync can recover the mapping if PACS is temporarily unavailable.
+            orthanc_study_id = None
 
     order = None
 
@@ -74,7 +85,7 @@ async def orthanc_stored(
             unmatched = UnmatchedStudy(
                 study_instance_uid=payload.study_instance_uid,
                 accession_number=payload.accession_number,
-                orthanc_study_id=payload.orthanc_instance_id,
+                orthanc_study_id=orthanc_study_id,
                 patient_id_dicom=payload.patient_id,
                 patient_name_dicom=payload.patient_name,
                 modality=payload.modality,
@@ -116,13 +127,13 @@ async def orthanc_stored(
 
     if study:
         study.study_instance_uid = payload.study_instance_uid
-        study.orthanc_study_id = payload.orthanc_instance_id
+        study.orthanc_study_id = orthanc_study_id
         study.acquired_at = utc_now()
     else:
         study = Study(
             order_id=order.id,
             study_instance_uid=payload.study_instance_uid,
-            orthanc_study_id=payload.orthanc_instance_id,
+            orthanc_study_id=orthanc_study_id,
             acquired_at=utc_now(),
         )
         db.add(study)

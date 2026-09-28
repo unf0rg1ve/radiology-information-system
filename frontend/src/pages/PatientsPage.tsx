@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   Card, Table, Input, Button, Modal, Form, FormInstance, Select, DatePicker,
-  message, Space, Tag, Typography, Row, Col, Spin, Drawer, Descriptions, List,
+  message, Space, Tag, Typography, Row, Col, Spin, Drawer, Descriptions, List, Alert,
 } from 'antd';
 import {
   SearchOutlined, PlusOutlined, UserOutlined,
@@ -10,7 +10,7 @@ import {
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { patientsApi } from '../api/client';
+import { aiApi, patientsApi } from '../api/client';
 import { handleApiError } from '../api/errorHandler';
 
 const { Title, Text } = Typography;
@@ -40,6 +40,8 @@ export const PatientsPage: React.FC = () => {
     open: false, patientId: '', data: null,
   });
   const [historyLoading, setHistoryLoading] = useState(false);
+  const [aiSummary, setAiSummary] = useState('');
+  const [aiSummaryLoading, setAiSummaryLoading] = useState(false);
   const [form] = Form.useForm();
   const [editForm] = Form.useForm();
   const navigate = useNavigate();
@@ -96,6 +98,7 @@ export const PatientsPage: React.FC = () => {
   };
 
   const openHistory = async (patientId: string) => {
+    setAiSummary('');
     setHistoryDrawer({ open: true, patientId, data: null });
     setHistoryLoading(true);
     try {
@@ -106,6 +109,17 @@ export const PatientsPage: React.FC = () => {
     } finally {
       setHistoryLoading(false);
     }
+  };
+
+  const loadAiSummary = async () => {
+    if (!historyDrawer.patientId) return;
+    setAiSummaryLoading(true);
+    try {
+      const response = await aiApi.patientSummary(historyDrawer.patientId);
+      setAiSummary(response.data.summary || '');
+    } catch (error: any) {
+      message.error(error.response?.data?.detail || 'Не удалось подготовить сводку ИИ');
+    } finally { setAiSummaryLoading(false); }
   };
 
   const openEdit = (patient: any) => {
@@ -357,6 +371,11 @@ export const PatientsPage: React.FC = () => {
                 <Descriptions.Item label={t('patients.lastName')}>{historyDrawer.data.patient_name}</Descriptions.Item>
                 <Descriptions.Item label="Всего">{historyDrawer.data.total} исследований</Descriptions.Item>
               </Descriptions>
+              <Button loading={aiSummaryLoading} onClick={loadAiSummary} style={{ marginBottom: 12 }}>
+                Сводка истории с помощью ИИ
+              </Button>
+              {aiSummary && <Alert type="info" showIcon message="Сгенерировано ИИ — справочно, проверьте перед использованием"
+                description={aiSummary} style={{ marginBottom: 16 }} />}
               <List
                 dataSource={historyDrawer.data.orders || []}
                 renderItem={(order: any) => (
