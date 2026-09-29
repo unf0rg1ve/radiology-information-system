@@ -12,21 +12,21 @@ RIS MVP — полнофункциональная радиологическа�
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│                       FRONTEND                                │
-│  React 19 + TypeScript + Ant Design + Zustand + React Router  │
-│  nginx (reverse proxy) → :3000                                │
+│                       FRONTEND                               │
+│  React 19 + TypeScript + Ant Design + Zustand + React Router │
+│  nginx (reverse proxy) → :3000                               │
 └─────────────────────┬────────────────────────────────────────┘
                       │ HTTP / REST / JWT / WebSocket
                       ▼
 ┌──────────────────────────────────────────────────────────────┐
-│                       BACKEND                                 │
+│                       BACKEND                                │
 │  FastAPI + SQLAlchemy (async) + Pydantic + Alembic           │
-│  PostgreSQL 16                                                │
+│  PostgreSQL 16                                               │
 └─────────────────────┬────────────────────────────────────────┘
                       │ DICOM Web / WADO-RS
                       ▼
 ┌──────────────────────────────────────────────────────────────┐
-│                    DICOM PROXY                                 │
+│                    DICOM PROXY                               │
 │  aiohttp (Python) → :8043 → Native Orthanc → :8042           │
 └──────────────────────────────────────────────────────────────┘
 ```
