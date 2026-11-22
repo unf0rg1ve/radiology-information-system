@@ -1,0 +1,11 @@
+# ignored folders
+/build
+/config
+/coverage
+/dev
+/resources
+/src
+/tests
+
+# root files (will keep package, license and readme)
+/*.*

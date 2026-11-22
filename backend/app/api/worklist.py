@@ -37,7 +37,10 @@ class ResolveRequest(BaseModel):
 WORKLIST_DEFAULT_STATUSES = {
     Role.REGISTRAR.value: {OrderStatus.SCHEDULED, OrderStatus.ARRIVED},
     Role.TECHNOLOGIST.value: {OrderStatus.SCHEDULED, OrderStatus.ARRIVED, OrderStatus.IN_PROGRESS, OrderStatus.ACQUIRED},
-    Role.RADIOLOGIST.value: {OrderStatus.TO_REPORT, OrderStatus.REPORTING},
+    Role.RADIOLOGIST.value: {
+        OrderStatus.ARRIVED, OrderStatus.IN_PROGRESS, OrderStatus.ACQUIRED,
+        OrderStatus.TO_REPORT, OrderStatus.REPORTING,
+    },
     Role.HEAD.value: {OrderStatus.TO_REPORT, OrderStatus.REPORTING, OrderStatus.SIGNED},
     Role.REFERRER.value: {OrderStatus.SIGNED, OrderStatus.ISSUED},
 }

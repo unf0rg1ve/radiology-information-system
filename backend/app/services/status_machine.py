@@ -17,7 +17,7 @@ from app.models.order import OrderStatus
 
 # Допустимые переходы: {из_статуса: {допустимые_целевые_статусы}}
 VALID_TRANSITIONS = {
-    OrderStatus.NEW: {OrderStatus.SCHEDULED, OrderStatus.CANCELLED},
+    OrderStatus.NEW: {OrderStatus.SCHEDULED, OrderStatus.ARRIVED, OrderStatus.CANCELLED},
     OrderStatus.SCHEDULED: {OrderStatus.ARRIVED, OrderStatus.CANCELLED},
     OrderStatus.ARRIVED: {OrderStatus.IN_PROGRESS, OrderStatus.CANCELLED},
     OrderStatus.IN_PROGRESS: {OrderStatus.ACQUIRED, OrderStatus.CANCELLED},

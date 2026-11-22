@@ -244,37 +244,110 @@ code, .mono {
 
 .report-editor-grid {
   display: grid;
-  grid-template-columns: 280px minmax(420px, 1fr) 360px;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
   align-items: start;
+}
+
+.report-editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.report-editor-order-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+}
+
+.report-editor-order-details,
+.report-editor-template-actions {
+  grid-column: 1 / -1;
+}
+
+.dicom-viewer:fullscreen {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  background: var(--c-surface, #fff);
+}
+
+.dicom-viewer:fullscreen iframe {
+  flex: 1;
+  min-height: 0;
+  height: 100% !important;
 }
 
 .report-editor-panel {
   background: var(--c-surface);
   border: 1px solid var(--c-border);
   border-radius: 6px;
-  padding: 12px;
+  padding: 20px;
   min-width: 0;
 }
 
-@media (max-width: 1280px) {
-  .report-editor-grid {
-    grid-template-columns: 260px minmax(420px, 1fr);
+@media (max-width: 767px) {
+  .report-editor-order-panel {
+    grid-template-columns: minmax(0, 1fr);
   }
-
-  .report-editor-panel:last-child {
-    grid-column: 1 / -1;
+  .report-editor-panel {
+    padding: 12px;
   }
 }
 
-@media (max-width: 900px) {
-  .report-editor-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 767px) {
+  .app-content {
+    margin: 8px !important;
+    padding: 12px !important;
+    min-height: calc(100vh - 72px) !important;
   }
 
-  .report-editor-panel:last-child {
-    grid-column: auto;
+  .app-header-date,
+  .app-header-user-name {
+    display: none;
   }
+
+  .app-header-actions {
+    gap: 2px !important;
+  }
+
+  .ant-tabs-nav-list {
+    max-width: calc(100vw - 64px);
+  }
+
+  .ant-alert-message,
+  .ant-alert-description {
+    overflow-wrap: anywhere;
+  }
+
+  .ant-modal {
+    max-width: calc(100vw - 24px);
+    margin: 12px auto;
+  }
+}
+
+.order-service-dropdown .ant-select-item {
+  height: auto;
+  min-height: 32px;
+  white-space: normal;
+}
+
+.order-service-dropdown .ant-select-item-option-content {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.schedule-slot-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
 }
 
 /* Dark theme specific overrides */

@@ -1,0 +1,2876 @@
+{
+  "status": "RESEARCH_NOT_IMPORTED",
+  "requested_as_of": "2026-09-28",
+  "retrieved_on": "2026-09-28",
+  "currency": "KZT",
+  "effective_from": null,
+  "effective_date_verified": false,
+  "scope": "Только 77 строк not_found из clinic-paid-prices-2026-09-28.json. Дополнение, не замена базового исследования.",
+  "verification_note": "65 позиций имеют опубликованные цены или условные варианты в прайсах клиник; 5 — только недатированные цены с исторической базой; 7 — без проверенной платной цены. Ни одна сумма не утверждена для рабочего тарифа. Дата наблюдения не доказывает действие цены именно на 28.09.2026. Нельзя считать подборку единым прайсом или ценой услуги по всему Казахстану.",
+  "base_tariff_reference": {
+    "file": "docs/refs/tariff-radiology-2026-candidate.json",
+    "source_url": "https://old.adilet.zan.kz/rus/docs/G26RR000076",
+    "note": "Базовая стоимость ГОБМП/ОСМС, не платная цена. Ограничения проверки актуальности сохранены в исходном файле."
+  },
+  "match_status_meanings": {
+    "published_match": "Название/область/основной метод совпадают; дата действия и окончательная стоимость не подтверждены.",
+    "proposed_match": "Ручное сопоставление сокращений, уточнений или близкого названия; требуется подтверждение клиники и специалиста.",
+    "protocol_review": "Найден комплекс, частный случай или вариант с отличающимся/неполным протоколом; нельзя импортировать как точное соответствие.",
+    "legacy_or_undated": "Только недатированный прайс с базой, совпадающей со старым тарификатором; не актуальная цена 2026 года.",
+    "not_found": "Проверенная платная цена не найдена; это не означает отсутствие услуги в Казахстане."
+  },
+  "sources": [
+    {
+      "clinic": "ЦГКБ Алматы",
+      "city": "Алматы",
+      "url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+      "html_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+      "date_evidence": "Страница ссылается на утверждённый прайс по URL с 2026 в имени; PDF не удалось прочитать из-за тайм-аута. Цены извлечены из HTML, совпадение с PDF не подтверждено.",
+      "related_document": {
+        "url": "https://almaty-cgkb.kz/wp-content/uploads/2026/04/prejskurant-2026-s-listom-oznakomlenija-1.pdf"
+      }
+    },
+    {
+      "clinic": "University Medical Center",
+      "city": "Астана",
+      "url": "https://umc.edu.kz/pricelist/",
+      "html_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+      "date_evidence": "Связанный XLSX содержит заголовок приказа 2026 года, но дата и номер утверждения не заполнены. Метаданные: создан 10.07.2026, изменён 20.08.2026; это не дата вступления цен в силу.",
+      "related_document": {
+        "url": "https://umc.edu.kz/wp-content/uploads/2024/08/prejskurant-umc-cfrusskaz-angl.xlsx",
+        "sha256": "81a1937d273b72c35a97916e5c489e26a4fb2c6f2cd495fd1fd5c25944255e72"
+      }
+    },
+    {
+      "clinic": "Диагностический центр Шымкента",
+      "city": "Шымкент",
+      "url": "https://www.diagnostik.kz/pricelist?category_id=57",
+      "html_sha256": "288ee5c613c425ac447ebac90778feadbc11ed38998422e0991ec6afd5a76f50",
+      "date_evidence": "Дата начала действия цен не установлена."
+    },
+    {
+      "clinic": "Саркандская ЦРБ",
+      "city": "Сарканд",
+      "url": "https://crb-sarkand.kz/ru/node/85",
+      "html_sha256": "e06b0a06ab42df0c789ffda6efe7d87c3769d3729f94cdfa30a093893a86d5c4",
+      "date_evidence": "Недатированный прайс. Базовые стоимости пяти использованных строк совпадают с историческим Excel из docs. Суммы не признаны текущими."
+    },
+    {
+      "clinic": "Многопрофильная городская больница скорой медицинской помощи",
+      "city": "Петропавловск",
+      "url": "https://kbka.sko.kz/kyly-kyzmetter",
+      "html_sha256": "2177ce96e170dfbd44e26d6697bad41e9857b75f9bacdb75ae73ebf93aa4b95f",
+      "date_evidence": "На странице: обновлено 20.03.2026, ссылка на прейскурант, утверждённый 18.03.2026. Цены взяты из HTML; действие без последующих изменений по 28.09.2026 не подтверждено."
+    },
+    {
+      "clinic": "AQmed",
+      "city": "Алматы",
+      "url": "https://kk.aqmed.kz/katalog-medicinskih-uslug",
+      "html_sha256": "7ebaef8cac874ae4fa685ee91d164c76e587f7c4ec01849c76c28a026e0f932d",
+      "date_evidence": "Дата начала действия цен не установлена."
+    },
+    {
+      "clinic": "Амбулаторный центр",
+      "city": "Усть-Каменогорск",
+      "url": "https://ambulatory.kz/diagnostika/rentgen-diagnostika/",
+      "html_sha256": "424d9e3d269cd5899fc641b518b59caa71b337e48cf1ea23467344f04d8c7d22",
+      "date_evidence": "Дата начала действия цен не установлена."
+    },
+    {
+      "clinic": "Национальный научный онкологический центр",
+      "city": "Астана",
+      "url": "https://cancercenter.kz/ru/platnye-uslugi",
+      "html_sha256": "3ecdb563b3e1d710ccae710d063994446abaaaa95fd2400565bd167d82cc6297",
+      "date_evidence": "Дата начала действия не установлена. Использована опубликованная колонка с НДС, не соседняя таблица без НДС."
+    }
+  ],
+  "unverified_leads": [
+    {
+      "code": "C03.029.005",
+      "url": "https://mediterra.kz/images/prices/price-rezident-05-11-2024.pdf",
+      "indexed_amount_kzt": "150000.00",
+      "note": "Поисковый индекс: Спленопортография, дата 12.11.2024. Оригинал не получен (ошибка TLS/404). Только направление дальнейшей проверки, не предложение цены."
+    },
+    {
+      "code": "C03.093.005",
+      "url": "https://www.cdnmp.kz/docs/ЦДНМП_ПРЕЙСКУРАНТ_ЦЕН_2023.pdf",
+      "indexed_amount_kzt": "6300.00",
+      "note": "Поисковый индекс: контрастная бронхография + скопия, 2 проекции. При прямой загрузке HTML вместо PDF; просмотр страниц также не удался. Не включено в предложения."
+    }
+  ],
+  "services": [
+    {
+      "code": "C03.001.007",
+      "name_ru": "Магниторезонансная томография головного мозга",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Магниторезонансная томография головного мозга",
+          "source_code": "1.17.1",
+          "amount_kzt": "30450.00",
+          "price_text": "30 450",
+          "price_kind": "listed",
+          "scope": "1 исследование; для контрастных исследований стоимость препарата уточняется отдельно по примечанию прайса.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.17.1",
+            "Магниторезонансная томография головного мозга",
+            "1 исследование",
+            "30 450"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1428,
+        "amount_kzt": "5675.54",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "8967.08"
+    },
+    {
+      "code": "C03.002.007",
+      "name_ru": "Магниторезонансная томография органов грудной клетки",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Магниторезонансная томография органов грудной клетки 3 Тесла",
+          "source_code": "C03.002.007",
+          "amount_kzt": "35280.00",
+          "price_text": "35 280 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.002.007",
+            "Магниторезонансная томография органов грудной клетки 3 Тесла",
+            "35 280 KZT",
+            "42 300 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Указан аппарат 3 Тесла.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1429,
+        "amount_kzt": "2369.70",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "8967.08"
+    },
+    {
+      "code": "C03.003.007",
+      "name_ru": "Магниторезонансная томография органов брюшной полости и забрюшинного пространства",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Магниторезонансная томография органов брюшной полости и забрюшинного пространства",
+          "source_code": "1.17.2",
+          "amount_kzt": "30450.00",
+          "price_text": "30 450",
+          "price_kind": "listed",
+          "scope": "1 исследование; для контрастных исследований стоимость препарата уточняется отдельно по примечанию прайса.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.17.2",
+            "Магниторезонансная томография органов брюшной полости и забрюшинного пространства",
+            "1 исследование",
+            "30 450"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1430,
+        "amount_kzt": "3021.54",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "8967.08"
+    },
+    {
+      "code": "C03.004.007",
+      "name_ru": "Магниторезонансная томография органов таза",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Магниторезонансная томография органов таза",
+          "source_code": "1.17.3",
+          "amount_kzt": "30450.00",
+          "price_text": "30 450",
+          "price_kind": "listed",
+          "scope": "1 исследование; для контрастных исследований стоимость препарата уточняется отдельно по примечанию прайса.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.17.3",
+            "Магниторезонансная томография органов таза",
+            "1 исследование",
+            "30 450"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1431,
+        "amount_kzt": "2377.54",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "8967.08"
+    },
+    {
+      "code": "C03.005.007",
+      "name_ru": "Магниторезонансная томография костей/суставов",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Магниторезонансная томография костей/суставов",
+          "source_code": "1.17.4",
+          "amount_kzt": "30450.00",
+          "price_text": "30 450",
+          "price_kind": "listed",
+          "scope": "1 исследование; для контрастных исследований стоимость препарата уточняется отдельно по примечанию прайса.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.17.4",
+            "Магниторезонансная томография костей/суставов",
+            "1 исследование",
+            "30 450"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1432,
+        "amount_kzt": "1315.87",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "8967.08"
+    },
+    {
+      "code": "C03.006.007",
+      "name_ru": "Магниторезонансная томография позвоночника (1 анатомическая зона)",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Магниторезонансная томография позвоночника (1 анатомическая зона)",
+          "source_code": "1.17.5",
+          "amount_kzt": "30450.00",
+          "price_text": "30 450",
+          "price_kind": "listed",
+          "scope": "1 исследование; для контрастных исследований стоимость препарата уточняется отдельно по примечанию прайса.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.17.5",
+            "Магниторезонансная томография позвоночника (1 анатомическая зона)",
+            "1 исследование",
+            "30 450"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1433,
+        "amount_kzt": "3257.54",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "8967.08"
+    },
+    {
+      "code": "C03.007.007",
+      "name_ru": "Магниторезонансная томография прочих органов",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Магниторезонансная томография прочих органов",
+          "source_code": "1.17.6",
+          "amount_kzt": "30450.00",
+          "price_text": "30 450",
+          "price_kind": "listed",
+          "scope": "1 исследование; для контрастных исследований стоимость препарата уточняется отдельно по примечанию прайса.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.17.6",
+            "Магниторезонансная томография прочих органов",
+            "1 исследование",
+            "30 450"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1434,
+        "amount_kzt": "2369.70",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "8967.08"
+    },
+    {
+      "code": "C03.008.007",
+      "name_ru": "Магниторезонансная томография головного мозга с контрастированием",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Магниторезонансная томография головного мозга с контрастированием",
+          "source_code": "1.17.7",
+          "amount_kzt": "57750.00",
+          "price_text": "57 750",
+          "price_kind": "listed",
+          "scope": "1 исследование; для контрастных исследований стоимость препарата уточняется отдельно по примечанию прайса.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.17.7",
+            "Магниторезонансная томография головного мозга с контрастированием",
+            "1 исследование",
+            "57 750"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1435,
+        "amount_kzt": "18836.33",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "29856.77"
+    },
+    {
+      "code": "C03.009.007",
+      "name_ru": "Магниторезонансная томография органов средостения с контрастированием",
+      "offers": [
+        {
+          "clinic": "Диагностический центр Шымкента",
+          "city": "Шымкент",
+          "source_url": "https://www.diagnostik.kz/pricelist?category_id=57",
+          "source_sha256": "288ee5c613c425ac447ebac90778feadbc11ed38998422e0991ec6afd5a76f50",
+          "source_label": "Магниторезонансная томография органов средостения с контрастированием",
+          "source_code": null,
+          "amount_kzt": "36000.00",
+          "price_text": "36000 тг.",
+          "price_kind": "listed",
+          "scope": "За исследование; состав контрастного тарифа уточнить.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "Магниторезонансная томография (МРТ)",
+            "Магниторезонансная томография органов средостения с контрастированием",
+            "36000 тг."
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1436,
+        "amount_kzt": "20816.91",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "29856.53"
+    },
+    {
+      "code": "C03.010.006",
+      "name_ru": "Компьютерная томография прочих органов",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "КТ без контрастирования одна анатомическая зона (МСКТ 40-срезов)",
+          "source_code": "C03.010.006",
+          "amount_kzt": "16910.00",
+          "price_text": "16 910 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.010.006",
+            "КТ без контрастирования одна анатомическая зона (МСКТ 40-срезов)",
+            "16 910 KZT",
+            "20 300 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "В прайсе одна анатомическая зона без контраста, МСКТ 40 срезов; конкретный орган нужно выбрать.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1418,
+        "amount_kzt": "1759.54",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "8200.90"
+    },
+    {
+      "code": "C03.010.007",
+      "name_ru": "Магниторезонансная томография органов брюшной полости и забрюшинного пространства с контрастированием",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Магниторезонансная томография органов брюшной полости и забрюшинного пространства с контрастированием",
+          "source_code": "1.17.8",
+          "amount_kzt": "57750.00",
+          "price_text": "57 750",
+          "price_kind": "listed",
+          "scope": "1 исследование; для контрастных исследований стоимость препарата уточняется отдельно по примечанию прайса.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.17.8",
+            "Магниторезонансная томография органов брюшной полости и забрюшинного пространства с контрастированием",
+            "1 исследование",
+            "57 750"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1438,
+        "amount_kzt": "19246.37",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "29856.53"
+    },
+    {
+      "code": "C03.011.007",
+      "name_ru": "Магниторезонансная томография органов таза с контрастированием",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Магниторезонансная томография органов таза с контрастированием",
+          "source_code": "1.17.9",
+          "amount_kzt": "57750.00",
+          "price_text": "57 750",
+          "price_kind": "listed",
+          "scope": "1 исследование; для контрастных исследований стоимость препарата уточняется отдельно по примечанию прайса.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.17.9",
+            "Магниторезонансная томография органов таза с контрастированием",
+            "1 исследование",
+            "57 750"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1439,
+        "amount_kzt": "19806.66",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "29856.54"
+    },
+    {
+      "code": "C03.012.007",
+      "name_ru": "Магниторезонансная томография костей/суставов с контрастированием",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "МРТ костей/суставов с контрастированием 3 Тесла",
+          "source_code": "C03.012.007",
+          "amount_kzt": "63000.00",
+          "price_text": "63 000 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.012.007",
+            "МРТ костей/суставов с контрастированием 3 Тесла",
+            "63 000 KZT",
+            "75 600 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Указан аппарат 3 Тесла; состав контрастного тарифа уточнить.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1440,
+        "amount_kzt": "14641.54",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "29856.77"
+    },
+    {
+      "code": "C03.013.007",
+      "name_ru": "Магниторезонансная томография позвоночника с контрастированием (1 анатомическая зона)",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Магниторезонансная томография позвоночника с контрастированием (1 анатомическая зона)",
+          "source_code": "1.17.10",
+          "amount_kzt": "57750.00",
+          "price_text": "57 750",
+          "price_kind": "listed",
+          "scope": "1 исследование; для контрастных исследований стоимость препарата уточняется отдельно по примечанию прайса.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.17.10",
+            "Магниторезонансная томография позвоночника с контрастированием (1 анатомическая зона)",
+            "1 исследование",
+            "57 750"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1441,
+        "amount_kzt": "28714.34",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "29856.53"
+    },
+    {
+      "code": "C03.014.005",
+      "name_ru": "Рентгенография зуба внутриротовая",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Рентгенография зуба внутриротовая",
+          "source_code": "C03.014.005.1",
+          "amount_kzt": "1160.00",
+          "price_text": "1 160 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.014.005.1",
+            "Рентгенография зуба внутриротовая",
+            "1 160 KZT",
+            "1 400 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1328,
+        "amount_kzt": "281.81",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "951.76"
+    },
+    {
+      "code": "C03.014.006",
+      "name_ru": "Компьютерная томография сердца с контрастированием",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "КТ сердца с контрастированием (МСКТ 160-срезов)",
+          "source_code": "C03.014.006.2",
+          "amount_kzt": "60170.00",
+          "price_text": "60 170 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.014.006.2",
+            "КТ сердца с контрастированием (МСКТ 160-срезов)",
+            "60 170 KZT",
+            "72 200 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "КТ сердца с контрастом, МСКТ 160 срезов; не подменено только коронарографией.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1422,
+        "amount_kzt": "15636.34",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "25161.50"
+    },
+    {
+      "code": "C03.014.007",
+      "name_ru": "Магниторезонансная томография прочих органов с контрастированием",
+      "offers": [
+        {
+          "clinic": "Диагностический центр Шымкента",
+          "city": "Шымкент",
+          "source_url": "https://www.diagnostik.kz/pricelist?category_id=57",
+          "source_sha256": "288ee5c613c425ac447ebac90778feadbc11ed38998422e0991ec6afd5a76f50",
+          "source_label": "Магниторезонансная томография прочих органов с контрастированием",
+          "source_code": null,
+          "amount_kzt": "35000.00",
+          "price_text": "35000 тг.",
+          "price_kind": "listed",
+          "scope": "За исследование; состав контрастного тарифа уточнить.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "Магниторезонансная томография (МРТ)",
+            "Магниторезонансная томография прочих органов с контрастированием",
+            "35000 тг."
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1442,
+        "amount_kzt": "20625.77",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "29846.58"
+    },
+    {
+      "code": "C03.015.004",
+      "name_ru": "УЗИ трансуретральное предстательной железы и мочевого пузыря",
+      "offers": [
+        {
+          "clinic": "Саркандская ЦРБ",
+          "city": "Сарканд",
+          "source_url": "https://crb-sarkand.kz/ru/node/85",
+          "source_sha256": "e06b0a06ab42df0c789ffda6efe7d87c3769d3729f94cdfa30a093893a86d5c4",
+          "source_label": "УЗИ трансуретральное предстательной железы и мочевого пузыря",
+          "source_code": "C03.015.004",
+          "amount_kzt": "1023.00",
+          "price_text": "1 023",
+          "price_kind": "listed",
+          "scope": "Взята опубликованная колонка «Сумма», не базовая «Стоимость» и не самостоятельный расчёт коэффициента.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "105",
+            "C03.015.004",
+            "УЗИ трансуретральное предстательной железы и мочевого пузыря",
+            "786,70",
+            "1,3",
+            "1 023",
+            ""
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Недатированный прайс. Его колонка «Стоимость» совпадает с суммой в Excel 2014 года из docs; актуальность на 28.09.2026 не подтверждена. Не использовать как текущую цену.",
+      "match_status": "legacy_or_undated",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1281,
+        "amount_kzt": "786.70",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "3317.41"
+    },
+    {
+      "code": "C03.015.007",
+      "name_ru": "Магниторезонансная томография головного мозга с оценкой перфузии, МРТ-трактографией",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "МРТ головного мозга с оценкой перфузии, МРТ-трактографией 3Тесла",
+          "source_code": "C03.015.007.1",
+          "amount_kzt": "66150.00",
+          "price_text": "66 150 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.015.007.1",
+            "МРТ головного мозга с оценкой перфузии, МРТ-трактографией 3Тесла",
+            "66 150 KZT",
+            "79 400 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "В названии одновременно присутствуют перфузия и трактография, аппарат 3 Тесла.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1443,
+        "amount_kzt": "22022.04",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "29975.85"
+    },
+    {
+      "code": "C03.016.007",
+      "name_ru": "Магниторезонансная томография молочных желез с динамическим контрастным усилением",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "МРТ молочных желез с контрастированием 1,5Тс",
+          "source_code": "C03.016.007.2",
+          "amount_kzt": "62160.00",
+          "price_text": "62 160 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.016.007.2",
+            "МРТ молочных желез с контрастированием 1,5Тс",
+            "62 160 KZT",
+            "74 600 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "В прайсе МРТ молочных желез с контрастом 1,5 Тесла, но динамическое усиление прямо не указано.",
+      "match_status": "protocol_review",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1444,
+        "amount_kzt": "24533.51",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "29856.77"
+    },
+    {
+      "code": "C03.017.006",
+      "name_ru": "Компьютерная томография прочих органов с контрастированием",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "КТ с контрастирования одна анатомическая зона (МСКТ 40-срезов)",
+          "source_code": "C03.017.006.1",
+          "amount_kzt": "36750.00",
+          "price_text": "36 750 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.017.006.1",
+            "КТ с контрастирования одна анатомическая зона (МСКТ 40-срезов)",
+            "36 750 KZT",
+            "44 100 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "В прайсе одна анатомическая зона с контрастом, МСКТ 40 срезов; конкретный орган нужно выбрать.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1425,
+        "amount_kzt": "8366.65",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "25161.50"
+    },
+    {
+      "code": "C03.017.007",
+      "name_ru": "Магниторезонансная томография сердца с контрастированием",
+      "offers": [
+        {
+          "clinic": "Диагностический центр Шымкента",
+          "city": "Шымкент",
+          "source_url": "https://www.diagnostik.kz/pricelist?category_id=57",
+          "source_sha256": "288ee5c613c425ac447ebac90778feadbc11ed38998422e0991ec6afd5a76f50",
+          "source_label": "Магниторезонансная томография сердца с контрастированием",
+          "source_code": null,
+          "amount_kzt": "38000.00",
+          "price_text": "38000 тг.",
+          "price_kind": "listed",
+          "scope": "За исследование; состав контрастного тарифа уточнить.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "Магниторезонансная томография (МРТ)",
+            "Магниторезонансная томография сердца с контрастированием",
+            "38000 тг."
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1437,
+        "amount_kzt": "20816.91",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "29856.77"
+    },
+    {
+      "code": "C03.018.005",
+      "name_ru": "Рентгеноскопия органов грудной клетки",
+      "offers": [
+        {
+          "clinic": "Многопрофильная городская больница скорой медицинской помощи",
+          "city": "Петропавловск",
+          "source_url": "https://kbka.sko.kz/kyly-kyzmetter",
+          "source_sha256": "2177ce96e170dfbd44e26d6697bad41e9857b75f9bacdb75ae73ebf93aa4b95f",
+          "source_label": "Р - кеуде қуысы мүшелерінің Р-скопиясы",
+          "source_code": null,
+          "amount_kzt": "1500.00",
+          "price_text": "1 500",
+          "price_kind": "listed",
+          "scope": "1 исследование; окончательный состав цены уточнить.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "Р - кеуде қуысы мүшелерінің Р-скопиясы",
+            "1 зерттеу",
+            "1 500"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Казахское название: рентгеноскопия органов грудной клетки. Страница обновлена 20.03.2026 и ссылается на прайс от 18.03.2026.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1333,
+        "amount_kzt": "373.18",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "1217.91"
+    },
+    {
+      "code": "C03.018.006",
+      "name_ru": "Компьютерная томография толстого кишечника (виртуальная колоноскопия)",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Виртуальная КТ – колоноскопия + КТ органов брюшной полости с контрастированием (МСКТ 40-срезов)",
+          "source_code": "C03.018.006.1",
+          "amount_kzt": "66150.00",
+          "price_text": "66 150 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.018.006.1",
+            "Виртуальная КТ – колоноскопия + КТ органов брюшной полости с контрастированием (МСКТ 40-срезов)",
+            "66 150 KZT",
+            "79 400 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Найден комплекс: виртуальная колоноскопия плюс КТ брюшной полости с контрастом; цена не относится только к колоноскопии.",
+      "match_status": "protocol_review",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1426,
+        "amount_kzt": "59933.04",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "18936.10"
+    },
+    {
+      "code": "C03.020.004",
+      "name_ru": "Эхоэнцефалография",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Эхоэнцефалоскопия",
+          "source_code": "C03.020.004.1",
+          "amount_kzt": "6830.00",
+          "price_text": "6 830 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.020.004.1",
+            "Эхоэнцефалоскопия",
+            "6 830 KZT",
+            "8 200 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "В прайсе эхоэнцефалоскопия, не электроэнцефалография; подтвердить метод регистрации.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1287,
+        "amount_kzt": "923.69",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "4579.54"
+    },
+    {
+      "code": "C03.025.005",
+      "name_ru": "Рентгенография сердца с контрастированием пищевода",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Рентгенография сердца с контрастированием пищевода в косых проекциях",
+          "source_code": "C03.025.005.1",
+          "amount_kzt": "4830.00",
+          "price_text": "4 830 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам»; включение контраста уточнить.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.025.005.1",
+            "Рентгенография сердца с контрастированием пищевода в косых проекциях",
+            "4 830 KZT",
+            "5 800 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Исследование сердца с контрастированием пищевода; в прайсе уточнены косые проекции.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1340,
+        "amount_kzt": "1475.46",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "5228.89"
+    },
+    {
+      "code": "C03.026.005",
+      "name_ru": "Рентгенография гортани с контрастированием",
+      "offers": [
+        {
+          "clinic": "Саркандская ЦРБ",
+          "city": "Сарканд",
+          "source_url": "https://crb-sarkand.kz/ru/node/85",
+          "source_sha256": "e06b0a06ab42df0c789ffda6efe7d87c3769d3729f94cdfa30a093893a86d5c4",
+          "source_label": "Рентгенография гортани с контрастированием",
+          "source_code": "C03.026.005",
+          "amount_kzt": "3711.00",
+          "price_text": "3 711",
+          "price_kind": "listed",
+          "scope": "Взята опубликованная колонка «Сумма», не базовая «Стоимость» и не самостоятельный расчёт коэффициента.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "147",
+            "C03.026.005",
+            "Рентгенография гортани с контрастированием",
+            "2 854,61",
+            "1,3",
+            "3 711",
+            ""
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Недатированный прайс. Его колонка «Стоимость» совпадает с суммой в Excel 2014 года из docs; актуальность на 28.09.2026 не подтверждена. Не использовать как текущую цену.",
+      "match_status": "legacy_or_undated",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1341,
+        "amount_kzt": "2854.61",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "6513.65"
+    },
+    {
+      "code": "C03.027.005",
+      "name_ru": "Рентгеноскопия органов брюшной полости",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Цифровая обзорная рентгеноскопия и рентгенография органов брюшной полости (1 проекция)",
+          "source_code": "C03.027.005.1",
+          "amount_kzt": "4730.00",
+          "price_text": "4 730 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.027.005.1",
+            "Цифровая обзорная рентгеноскопия и рентгенография органов брюшной полости (1 проекция)",
+            "4 730 KZT",
+            "5 700 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "В прайсе комплекс рентгеноскопии и рентгенографии, одна проекция; не цена изолированной рентгеноскопии.",
+      "match_status": "protocol_review",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1342,
+        "amount_kzt": "555.82",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "2099.53"
+    },
+    {
+      "code": "C03.029.005",
+      "name_ru": "Спленопортография",
+      "offers": [],
+      "note": "Текущая платная цена не подтверждена. Поисковый индекс PDF MEDITERRA от 12.11.2024 содержит 150 000 ₸, но файл сейчас не удалось открыть; сумма не включена в предложения.",
+      "match_status": "not_found",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1344,
+        "amount_kzt": "74877.44",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "94473.76"
+    },
+    {
+      "code": "C03.030.005",
+      "name_ru": "Непрямая возвратная спленография",
+      "offers": [],
+      "note": "В проверенных клинических прайсах не найдена. Спленопортография не использована как замена непрямой возвратной спленографии.",
+      "match_status": "not_found",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1345,
+        "amount_kzt": "33420.45",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "47583.72"
+    },
+    {
+      "code": "C03.031.005",
+      "name_ru": "Рентгеноскопическое исследование пищевода с контрастированием",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Рентгеноскопическое исследование пищевода с контрастированием",
+          "source_code": "1.15.17",
+          "amount_kzt": "15750.00",
+          "price_text": "15 750",
+          "price_kind": "listed",
+          "scope": "1 исследование; для контрастных исследований стоимость препарата уточняется отдельно по примечанию прайса.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.15.17",
+            "Рентгеноскопическое исследование пищевода с контрастированием",
+            "1 исследование",
+            "15 750"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1346,
+        "amount_kzt": "7189.81",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "7865.28"
+    },
+    {
+      "code": "C03.032.005",
+      "name_ru": "Рентгеноскопическое исследование желудка с контрастированием (двойное контрастирование)",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Рентгеноскопическое исследование желудка с контрастированием (двойное контрастирование)",
+          "source_code": "1.15.18",
+          "amount_kzt": "15750.00",
+          "price_text": "15 750",
+          "price_kind": "listed",
+          "scope": "1 исследование; для контрастных исследований стоимость препарата уточняется отдельно по примечанию прайса.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.15.18",
+            "Рентгеноскопическое исследование желудка с контрастированием (двойное контрастирование)",
+            "1 исследование",
+            "15 750"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1347,
+        "amount_kzt": "2937.91",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "10061.52"
+    },
+    {
+      "code": "C03.033.005",
+      "name_ru": "Дуоденография",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Дуоденография",
+          "source_code": "C03.033.005.1",
+          "amount_kzt": "4730.00",
+          "price_text": "4 730 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.033.005.1",
+            "Дуоденография",
+            "4 730 KZT",
+            "5 700 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; не вариант с релаксацией.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1348,
+        "amount_kzt": "1481.14",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "5206.28"
+    },
+    {
+      "code": "C03.034.004",
+      "name_ru": "Трансабдоминальная аспирация ворсин хориона под контролем УЗИ",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Трансабдоминальная аспирация ворсин хориона. 1 исследование. Инвазивная пренатальная диагностика: Биопсия хориона",
+          "source_code": "C03.034.004.1",
+          "amount_kzt": "19850.00",
+          "price_text": "19 850 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.034.004.1",
+            "Трансабдоминальная аспирация ворсин хориона. 1 исследование. Инвазивная пренатальная диагностика: Биопсия хориона",
+            "19 850 KZT",
+            "23 800 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Совпадают трансабдоминальный доступ и процедура; включение УЗ-контроля и лабораторного анализа нужно подтвердить.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1301,
+        "amount_kzt": "1574.68",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "8861.79"
+    },
+    {
+      "code": "C03.034.005",
+      "name_ru": "Ирригоскопия/ирригография (двойное контрастирование)",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Ирригоскопия/ирригография (двойное контрастирование)",
+          "source_code": "1.15.20",
+          "amount_kzt": "18900.00",
+          "price_text": "18 900",
+          "price_kind": "listed",
+          "scope": "1 исследование; для контрастных исследований стоимость препарата уточняется отдельно по примечанию прайса.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.15.20",
+            "Ирригоскопия/ирригография (двойное контрастирование)",
+            "1 исследование",
+            "18 900"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1349,
+        "amount_kzt": "999.65",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "9941.56"
+    },
+    {
+      "code": "C03.035.004",
+      "name_ru": "Трансабдоминальный кордоцентез под контролем УЗИ",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Трансабдоминальный кордоцентез. 1 исследование. Инвазивная пренатальная диагностика: Кордоцентез",
+          "source_code": "C03.035.004.1",
+          "amount_kzt": "19850.00",
+          "price_text": "19 850 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.035.004.1",
+            "Трансабдоминальный кордоцентез. 1 исследование. Инвазивная пренатальная диагностика: Кордоцентез",
+            "19 850 KZT",
+            "23 800 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Совпадают трансабдоминальный доступ и процедура; включение УЗ-контроля и лабораторного анализа нужно подтвердить.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1302,
+        "amount_kzt": "1574.68",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "8861.79"
+    },
+    {
+      "code": "C03.035.005",
+      "name_ru": "Дуоденография с релаксацией",
+      "offers": [],
+      "note": "В проверенных клинических прайсах не найден вариант с релаксацией. Обычная дуоденография отдельно найдена, но не подставлена вместо этой услуги.",
+      "match_status": "not_found",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1350,
+        "amount_kzt": "1287.90",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "5002.42"
+    },
+    {
+      "code": "C03.036.004",
+      "name_ru": "Трансабдоминальный плацентоцентез под контролем УЗИ",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Трансабдоминальный плацентоцентез. 1 исследование. Инвазивная пренатальная диагностика: Плацентоцентез",
+          "source_code": "C03.036.004.1",
+          "amount_kzt": "19850.00",
+          "price_text": "19 850 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.036.004.1",
+            "Трансабдоминальный плацентоцентез. 1 исследование. Инвазивная пренатальная диагностика: Плацентоцентез",
+            "19 850 KZT",
+            "23 800 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Совпадают трансабдоминальный доступ и процедура; включение УЗ-контроля и лабораторного анализа нужно подтвердить.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1303,
+        "amount_kzt": "1574.68",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "8861.79"
+    },
+    {
+      "code": "C03.036.005",
+      "name_ru": "Рентгеноскопия тонкой кишки с контрастированием",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Рентгенография, скопия тонкого кишечника (без стоимости контраста)",
+          "source_code": "C03.027.005.2",
+          "amount_kzt": "13230.00",
+          "price_text": "13 230 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.027.005.2",
+            "Рентгенография, скопия тонкого кишечника (без стоимости контраста)",
+            "13 230 KZT",
+            "15 900 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Рентгенография и скопия тонкого кишечника без стоимости контраста; препарат оплачивается отдельно.",
+      "match_status": "protocol_review",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1351,
+        "amount_kzt": "892.14",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "2245.30"
+    },
+    {
+      "code": "C03.046.004",
+      "name_ru": "Соноэластография щитовидной железы",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Соноэластография щитовидной железы",
+          "source_code": "C03.046.004",
+          "amount_kzt": "11030.00",
+          "price_text": "11 030 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.046.004",
+            "Соноэластография щитовидной железы",
+            "11 030 KZT",
+            "13 200 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Совпадают код и название.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1308,
+        "amount_kzt": "1190.27",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "6623.71"
+    },
+    {
+      "code": "C03.047.004",
+      "name_ru": "Соноэластография молочной железы",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Соноэластография молочной железы",
+          "source_code": "C03.047.004",
+          "amount_kzt": "8400.00",
+          "price_text": "8 400 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.047.004",
+            "Соноэластография молочной железы",
+            "8 400 KZT",
+            "10 100 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Совпадают код и название.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1309,
+        "amount_kzt": "1310.44",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "6757.36"
+    },
+    {
+      "code": "C03.048.004",
+      "name_ru": "Соноэластография печени",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Соноэластография печени",
+          "source_code": "C03.048.004",
+          "amount_kzt": "15750.00",
+          "price_text": "15 750 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.048.004",
+            "Соноэластография печени",
+            "15 750 KZT",
+            "18 900 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Совпадают код и название; не подменено фибросканированием.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1310,
+        "amount_kzt": "1190.27",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "4546.99"
+    },
+    {
+      "code": "C03.049.004",
+      "name_ru": "Соноэластография почек",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Соноэластография почек",
+          "source_code": "C03.049.004",
+          "amount_kzt": "8400.00",
+          "price_text": "8 400 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.049.004",
+            "Соноэластография почек",
+            "8 400 KZT",
+            "10 100 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Совпадают код и название.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1311,
+        "amount_kzt": "1310.44",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "6757.36"
+    },
+    {
+      "code": "C03.050.004",
+      "name_ru": "Соноэластография женских половых органов",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "УЗИ гинекологическое с эластографией",
+          "source_code": "C03.050.004.2",
+          "amount_kzt": "8400.00",
+          "price_text": "8 400 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.050.004.2",
+            "УЗИ гинекологическое с эластографией",
+            "8 400 KZT",
+            "10 100 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "В прайсе гинекологическое УЗИ с эластографией; уточнить орган и доступ.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1312,
+        "amount_kzt": "1190.27",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "6623.71"
+    },
+    {
+      "code": "C03.051.004",
+      "name_ru": "Соноэластография предстательной железы",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "УЗИ предстательной железы с эластографией",
+          "source_code": "C03.051.004",
+          "amount_kzt": "6300.00",
+          "price_text": "6 300 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.051.004",
+            "УЗИ предстательной железы с эластографией",
+            "6 300 KZT",
+            "7 600 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "В прайсе УЗИ предстательной железы с эластографией.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1313,
+        "amount_kzt": "6997.81",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "13070.73"
+    },
+    {
+      "code": "C03.051.005",
+      "name_ru": "Рентгеноскопический контроль репозиции и фиксации",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Цифровой рентгеноскопический контроль репозиции и фиксации костных отломков (высокого разрешения)",
+          "source_code": "C03.051.005.1",
+          "amount_kzt": "3890.00",
+          "price_text": "3 890 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.051.005.1",
+            "Цифровой рентгеноскопический контроль репозиции и фиксации костных отломков (высокого разрешения)",
+            "3 890 KZT",
+            "4 700 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Цифровой рентгеноскопический контроль репозиции и фиксации костных отломков.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1373,
+        "amount_kzt": "311.43",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "1305.89"
+    },
+    {
+      "code": "C03.052.004",
+      "name_ru": "Соноэластография периферических лимфоузлов",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Соноэластография региональных лимфоузлов у взрослых",
+          "source_code": "C03.052.004.1",
+          "amount_kzt": "8400.00",
+          "price_text": "8 400 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.052.004.1",
+            "Соноэластография региональных лимфоузлов у взрослых",
+            "8 400 KZT",
+            "10 100 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "В прайсе региональные лимфоузлы у взрослых; уточнить группу узлов.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1314,
+        "amount_kzt": "6997.81",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "13070.73"
+    },
+    {
+      "code": "C03.052.005",
+      "name_ru": "Ортопантомография",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Пантомография",
+          "source_code": "C03.052.005.1",
+          "amount_kzt": "3680.00",
+          "price_text": "3 680 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.052.005.1",
+            "Пантомография",
+            "3 680 KZT",
+            "4 400 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "В прайсе «Пантомография»; подтвердить, что это ортопантомография челюстей.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1374,
+        "amount_kzt": "640.36",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "1442.15"
+    },
+    {
+      "code": "C03.053.004",
+      "name_ru": "Соноэластография мягких тканей",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Соноэластография мягких тканей у взрослых",
+          "source_code": "C03.053.004",
+          "amount_kzt": "8400.00",
+          "price_text": "8 400 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.053.004",
+            "Соноэластография мягких тканей у взрослых",
+            "8 400 KZT",
+            "10 100 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "В прайсе уточнение: для взрослых.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1315,
+        "amount_kzt": "6997.81",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "13070.73"
+    },
+    {
+      "code": "C03.053.005",
+      "name_ru": "Холангиохолецистография внутривенная",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Холангиохолецистография внутривенная",
+          "source_code": "1.15.39",
+          "amount_kzt": "31500.00",
+          "price_text": "31 500",
+          "price_kind": "listed",
+          "scope": "1 исследование; для контрастных исследований стоимость препарата уточняется отдельно по примечанию прайса.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.15.39",
+            "Холангиохолецистография внутривенная",
+            "1 исследование",
+            "31 500"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1375,
+        "amount_kzt": "6461.29",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "15351.56"
+    },
+    {
+      "code": "C03.054.004",
+      "name_ru": "Интраоперационные ультразвуковые исследования",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Интраоперационное УЗИ",
+          "source_code": "1.14.24",
+          "amount_kzt": "9000.00",
+          "price_text": "9 000",
+          "price_kind": "listed",
+          "scope": "1 исследование; окончательный состав цены уточнить.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.14.24",
+            "Интраоперационное УЗИ",
+            "1 исследование",
+            "9 000"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Интраоперационное УЗИ; сокращение полного названия.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1316,
+        "amount_kzt": "1412.53",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "6870.86"
+    },
+    {
+      "code": "C03.055.005",
+      "name_ru": "Фистулохолангиография",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Фистулохолангиография",
+          "source_code": "1.15.40",
+          "amount_kzt": "31500.00",
+          "price_text": "31 500",
+          "price_kind": "listed",
+          "scope": "1 исследование; для контрастных исследований стоимость препарата уточняется отдельно по примечанию прайса.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.15.40",
+            "Фистулохолангиография",
+            "1 исследование",
+            "31 500"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1376,
+        "amount_kzt": "3628.91",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "11423.62"
+    },
+    {
+      "code": "C03.059.005",
+      "name_ru": "Антеградная пиелоуретерография",
+      "offers": [
+        {
+          "clinic": "AQmed",
+          "city": "Алматы",
+          "source_url": "https://kk.aqmed.kz/katalog-medicinskih-uslug",
+          "source_sha256": "7ebaef8cac874ae4fa685ee91d164c76e587f7c4ec01849c76c28a026e0f932d",
+          "source_label": "Антеградная пиелоуретерография",
+          "source_code": null,
+          "amount_kzt": "18100.00",
+          "price_text": "18 100 ₸",
+          "price_kind": "listed",
+          "scope": "Каталог AQmed; цену выбранного филиала и расходных материалов подтвердить.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "Антеградная пиелоуретерография",
+            "18 100 ₸"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; дата действия цены и включение препарата не указаны.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1379,
+        "amount_kzt": "2373.08",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "5933.19"
+    },
+    {
+      "code": "C03.060.005",
+      "name_ru": "Ретроградная пиелоуретерография",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Ретроградная пиелография",
+          "source_code": "1.15.43",
+          "amount_kzt": "10500.00",
+          "price_text": "10 500",
+          "price_kind": "listed",
+          "scope": "1 исследование; окончательный состав цены уточнить.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.15.43",
+            "Ретроградная пиелография",
+            "1 исследование",
+            "10 500"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Прайс указывает ретроградную пиелографию; исследование мочеточника в названии не подтверждено.",
+      "match_status": "protocol_review",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1380,
+        "amount_kzt": "863.63",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "3725.74"
+    },
+    {
+      "code": "C03.061.005",
+      "name_ru": "Цистография нисходящая",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Цистография нисходящая",
+          "source_code": "1.15.44",
+          "amount_kzt": "10500.00",
+          "price_text": "10 500",
+          "price_kind": "listed",
+          "scope": "1 исследование; для контрастных исследований стоимость препарата уточняется отдельно по примечанию прайса.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.15.44",
+            "Цистография нисходящая",
+            "1 исследование",
+            "10 500"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1381,
+        "amount_kzt": "1486.32",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "4014.13"
+    },
+    {
+      "code": "C03.062.005",
+      "name_ru": "Цистография восходящая",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Цистография восходящая",
+          "source_code": "1.15.45",
+          "amount_kzt": "10500.00",
+          "price_text": "10 500",
+          "price_kind": "listed",
+          "scope": "1 исследование; для контрастных исследований стоимость препарата уточняется отдельно по примечанию прайса.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.15.45",
+            "Цистография восходящая",
+            "1 исследование",
+            "10 500"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1382,
+        "amount_kzt": "1486.32",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "4014.13"
+    },
+    {
+      "code": "C03.063.005",
+      "name_ru": "Микционная цистоуретерография",
+      "offers": [],
+      "note": "Не найдена подтверждённая платная цена именно этой позиции. Проверялся также вариант написания «микционная цистоуретрография»; обычная цистография и КТ не подставлены.",
+      "match_status": "not_found",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1383,
+        "amount_kzt": "1348.30",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "4320.02"
+    },
+    {
+      "code": "C03.064.005",
+      "name_ru": "Уретрография (нисходящая, восходящая)",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Уретрография (нисходящая, восходящая)",
+          "source_code": "1.15.46",
+          "amount_kzt": "12600.00",
+          "price_text": "12 600",
+          "price_kind": "listed",
+          "scope": "1 исследование; для контрастных исследований стоимость препарата уточняется отдельно по примечанию прайса.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.15.46",
+            "Уретрография (нисходящая, восходящая)",
+            "1 исследование",
+            "12 600"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1384,
+        "amount_kzt": "1718.40",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "6995.38"
+    },
+    {
+      "code": "C03.065.005",
+      "name_ru": "Пневмоперитонеум, ретропневмоперитонеум",
+      "offers": [],
+      "note": "В проверенных клинических прайсах не найден диагностический пневмоперитонеум/ретропневмоперитонеум; цена лапароскопической операции не является заменой.",
+      "match_status": "not_found",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1385,
+        "amount_kzt": "1639.15",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "6970.27"
+    },
+    {
+      "code": "C03.066.005",
+      "name_ru": "Фистулография",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Фистулография",
+          "source_code": "1.15.47",
+          "amount_kzt": "8400.00",
+          "price_text": "8 400",
+          "price_kind": "listed",
+          "scope": "1 исследование; для контрастных исследований стоимость препарата уточняется отдельно по примечанию прайса.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.15.47",
+            "Фистулография",
+            "1 исследование",
+            "8 400"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1386,
+        "amount_kzt": "1454.15",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "4402.39"
+    },
+    {
+      "code": "C03.071.005",
+      "name_ru": "Томография гортани",
+      "offers": [
+        {
+          "clinic": "Амбулаторный центр",
+          "city": "Усть-Каменогорск",
+          "source_url": "https://ambulatory.kz/diagnostika/rentgen-diagnostika/",
+          "source_sha256": "424d9e3d269cd5899fc641b518b59caa71b337e48cf1ea23467344f04d8c7d22",
+          "source_label": "Томография костей черепа, придаточных пазух носа, турецкого седла, носоглотки, гортани, височных костей, височно-нижнечелюстных суставов",
+          "source_code": null,
+          "amount_kzt": "4200.00",
+          "price_text": "4 200",
+          "price_kind": "listed",
+          "scope": "Опубликованная общая позиция; не доказано, что сумма покрывает все перечисленные области одновременно.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "Томография костей черепа, придаточных пазух носа, турецкого седла, носоглотки, гортани, височных костей, височно-нижнечелюстных суставов",
+            "4 200"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Общая строка прайса для нескольких областей в разделе линейной томографии; цену нужной зоны и число срезов подтвердить. Не КТ.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1390,
+        "amount_kzt": "1178.76",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "4550.86"
+    },
+    {
+      "code": "C03.072.005",
+      "name_ru": "Томография носоглотки, пазух носа",
+      "offers": [
+        {
+          "clinic": "Амбулаторный центр",
+          "city": "Усть-Каменогорск",
+          "source_url": "https://ambulatory.kz/diagnostika/rentgen-diagnostika/",
+          "source_sha256": "424d9e3d269cd5899fc641b518b59caa71b337e48cf1ea23467344f04d8c7d22",
+          "source_label": "Томография костей черепа, придаточных пазух носа, турецкого седла, носоглотки, гортани, височных костей, височно-нижнечелюстных суставов",
+          "source_code": null,
+          "amount_kzt": "4200.00",
+          "price_text": "4 200",
+          "price_kind": "listed",
+          "scope": "Опубликованная общая позиция; не доказано, что сумма покрывает все перечисленные области одновременно.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "Томография костей черепа, придаточных пазух носа, турецкого седла, носоглотки, гортани, височных костей, височно-нижнечелюстных суставов",
+            "4 200"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Общая строка прайса для нескольких областей в разделе линейной томографии; цену нужной зоны и число срезов подтвердить. Не КТ.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1391,
+        "amount_kzt": "1907.01",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "9412.25"
+    },
+    {
+      "code": "C03.073.005",
+      "name_ru": "Томография черепа",
+      "offers": [
+        {
+          "clinic": "Амбулаторный центр",
+          "city": "Усть-Каменогорск",
+          "source_url": "https://ambulatory.kz/diagnostika/rentgen-diagnostika/",
+          "source_sha256": "424d9e3d269cd5899fc641b518b59caa71b337e48cf1ea23467344f04d8c7d22",
+          "source_label": "Томография костей черепа, придаточных пазух носа, турецкого седла, носоглотки, гортани, височных костей, височно-нижнечелюстных суставов",
+          "source_code": null,
+          "amount_kzt": "4200.00",
+          "price_text": "4 200",
+          "price_kind": "listed",
+          "scope": "Опубликованная общая позиция; не доказано, что сумма покрывает все перечисленные области одновременно.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "Томография костей черепа, придаточных пазух носа, турецкого седла, носоглотки, гортани, височных костей, височно-нижнечелюстных суставов",
+            "4 200"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Общая строка прайса для нескольких областей в разделе линейной томографии; цену нужной зоны и число срезов подтвердить. Не КТ.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1392,
+        "amount_kzt": "2125.94",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "9628.65"
+    },
+    {
+      "code": "C03.076.005",
+      "name_ru": "Лимфография",
+      "offers": [
+        {
+          "clinic": "Саркандская ЦРБ",
+          "city": "Сарканд",
+          "source_url": "https://crb-sarkand.kz/ru/node/85",
+          "source_sha256": "e06b0a06ab42df0c789ffda6efe7d87c3769d3729f94cdfa30a093893a86d5c4",
+          "source_label": "Лимфография",
+          "source_code": "C03.076.005",
+          "amount_kzt": "100341.00",
+          "price_text": "100 341",
+          "price_kind": "listed",
+          "scope": "Взята опубликованная колонка «Сумма», не базовая «Стоимость» и не самостоятельный расчёт коэффициента.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "186",
+            "C03.076.005",
+            "Лимфография",
+            "77 185,46",
+            "1,3",
+            "100 341",
+            ""
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Недатированный прайс. Его колонка «Стоимость» совпадает с суммой в Excel 2014 года из docs; актуальность на 28.09.2026 не подтверждена. Не использовать как текущую цену.",
+      "match_status": "legacy_or_undated",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1393,
+        "amount_kzt": "77185.46",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "95354.68"
+    },
+    {
+      "code": "C03.077.005",
+      "name_ru": "Фистулоангиография под контролем ЭОП",
+      "offers": [],
+      "note": "В проверенных клинических прайсах не найдена фистулоангиография именно под контролем ЭОП. Обычная фистулография не использована как замена.",
+      "match_status": "not_found",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1394,
+        "amount_kzt": "940.53",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "3145.51"
+    },
+    {
+      "code": "C03.078.005",
+      "name_ru": "Дакриоцистография",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Рентгенография слезных путей с контрастированием",
+          "source_code": "C03.081.005.1",
+          "amount_kzt": "6300.00",
+          "price_text": "6 300 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.081.005.1",
+            "Рентгенография слезных путей с контрастированием",
+            "6 300 KZT",
+            "7 600 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название источника — рентгенография слёзных путей с контрастированием. Код источника отличается от тарификатора; сопоставление по описанию.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1395,
+        "amount_kzt": "424.03",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "1702.01"
+    },
+    {
+      "code": "C03.080.005",
+      "name_ru": "Рентгенография орбит по Резе",
+      "offers": [
+        {
+          "clinic": "ЦГКБ Алматы",
+          "city": "Алматы",
+          "source_url": "https://almaty-cgkb.kz/kz/prajs-parak/",
+          "source_sha256": "86b8aa1aa68320b379b42399e9aeeb041eefaad71310f63177886954687719e8",
+          "source_label": "Рентгенография орбит по РЕЗЕ",
+          "source_code": "1.15.49",
+          "amount_kzt": "7350.00",
+          "price_text": "7 350",
+          "price_kind": "listed",
+          "scope": "1 исследование; для контрастных исследований стоимость препарата уточняется отдельно по примечанию прайса.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "1.15.49",
+            "Рентгенография орбит по РЕЗЕ",
+            "1 исследование",
+            "7 350"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает; период действия цены на 28.09.2026 отдельно не подтверждён.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1396,
+        "amount_kzt": "799.56",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "2612.27"
+    },
+    {
+      "code": "C03.081.005",
+      "name_ru": "Сиалография",
+      "offers": [
+        {
+          "clinic": "Многопрофильная городская больница скорой медицинской помощи",
+          "city": "Петропавловск",
+          "source_url": "https://kbka.sko.kz/kyly-kyzmetter",
+          "source_sha256": "2177ce96e170dfbd44e26d6697bad41e9857b75f9bacdb75ae73ebf93aa4b95f",
+          "source_label": "Сиалограмма",
+          "source_code": null,
+          "amount_kzt": "7300.00",
+          "price_text": "7 300",
+          "price_kind": "listed",
+          "scope": "1 исследование; окончательный состав цены уточнить.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "Сиалограмма",
+            "1 зерттеу",
+            "7 300"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название в прайсе «Сиалограмма»; подтвердить протокол и включение контраста.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1397,
+        "amount_kzt": "1466.66",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "5370.06"
+    },
+    {
+      "code": "C03.086.005",
+      "name_ru": "Пункционная/аспирационная биопсия под стереотаксическим контролем",
+      "offers": [
+        {
+          "clinic": "Национальный научный онкологический центр",
+          "city": "Астана",
+          "source_url": "https://cancercenter.kz/ru/platnye-uslugi",
+          "source_sha256": "3ecdb563b3e1d710ccae710d063994446abaaaa95fd2400565bd167d82cc6297",
+          "source_label": "Пункционная биопсия молочной железы под стереотаксическим контролем на цифровом маммографе",
+          "source_code": "04.05.05",
+          "amount_kzt": "42000.00",
+          "price_text": "42 000",
+          "price_kind": "listed",
+          "scope": "Таблица «Цена тенге, с учетом НДС»: 42 000; в таблице без НДС 40 000. Цена не пересчитывалась самостоятельно.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "583",
+            "04.05.05",
+            "Пункционная биопсия молочной железы под стереотаксическим контролем на цифровом маммографе",
+            "услуга",
+            "42 000"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Только биопсия молочной железы на цифровом маммографе; нельзя переносить цену на другие органы или любую аспирационную биопсию.",
+      "match_status": "protocol_review",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1401,
+        "amount_kzt": "8948.45",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "19957.29"
+    },
+    {
+      "code": "C03.087.005",
+      "name_ru": "Продольная томография органов грудной клетки",
+      "offers": [
+        {
+          "clinic": "Амбулаторный центр",
+          "city": "Усть-Каменогорск",
+          "source_url": "https://ambulatory.kz/diagnostika/rentgen-diagnostika/",
+          "source_sha256": "424d9e3d269cd5899fc641b518b59caa71b337e48cf1ea23467344f04d8c7d22",
+          "source_label": "Томография органов грудной клетки, верхушек во Флешнеру",
+          "source_code": null,
+          "amount_kzt": "6000.00",
+          "price_text": "6 000",
+          "price_kind": "listed",
+          "scope": "Не компьютерная томография; дата действия прайса не указана.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "Томография органов грудной клетки, верхушек во Флешнеру",
+            "6 000"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Раздел линейной томографии; строка включает томографию верхушек по Флейшнеру. Объём исследования уточнить.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1402,
+        "amount_kzt": "1133.21",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "3246.06"
+    },
+    {
+      "code": "C03.089.005",
+      "name_ru": "Томография костей и суставов",
+      "offers": [
+        {
+          "clinic": "Саркандская ЦРБ",
+          "city": "Сарканд",
+          "source_url": "https://crb-sarkand.kz/ru/node/85",
+          "source_sha256": "e06b0a06ab42df0c789ffda6efe7d87c3769d3729f94cdfa30a093893a86d5c4",
+          "source_label": "Томография костей и суставов",
+          "source_code": "C03.089.005",
+          "amount_kzt": "3398.00",
+          "price_text": "3 398",
+          "price_kind": "listed",
+          "scope": "Взята опубликованная колонка «Сумма», не базовая «Стоимость» и не самостоятельный расчёт коэффициента.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "189",
+            "C03.089.005",
+            "Томография костей и суставов",
+            "2 614,10",
+            "1,3",
+            "3 398",
+            ""
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Недатированный прайс. Его колонка «Стоимость» совпадает с суммой в Excel 2014 года из docs; актуальность на 28.09.2026 не подтверждена. Не использовать как текущую цену.",
+      "match_status": "legacy_or_undated",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1403,
+        "amount_kzt": "2614.10",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "5259.05"
+    },
+    {
+      "code": "C03.090.005",
+      "name_ru": "Томография позвоночника",
+      "offers": [
+        {
+          "clinic": "Саркандская ЦРБ",
+          "city": "Сарканд",
+          "source_url": "https://crb-sarkand.kz/ru/node/85",
+          "source_sha256": "e06b0a06ab42df0c789ffda6efe7d87c3769d3729f94cdfa30a093893a86d5c4",
+          "source_label": "Томография позвоночника",
+          "source_code": "C03.090.005",
+          "amount_kzt": "3388.00",
+          "price_text": "3 388",
+          "price_kind": "listed",
+          "scope": "Взята опубликованная колонка «Сумма», не базовая «Стоимость» и не самостоятельный расчёт коэффициента.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "190",
+            "C03.090.005",
+            "Томография позвоночника",
+            "2 606,44",
+            "1,3",
+            "3 388",
+            ""
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Недатированный прайс. Его колонка «Стоимость» совпадает с суммой в Excel 2014 года из docs; актуальность на 28.09.2026 не подтверждена. Не использовать как текущую цену.",
+      "match_status": "legacy_or_undated",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1404,
+        "amount_kzt": "2606.44",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "5259.05"
+    },
+    {
+      "code": "C03.092.005",
+      "name_ru": "Рентгеновская денситометрия всего скелета",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Остеоденситометрия всего тела",
+          "source_code": "C03.092.005.1",
+          "amount_kzt": "15225.00",
+          "price_text": "15 225 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.092.005.1",
+            "Остеоденситометрия всего тела",
+            "15 225 KZT",
+            "18 300 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Остеоденситометрия всего тела; рентгеновский метод нужно подтвердить.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1405,
+        "amount_kzt": "635.06",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "6012.09"
+    },
+    {
+      "code": "C03.093.005",
+      "name_ru": "Контрастная бронхография",
+      "offers": [],
+      "note": "Текущая платная цена не подтверждена. Поисковый индекс PDF ЦДНМП с 2023 в имени содержит 6 300 ₸ за бронхографию + скопию, 2 проекции; оригинал при прямой загрузке возвращает HTML, поэтому сумма не включена в предложения.",
+      "match_status": "not_found",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1408,
+        "amount_kzt": "2789.18",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "9593.02"
+    },
+    {
+      "code": "C03.094.005",
+      "name_ru": "Рентгенография зуба внеротовая",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Рентгенография зуба внеротовая",
+          "source_code": "C03.094.005.1",
+          "amount_kzt": "740.00",
+          "price_text": "740 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.094.005.1",
+            "Рентгенография зуба внеротовая",
+            "740 KZT",
+            "900 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Название совпадает.",
+      "match_status": "published_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1329,
+        "amount_kzt": "236.88",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "435.09"
+    },
+    {
+      "code": "C03.104.005",
+      "name_ru": "Рентгеновская денситометрия поясничного отдела позвоночника",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Остеоденситометрия поясничного отдела позвоночника",
+          "source_code": "C03.104.005.2",
+          "amount_kzt": "13125.00",
+          "price_text": "13 125 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.104.005.2",
+            "Остеоденситометрия поясничного отдела позвоночника",
+            "13 125 KZT",
+            "15 800 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Остеоденситометрия поясничного отдела; рентгеновский метод нужно подтвердить.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1406,
+        "amount_kzt": "635.06",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "3569.66"
+    },
+    {
+      "code": "C03.105.005",
+      "name_ru": "Рентгеновская денситометрия тазобедренных суставов",
+      "offers": [
+        {
+          "clinic": "University Medical Center",
+          "city": "Астана",
+          "source_url": "https://umc.edu.kz/pricelist/",
+          "source_sha256": "c95d2444d87ebe4a9bebb9e7d55ac6fa38496ccf9e9560cabe891a6704efe76e",
+          "source_label": "Остеоденситометрия тазобедренных суставов",
+          "source_code": "C03.105.005.1",
+          "amount_kzt": "13125.00",
+          "price_text": "13 125 KZT",
+          "price_kind": "listed",
+          "scope": "Колонка «Резидентам». Цена для нерезидентов отличается; специальные тарифы Check up исключены.",
+          "effective_date_verified": false,
+          "evidence_row": [
+            "C03.105.005.1",
+            "Остеоденситометрия тазобедренных суставов",
+            "13 125 KZT",
+            "15 800 KZT"
+          ],
+          "observed_on": "2026-09-28",
+          "effective_from": null
+        }
+      ],
+      "note": "Остеоденситометрия тазобедренных суставов; рентгеновский метод нужно подтвердить.",
+      "match_status": "proposed_match",
+      "approved_tariff_paid_kzt": null,
+      "legacy_reference": {
+        "file": "docs/src/tarifikator-prilozhenii.xlsx",
+        "sheet_index": 0,
+        "row": 1407,
+        "amount_kzt": "635.06",
+        "current_price": false
+      },
+      "base_tariff_reference_kzt": "2664.57"
+    }
+  ]
+}

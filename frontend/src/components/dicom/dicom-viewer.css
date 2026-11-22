@@ -1,0 +1,155 @@
+/* Scoped, always-dark imaging workspace: independent of the rest of the RIS theme. */
+.dwv-viewer {
+  --dwv-bg: #0b1017;
+  --dwv-panel: #131c27;
+  --dwv-border: #283441;
+  --dwv-text: #dde6ef;
+  --dwv-muted: #92a4b7;
+  --dwv-accent: #62c9e8;
+  color-scheme: dark;
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: var(--viewer-height, 680px);
+  min-height: 420px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--dwv-border);
+  border-radius: 10px;
+  background: var(--dwv-bg);
+  color: var(--dwv-text);
+  font-family: var(--font-main);
+  font-size: 12px;
+}
+.dwv-viewer button, .dwv-viewer select, .dwv-viewer input { font: inherit; }
+.dwv-viewer button {
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  border: 0;
+}
+.dwv-viewer button:disabled { opacity: .3; cursor: default; }
+.dwv-viewer button:focus-visible, .dwv-viewer select:focus-visible, .dwv-viewer input:focus-visible {
+  outline: 2px solid var(--dwv-accent);
+  outline-offset: -2px;
+}
+.dwv-viewer button:not(:disabled):hover { background: #233444; color: #fff; }
+.dwv-viewer button.is-active { color: var(--dwv-accent); background: #193747; }
+.dwv-workspace-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--dwv-border);
+  background: #17212e;
+  flex-shrink: 0;
+}
+.dwv-series-toggle { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 5px; }
+.dwv-count { background: #2c3b4a; color: #c5d6e5; padding: 1px 6px; border-radius: 4px; font-size: 11px; }
+.dwv-workspace-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dwv-workspace-title strong { font-weight: 550; }
+.dwv-workspace-title > span { color: var(--dwv-muted); font-size: 10px; margin-left: 8px; }
+.dwv-header-actions { display: flex; align-items: center; gap: 5px; }
+.dwv-study-mode { color: #b3c0ce; border: 1px solid #354454; padding: 3px 7px; font-size: 10px; border-radius: 4px; margin-right: 6px; white-space: nowrap; }
+.dwv-icon-button { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 5px; }
+.dwv-workspace-body { display: flex; flex: 1; min-height: 0; min-width: 0; position: relative; }
+.dwv-series-panel { width: 178px; flex-shrink: 0; background: #101923; padding: 14px 10px; overflow: auto; border-right: 1px solid var(--dwv-border); }
+.dwv-panel-label { font-size: 9px; letter-spacing: 1px; color: var(--dwv-muted); margin-bottom: 14px; }
+.dwv-viewer .dwv-series-card { display: flex; flex-direction: column; gap: 10px; text-align: left; width: 100%; padding: 12px 10px; margin-bottom: 10px; border: 1px solid #2c3c4d; border-radius: 6px; background: #19232f; }
+.dwv-series-card-top { display: flex; justify-content: space-between; align-items: center; color: var(--dwv-muted); }
+.dwv-series-card-top > span:first-child { font-size: 17px; font-weight: 650; color: #dce7f2; }
+.dwv-series-card strong { font-size: 11px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+.dwv-series-card > span { color: var(--dwv-muted); font-size: 10px; }
+.dwv-viewer .dwv-series-card.is-selected { border-color: var(--dwv-accent); background: #183341; box-shadow: inset 3px 0 var(--dwv-accent); }
+.dwv-series-note { margin-top: 20px; color: var(--dwv-muted); font-size: 10px; line-height: 1.6; }
+.dwv-canvas-panel { display: flex; flex: 1; min-width: 0; min-height: 0; }
+.dwv-tool-rail { width: 64px; flex-shrink: 0; display: flex; flex-direction: column; align-items: stretch; gap: 3px; padding: 8px 6px; background: #131c27; border-right: 1px solid var(--dwv-border); overflow-y: auto; }
+.dwv-tool { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 49px; flex-shrink: 0; border-radius: 6px; }
+.dwv-tool svg { width: 21px; height: 21px; }
+.dwv-tool > span { font-size: 8px; line-height: 1; letter-spacing: .1px; }
+.dwv-tool.is-active { box-shadow: inset 2px 0 var(--dwv-accent); }
+.dwv-tool-section { margin-top: 12px; }
+.dwv-image-workspace { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
+.dwv-image-toolbar { display: flex; align-items: center; gap: 5px; padding: 5px 10px; min-height: 44px; background: #101821; border-bottom: 1px solid var(--dwv-border); overflow-x: auto; flex-shrink: 0; }
+.dwv-preset { display: flex; align-items: center; gap: 8px; color: var(--dwv-muted); white-space: nowrap; }
+.dwv-preset select { width: 155px; height: 30px; padding: 3px 8px; border: 1px solid #314152; border-radius: 5px; color: #dce5ef; background: #1b2836; cursor: pointer; }
+.dwv-preset select:disabled { opacity: .4; }
+.dwv-toolbar-divider { width: 1px; height: 20px; background: var(--dwv-border); margin: 0 6px; flex-shrink: 0; }
+.dwv-annotation-count { color: var(--dwv-muted); font-size: 10px; white-space: nowrap; margin-left: auto; padding-left: 5px; }
+.dwv-viewport { position: relative; flex: 1; min-height: 0; min-width: 0; overflow: hidden; background: #030507; }
+.dwv-layer-group { position: absolute; inset: 0; overflow: hidden; touch-action: none; }
+/* DWV fits and positions both pixel and annotation layers in the same coordinate system. */
+.dwv-layer-group .layer { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.dwv-layer-group canvas { vertical-align: middle; }
+.dwv-layer-group:focus { outline: none; }
+.dwv-viewport:focus-within { box-shadow: inset 0 0 0 1px #45687b; }
+.dwv-overlay { position: absolute; left: 16px; right: 16px; display: flex; gap: 10px; pointer-events: none; color: #d2e0e9; font-size: 12px; line-height: 1.4; text-shadow: 0 1px 3px #000; z-index: 2; font-variant-numeric: tabular-nums; }
+.dwv-overlay small { display: block; font-size: 10px; color: #9eafbf; margin-top: 3px; }
+.dwv-overlay-top { top: 14px; align-items: flex-start; max-width: calc(100% - 32px); }
+.dwv-overlay-top > span:last-child { min-width: 0; }
+.dwv-overlay-top small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: min(450px, 55cqw); }
+.dwv-modality { display: inline-flex; align-items: center; justify-content: center; padding: 3px 6px; font-size: 10px; font-weight: 650; border: 1px solid #526272; border-radius: 3px; background: #101923b0; }
+.dwv-overlay-bottom { bottom: 14px; justify-content: space-between; align-items: end; }
+.dwv-overlay-bottom > span:last-child { text-align: right; font-family: var(--font-mono); font-size: 11px; }
+.dwv-muted { color: var(--dwv-muted); }
+.dwv-navigation { display: flex; align-items: center; gap: 5px; padding: 6px 10px; flex-shrink: 0; min-height: 44px; border-top: 1px solid var(--dwv-border); background: #131c27; }
+.dwv-slice-slider { flex: 1; width: 0; min-width: 30px; accent-color: #62c9e8; cursor: pointer; height: 18px; }
+.dwv-slice-number, .dwv-zoom-number { color: #b8cada; text-align: center; font: 11px var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dwv-slice-number { min-width: 65px; }
+.dwv-zoom-number { min-width: 40px; }
+.dwv-statusline { display: flex; justify-content: space-between; gap: 18px; padding: 5px 12px; min-height: 26px; color: var(--dwv-muted); font-size: 10px; border-top: 1px solid #202b38; background: #101821; flex-shrink: 0; }
+.dwv-statusline > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dwv-statusline > span:last-child { white-space: nowrap; font-size: 9px; }
+.dwv-statusline b { color: #bbcfdd; font-weight: 500; }
+.dwv-viewer-message { flex: 1; display: grid; place-content: center; padding: 25px; text-align: center; line-height: 1.6; color: #a9bdcd; }
+.dwv-viewport > .dwv-viewer-message { position: absolute; inset: 0; background: #101821eb; z-index: 4; }
+.dwv-viewer-message.is-error { color: #ffb4b0; }
+.dwv-loading { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #060c14cc; color: #b8cada; z-index: 3; }
+.dwv-loading progress { width: 140px; height: 3px; accent-color: #62c9e8; }
+.dwv-loading-ring { width: 25px; height: 25px; border: 2px solid #2c4053; border-top-color: #62c9e8; border-radius: 50%; animation: dwv-loading-spin 1s linear infinite; }
+@keyframes dwv-loading-spin { to { transform: rotate(360deg); } }
+.dwv-help-panel { position: absolute; top: 50px; right: 8px; z-index: 10; width: min(350px, calc(100% - 16px)); max-height: calc(100% - 60px); overflow: auto; padding: 16px; background: #192633; border: 1px solid #3a4d60; border-radius: 8px; box-shadow: 0 12px 30px #0008; }
+.dwv-help-panel > div { display: flex; align-items: center; justify-content: space-between; }
+.dwv-help-panel p { font-size: 12px; line-height: 1.6; margin: 12px 0 0; color: #b7c6d5; }
+.dwv-help-panel .dwv-help-license { border-top: 1px solid var(--dwv-border); padding-top: 12px; font-size: 10px; }
+.dwv-clear-dialog { position: absolute; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(340px, calc(100% - 24px)); display: flex; flex-direction: column; gap: 15px; padding: 20px; border-radius: 8px; border: 1px solid #41556a; background: #192633; box-shadow: 0 12px 35px #000b; }
+.dwv-clear-dialog > span { color: var(--dwv-muted); line-height: 1.5; }
+.dwv-clear-dialog > div { display: flex; justify-content: flex-end; gap: 8px; }
+.dwv-clear-dialog button { padding: 6px 10px; border-radius: 5px; background: #2b3e50; }
+.dwv-clear-dialog button.is-danger { color: #ffb4b0; }
+.dicom-viewer.dwv-viewer:fullscreen { height: 100dvh; min-height: 0; border: 0; border-radius: 0; padding: 0; background: var(--dwv-bg); }
+.app-content.app-content--viewer { margin: 8px !important; padding: 0 !important; background: #0b1017 !important; border-color: #283441 !important; height: calc(100dvh - 72px); min-height: 480px; overflow: hidden !important; }
+.dicom-viewer-page { height: 100%; display: flex; flex-direction: column; min-width: 0; color: #dce5ef; }
+.dicom-viewer-page > .dwv-viewer { flex: 1; min-height: 0; border: 0; border-radius: 0; }
+.dicom-study-header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; min-height: 58px; background: #1b2735; border-bottom: 1px solid #354555; flex-shrink: 0; }
+.dicom-study-header button { color: #c8d6e4; border: 1px solid #405266; background: #223345; border-radius: 5px; display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; cursor: pointer; }
+.dicom-study-heading { min-width: 0; flex: 1; }
+.dicom-study-heading strong { font-size: 13px; font-weight: 600; }
+.dicom-study-heading small { display: block; color: #a6b8c9; font-size: 10px; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@container (max-width: 760px) {
+  .dwv-workspace-title > span, .dwv-study-mode, .dwv-preset > span, .dwv-annotation-count { display: none; }
+  .dwv-series-panel { position: absolute; top: 0; bottom: 0; left: 0; z-index: 6; box-shadow: 8px 0 20px #0009; }
+  .dwv-preset select { width: 130px; }
+  .dwv-image-toolbar { gap: 2px; padding: 5px 6px; }
+  .dwv-toolbar-divider { margin: 0 3px; }
+  .dwv-status-hint { display: none; }
+}
+@container (max-width: 520px) {
+  .dwv-workspace-header { gap: 6px; padding: 5px 6px; }
+  .dwv-workspace-title { font-size: 10px; }
+  .dwv-tool-rail { width: 46px; padding: 6px 3px; }
+  .dwv-tool { min-height: 43px; }
+  .dwv-tool > span { display: none; }
+  .dwv-icon-button { width: 28px; height: 30px; }
+  .dwv-overlay { left: 10px; right: 10px; font-size: 10px; }
+  .dwv-overlay small { font-size: 8px; }
+  .dwv-navigation { padding: 4px; gap: 2px; }
+  .dwv-slice-number { min-width: 48px; font-size: 9px; }
+  .dwv-zoom-number { min-width: 32px; font-size: 9px; }
+  .dwv-statusline > span:last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dwv-loading-ring { animation: none; }
+}

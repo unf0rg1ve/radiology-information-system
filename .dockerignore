@@ -1,0 +1,15 @@
+.git
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache
+.env*
+docs
+tmp
+*.docx
+*.py
+backend
+orthanc
+dwv-develop/tests
+dwv-develop/dev
+dwv-develop/.git

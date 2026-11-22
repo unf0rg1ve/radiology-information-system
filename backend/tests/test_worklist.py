@@ -163,6 +163,8 @@ async def test_radiologist_cannot_mark_arrived(client, test_db, monkeypatch):
 @pytest.mark.asyncio
 async def test_radiologist_worklist_defaults_to_reports(client, test_db, monkeypatch):
     scheduled = await _make_worklist_order(test_db, "RAD002", "SCHEDULED")
+    arrived = await _make_worklist_order(test_db, "RAD004", "ARRIVED")
+    acquired = await _make_worklist_order(test_db, "RAD005", "ACQUIRED")
     to_report = await _make_worklist_order(test_db, "RAD003", "TO_REPORT")
     radiologist = await _make_user(test_db, "radiologist_worklist", "RADIOLOGIST")
 
@@ -176,6 +178,8 @@ async def test_radiologist_worklist_defaults_to_reports(client, test_db, monkeyp
 
     assert response.status_code == 200
     ids = {row["id"] for row in response.json()}
+    assert str(arrived.id) in ids
+    assert str(acquired.id) in ids
     assert str(to_report.id) in ids
     assert str(scheduled.id) not in ids
 

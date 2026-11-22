@@ -98,5 +98,6 @@ class PatientSearchResult(BaseModel):
     phone: str | None
     last_study: str | None = None
     benefit_category: str
+    last_order_id: UUID | None = None
     last_order_status: str | None = None
     last_order_arrived_at: datetime | None = None

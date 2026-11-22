@@ -1,11 +1,14 @@
 import json
+import os
 import urllib.request
 import urllib.error
 
 import orthanc
 
-RIS_WEBHOOK_URL = "http://backend:8000/api/webhook/orthanc/stored"
-WEBHOOK_SECRET = "ris-orthanc-webhook-secret"
+RIS_WEBHOOK_URL = os.environ.get(
+    "RIS_WEBHOOK_URL", "http://backend:8000/api/webhook/orthanc/stored"
+)
+WEBHOOK_SECRET = os.environ.get("WEBHOOK_SECRET", "")
 
 
 def OnStoredInstance(dicom, instanceId):

@@ -5,13 +5,14 @@ import {
 } from 'antd';
 import {
   SearchOutlined, PlusOutlined, UserOutlined,
-  FileTextOutlined, HistoryOutlined, EditOutlined,
+  FileTextOutlined, HistoryOutlined, EditOutlined, CheckOutlined,
 } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { aiApi, patientsApi } from '../api/client';
+import { aiApi, patientsApi, worklistApi } from '../api/client';
 import { handleApiError } from '../api/errorHandler';
+import { useAuthStore } from '../stores/authStore';
 
 const { Title, Text } = Typography;
 
@@ -30,6 +31,8 @@ const STATUS_MAP: Record<string, { label: string; color: string }> = {
 
 export const PatientsPage: React.FC = () => {
   const { t } = useTranslation();
+  const isReferrer = useAuthStore((state) => state.user?.role === 'REFERRER');
+  const canMarkArrived = useAuthStore((state) => ['REGISTRAR', 'ADMIN'].includes(state.user?.role || ''));
   const [patients, setPatients] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState('');
@@ -94,6 +97,17 @@ export const PatientsPage: React.FC = () => {
       fetchPatients();
     } catch (error: any) {
       handleApiError(error, editForm);
+    }
+  };
+
+  const markPatientArrived = async (record: any) => {
+    if (!record.last_order_id) return;
+    try {
+      await worklistApi.markArrived(record.last_order_id);
+      message.success('Прибытие пациента отмечено');
+      fetchPatients();
+    } catch (error: any) {
+      message.error(error.response?.data?.detail || t('common.error'));
     }
   };
 
@@ -191,13 +205,19 @@ export const PatientsPage: React.FC = () => {
     {
       title: '',
       key: 'actions',
-      width: 160,
+      width: canMarkArrived ? 210 : 160,
       render: (_: any, record: any) => (
         <Space size="small">
-          <Button type="text" size="small" icon={<EditOutlined />}
-            onClick={() => openEdit(record)} title={t('common.edit')} />
-          <Button type="text" size="small" icon={<HistoryOutlined />}
-            onClick={() => openHistory(record.id)} title={t('patients.history')} />
+          {canMarkArrived && record.last_order_id && ['NEW', 'SCHEDULED'].includes(record.last_order_status) && (
+            <Button type="link" size="small" icon={<CheckOutlined />}
+              onClick={() => markPatientArrived(record)} title="Отметить прибытие">
+              Прибыл
+            </Button>
+          )}
+          {!isReferrer && <Button type="text" size="small" icon={<EditOutlined />}
+            onClick={() => openEdit(record)} title={t('common.edit')} />}
+          {(!isReferrer || record.last_order_status) && <Button type="text" size="small" icon={<HistoryOutlined />}
+            onClick={() => openHistory(record.id)} title={t('patients.history')} />}
           <Button type="text" size="small" icon={<FileTextOutlined />}
             onClick={() => navigate(`/orders?patient_id=${record.id}`)} title={t('nav.orders')} />
         </Space>

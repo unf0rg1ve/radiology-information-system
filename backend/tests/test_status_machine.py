@@ -19,6 +19,9 @@ class TestValidTransitions:
     def test_new_to_scheduled(self):
         validate_status_transition("NEW", "SCHEDULED")
 
+    def test_new_walk_in_can_be_marked_arrived(self):
+        validate_status_transition("NEW", "ARRIVED")
+
     def test_new_to_cancelled(self):
         validate_status_transition("NEW", "CANCELLED")
 

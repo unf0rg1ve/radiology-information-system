@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import {
   Table, Button, Modal, Form, FormInstance, Select, Input, message,
   Space, Tag, Typography, Spin, Row, Col, Popconfirm, Drawer, List, Card,
-  DatePicker,
+  DatePicker, Alert,
 } from 'antd';
 import {
   PlusOutlined, FileTextOutlined, StopOutlined, DownloadOutlined,
@@ -32,6 +32,42 @@ const STATUS_MAP: Record<string, { label: string; color: string }> = {
 
 const MODALITY_OPTIONS = ['CT', 'MR', 'US', 'MG', 'CR', 'XA', 'OT'];
 
+// Kept separate so each form/service has its own search and request lifecycle.
+const ServiceDiagnosisField: React.FC<{ service: any; initialDiagnosis?: any }> = ({ service, initialDiagnosis }) => {
+  const [search, setSearch] = useState('');
+  const [result, setResult] = useState<{ query: string; items: any[]; error: boolean } | null>(null);
+  const enabled = !!service?.diagnosis_codes?.length;
+
+  useEffect(() => {
+    if (!enabled) return;
+    let cancelled = false;
+    setResult(null);
+    const timer = setTimeout(async () => {
+      try {
+        const response = await refsApi.icd10({ service_id: service.id, q: search || undefined, limit: 100 });
+        if (!cancelled) setResult({ query: search, items: response.data, error: false });
+      } catch {
+        if (!cancelled) setResult({ query: search, items: [], error: true });
+      }
+    }, search ? 250 : 0);
+    return () => { cancelled = true; clearTimeout(timer); };
+  }, [service?.id, enabled, search]);
+
+  const current = result?.query === search ? result : null;
+  return (
+    <Form.Item name="diagnosis_icd_id" label="Предварительный диагноз (МКБ-10)"
+      extra={service && !enabled ? 'Для услуги нет связанных кодов. Настройте их в справочнике услуг.' : 'Только коды из настроек услуги. Учебный список требует проверки врачом.'}>
+      <Select showSearch allowClear disabled={!service} filterOption={false} popupMatchSelectWidth={520}
+        placeholder={service ? 'Выберите связанный диагноз' : 'Сначала выберите услугу'}
+        searchValue={search} onSearch={setSearch} onChange={() => setSearch('')}
+        loading={enabled && !current}
+        options={(current?.items || []).map((c: any) => ({ value: c.id, label: `${c.code} — ${c.name_ru}` }))}
+        labelRender={({ value, label }) => initialDiagnosis?.id === value ? `${initialDiagnosis.code} — ${initialDiagnosis.name_ru}` : label || value}
+        notFoundContent={!enabled ? 'Для услуги не настроены коды' : current?.error ? 'Не удалось загрузить диагнозы. Повторите поиск.' : current ? 'Связанных диагнозов не найдено' : <Spin size="small" />} />
+    </Form.Item>
+  );
+};
+
 export const OrdersPage: React.FC = () => {
   const { t } = useTranslation();
   const [searchParams] = useSearchParams();
@@ -41,7 +77,6 @@ export const OrdersPage: React.FC = () => {
   const [cancelModal, setCancelModal] = useState<{ open: boolean; orderId: string }>({ open: false, orderId: '' });
   const [patients, setPatients] = useState<any[]>([]);
   const [services, setServices] = useState<any[]>([]);
-  const [icd10, setIcd10] = useState<any[]>([]);
   const [form] = Form.useForm();
   const [cancelForm] = Form.useForm();
   const [editForm] = Form.useForm();
@@ -83,14 +118,12 @@ export const OrdersPage: React.FC = () => {
 
   const fetchRefs = async () => {
     try {
-      const [patRes, svcRes, icdRes] = await Promise.all([
+      const [patRes, svcRes] = await Promise.all([
         patientsApi.list({ limit: 100 }),
         refsApi.services(),
-        refsApi.icd10({ limit: 100 }),
       ]);
       setPatients(patRes.data || []);
       setServices(svcRes.data || []);
-      setIcd10(icdRes.data || []);
     } catch (error) {
       console.error('Failed to load references:', error);
     }
@@ -190,7 +223,7 @@ export const OrdersPage: React.FC = () => {
       patient_id: order.patient_id,
       service_id: order.service_id,
       modality: order.modality,
-      body_part: order.body_part,
+      body_part: services.find((service) => service.id === order.service_id)?.body_part || order.body_part,
       diagnosis_icd_id: order.diagnosis_icd_id,
       priority: order.priority,
       financing_type: order.financing_type,
@@ -203,46 +236,68 @@ export const OrdersPage: React.FC = () => {
   const renderOrderFormFields = (orderForm: FormInstance) => (
     <>
       <Row gutter={16}>
-        <Col span={12}>
+          <Col xs={24} md={10}>
           <Form.Item name="patient_id" label={t('orders.patient')} rules={[{ required: true }]}>
-            <Select showSearch placeholder="Выберите пациента"
+            <Select showSearch placeholder="Выберите пациента" disabled={orderForm === editForm}
               options={patients.map((p: any) => ({ value: p.id, label: `${p.full_name} (${p.iin})` }))}
               filterOption={(input, option) => (option?.label ?? '').toLowerCase().includes(input.toLowerCase())} />
           </Form.Item>
         </Col>
-        <Col span={12}>
+        <Col xs={24} md={14}>
           <Form.Item name="service_id" label={t('orders.service')} rules={[{ required: true }]}>
-            <Select showSearch placeholder="Выберите услугу"
-              options={services.map((s: any) => ({ value: s.id, label: `${s.name_ru} (${s.modality})` }))}
+            <Select showSearch placeholder="Поиск по названию или коду услуги" disabled={orderForm === editForm}
+              popupClassName="order-service-dropdown"
+              options={[
+                ...services.map((s: any) => ({ value: s.id, label: `${s.name_ru} (${s.modality}) · ${s.code_gombp}` })),
+                ...(orderForm === editForm && editModal.order && !services.some(s => s.id === editModal.order.service_id)
+                  ? [{ value: editModal.order.service_id, label: `${editModal.order.service_name} (архив)` }] : []),
+              ]}
               onChange={(val) => {
                 const s = services.find((svc: any) => svc.id === val);
-                orderForm.setFieldsValue({ modality: s?.modality || '' });
+                orderForm.setFieldsValue({
+                  modality: s?.modality || '',
+                  body_part: s?.body_part || undefined,
+                  diagnosis_icd_id: null,
+                  contrast_agent: !!s?.contrast_agent,
+                });
               }}
               filterOption={(input, option) => (option?.label ?? '').toLowerCase().includes(input.toLowerCase())} />
           </Form.Item>
         </Col>
       </Row>
       <Row gutter={16}>
-        <Col span={8}>
+        <Col xs={24} sm={12} md={8}>
           <Form.Item name="modality" label={t('orders.modality')}>
             <Input disabled placeholder="Модальность из услуги" />
           </Form.Item>
         </Col>
-        <Col span={8}>
-          <Form.Item name="body_part" label={t('orders.bodyPart')}>
-            <Input placeholder="Головной мозг, грудная клетка..." />
+        <Col xs={24} sm={12} md={8}>
+          <Form.Item noStyle shouldUpdate={(before, after) => before.service_id !== after.service_id}>
+            {() => {
+              const service = services.find((item) => item.id === orderForm.getFieldValue('service_id'));
+              return <Form.Item name="body_part" label={t('orders.bodyPart')}
+                extra={service?.body_part ? 'Заполняется из выбранной услуги' : undefined}>
+                <Input readOnly={!!service?.body_part} disabled={!service} maxLength={100}
+                  placeholder={service ? 'Укажите область исследования' : 'Сначала выберите услугу'} />
+              </Form.Item>;
+            }}
           </Form.Item>
         </Col>
-        <Col span={8}>
-          <Form.Item name="diagnosis_icd_id" label={t('orders.diagnosis')}>
-            <Select showSearch placeholder="МКБ-10" allowClear
-              options={icd10.map((c: any) => ({ value: c.id, label: `${c.code} — ${c.name_ru}` }))}
-              filterOption={(input, option) => (option?.label ?? '').toLowerCase().includes(input.toLowerCase())} />
+        <Col xs={24} sm={12} md={8}>
+          <Form.Item noStyle shouldUpdate={(before, after) => before.service_id !== after.service_id}>
+            {() => {
+              const service = services.find((item) => item.id === orderForm.getFieldValue('service_id'));
+              const existing = orderForm === editForm ? editModal.order : null;
+              return <ServiceDiagnosisField key={service?.id || 'none'} service={service}
+                initialDiagnosis={existing?.diagnosis_icd_id ? {
+                  id: existing.diagnosis_icd_id, code: existing.diagnosis_icd_code, name_ru: existing.diagnosis_icd_name,
+                } : undefined} />;
+            }}
           </Form.Item>
         </Col>
       </Row>
       <Row gutter={16}>
-        <Col span={8}>
+        <Col xs={24} sm={12} md={8}>
           <Form.Item name="priority" label={t('orders.priority')} initialValue="ROUTINE">
             <Select options={[
               { value: 'ROUTINE', label: t('orders.routine') },
@@ -250,7 +305,7 @@ export const OrdersPage: React.FC = () => {
             ]} />
           </Form.Item>
         </Col>
-        <Col span={8}>
+        <Col xs={24} sm={12} md={8}>
           <Form.Item name="financing_type" label={t('orders.financingType')} initialValue="PAID">
             <Select options={[
               { value: 'PAID', label: t('orders.paid') },
@@ -259,15 +314,23 @@ export const OrdersPage: React.FC = () => {
             ]} />
           </Form.Item>
         </Col>
-        <Col span={8}>
-          <Form.Item name="contrast_agent" label="Контраст" initialValue={false}>
-            <Select options={[
-              { value: false, label: 'Без контраста' },
-              { value: true, label: 'С контрастом' },
-            ]} />
+        <Col xs={24} sm={12} md={8}>
+          <Form.Item noStyle shouldUpdate={(before, after) => before.service_id !== after.service_id}>
+            {() => <Form.Item name="contrast_agent" label="Контраст" initialValue={false}>
+              <Select disabled={!!services.find(s => s.id === orderForm.getFieldValue('service_id'))?.catalog_key} options={[
+                { value: false, label: 'Без контраста' },
+                { value: true, label: 'С контрастом' },
+              ]} />
+            </Form.Item>}
           </Form.Item>
         </Col>
       </Row>
+      <Form.Item noStyle shouldUpdate={(before, after) => before.service_id !== after.service_id}>
+        {() => services.find(item => item.id === orderForm.getFieldValue('service_id'))?.catalog_key
+          ? <Alert type="warning" showIcon style={{ marginBottom: 16 }}
+              message="Цена указана справочно, не применяется для расчётов. Источники и условия — в разделе «Справочники»." />
+          : null}
+      </Form.Item>
       <Form.Item name="clinical_notes" label={t('orders.clinicalNotes')}>
         <Input.TextArea rows={3} placeholder="Жалобы, анамнез, направление..." />
       </Form.Item>
@@ -437,7 +500,7 @@ export const OrdersPage: React.FC = () => {
 
       <Modal title={t('orders.create')} open={modalOpen}
         onCancel={() => { setModalOpen(false); form.resetFields(); }}
-        onOk={() => form.submit()} width={700}>
+        onOk={() => form.submit()} width={1040}>
         <Form form={form} layout="vertical" onFinish={handleCreate}>
           {renderOrderFormFields(form)}
         </Form>
@@ -455,7 +518,7 @@ export const OrdersPage: React.FC = () => {
 
       <Modal title={t('orders.editTitle')} open={editModal.open}
         onCancel={() => { setEditModal({ open: false, order: null }); editForm.resetFields(); }}
-        onOk={() => editForm.submit()} width={700}>
+        onOk={() => editForm.submit()} width={1040}>
         <Form form={editForm} layout="vertical" onFinish={handleEdit}>
           {renderOrderFormFields(editForm)}
         </Form>

@@ -36,7 +36,7 @@ curl http://localhost:8000/health
 | Backend API | http://localhost:8000 |
 | API Docs (Swagger) | http://localhost:8000/docs |
 | ReDoc | http://localhost:8000/redoc |
-| Orthanc DICOM | http://localhost:8042 |
+| Orthanc DICOM | `<docker-host>:4243` (AE Title `ORTHANC`; HTTP/REST is internal to Compose) |
 | PostgreSQL | localhost:5432 (ris/ris) |
 
 ### Остановка

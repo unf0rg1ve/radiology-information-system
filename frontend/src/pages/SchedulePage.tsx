@@ -339,16 +339,16 @@ export const SchedulePage: React.FC = () => {
                             </>
                           )}
                           {!slotIsPast && slot.appointment?.is_visible !== false && (
-                            <Space size={2}>
-                              <Button size="small" type="text" style={{ fontSize: 10, padding: '0 4px' }} onClick={() => setMoveModal({
+                            <div className="schedule-slot-actions">
+                              <Button size="small" block type="text" style={{ fontSize: 10, padding: '2px 4px', height: 'auto', whiteSpace: 'normal', lineHeight: 1.2 }} onClick={() => setMoveModal({
                                 open: true,
                                 appointment: slot.appointment,
                                 date: dateStr,
                                 start: dayjs(slot.appointment?.slot_start || slot.start).format('HH:mm'),
                                 end: dayjs(slot.appointment?.slot_end || slot.end).format('HH:mm'),
                               })}>Перенести</Button>
-                              <Button size="small" type="text" danger style={{ fontSize: 10, padding: '0 4px' }} onClick={() => handleCancelSlot(slot.appointment?.id)}>{t('schedule.cancel')}</Button>
-                            </Space>
+                              <Button size="small" block type="text" danger style={{ fontSize: 10, padding: '2px 4px', height: 'auto', whiteSpace: 'normal', lineHeight: 1.2 }} onClick={() => handleCancelSlot(slot.appointment?.id)}>{t('schedule.cancel')}</Button>
+                            </div>
                           )}
                         </>
                       ) : (

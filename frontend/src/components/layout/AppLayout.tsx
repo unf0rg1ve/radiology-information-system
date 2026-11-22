@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { Layout, Button, Avatar, Dropdown, Badge, Typography, notification } from 'antd';
+import { Layout, Button, Avatar, Dropdown, Badge, Typography, notification, Grid, Drawer } from 'antd';
 import dayjs from 'dayjs';
 import 'dayjs/locale/kk';
 import 'dayjs/locale/ru';
@@ -52,7 +52,10 @@ const ROLE_MENU_MAP: Record<string, string[]> = {
 };
 
 export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
-  const [collapsed, setCollapsed] = useState(false);
+  const screens = Grid.useBreakpoint();
+  const isMobile = !screens.md;
+  const [collapsed, setCollapsed] = useState(() => window.matchMedia('(max-width: 767px)').matches);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
   const { logout, user } = useAuthStore();
@@ -131,6 +134,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
 
   const handleMenuClick = (key: string) => {
     navigate(key);
+    setMobileMenuOpen(false);
   };
 
   const isActive = (key: string) => {
@@ -165,11 +169,13 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
   return (
     <Layout style={{ minHeight: '100vh', overflowX: 'hidden', maxWidth: '100vw', width: '100%' }}>
       <Sider
+        className="app-sidebar"
         trigger={null}
         collapsible
         collapsed={collapsed}
         width={220}
         style={{
+          display: isMobile ? 'none' : undefined,
           background: 'var(--c-sidebar)',
           boxShadow: '2px 0 8px rgba(0,0,0,0.15)',
           overflow: 'hidden',
@@ -248,7 +254,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
           style={{
             background: 'var(--c-surface)',
             borderBottom: '1px solid var(--c-border)',
-            padding: '0 24px',
+            padding: '0 16px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -258,19 +264,20 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             zIndex: 100,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
             <Button
               type="text"
-              icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-              onClick={() => setCollapsed(!collapsed)}
+              aria-label={isMobile ? 'Открыть меню' : collapsed ? 'Развернуть меню' : 'Свернуть меню'}
+              icon={isMobile ? <MenuUnfoldOutlined /> : collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+              onClick={() => isMobile ? setMobileMenuOpen(true) : setCollapsed(!collapsed)}
               style={{ color: 'var(--c-text)' }}
             />
-            <span style={{ color: 'var(--c-text2)', fontSize: 12 }}>
+            <span className="app-header-date" style={{ color: 'var(--c-text2)', fontSize: 12 }}>
               {dayjs().locale(currentLang === 'kz' ? 'kk' : 'ru').format('dddd, D MMMM YYYY')}
             </span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div className="app-header-actions" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <Dropdown open={notifOpen} menu={{
               items: [
                 ...(notifications.length > 0 ? [
@@ -343,7 +350,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
                 >
                   {user?.first_name?.[0]}{user?.last_name?.[0]}
                 </Avatar>
-                <span style={{ color: 'var(--c-text)', fontSize: 13, fontWeight: 500 }}>
+                <span className="app-header-user-name" style={{ color: 'var(--c-text)', fontSize: 13, fontWeight: 500 }}>
                   {user?.last_name} {user?.first_name?.[0]}.
                 </span>
               </div>
@@ -352,6 +359,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
         </Header>
 
         <Content
+          className={`app-content${location.pathname.startsWith('/viewer/') ? ' app-content--viewer' : ''}`}
           style={{
             margin: 16,
             padding: 20,
@@ -365,6 +373,18 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
           {children}
         </Content>
       </Layout>
+      <Drawer title="RIS MVP" placement="left" width={280} open={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)} styles={{ body: { padding: '8px 0' } }}>
+        {menuItems.map(item => (
+          <div key={item.key} onClick={() => handleMenuClick(item.key)}
+            style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 20px', cursor: 'pointer',
+              color: isActive(item.key) ? '#fff' : 'var(--c-text)',
+              background: isActive(item.key) ? 'var(--c-accent)' : 'transparent' }}>
+            {item.icon}<span>{item.label}</span>
+            {item.badge ? <Badge count={item.badge} size="small" style={{ marginLeft: 'auto' }} /> : null}
+          </div>
+        ))}
+      </Drawer>
     </Layout>
   );
 };

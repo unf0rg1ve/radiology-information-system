@@ -1,0 +1,1074 @@
+{
+  "status": "CANDIDATE_NOT_IMPORTED",
+  "requested_as_of": "2026-09-28",
+  "retrieved_on": "2026-09-28",
+  "source_database_documents_as_of": "2026-09-24",
+  "source_url": "https://old.adilet.zan.kz/rus/docs/G26RR000076",
+  "source_order": "Приказ Министра здравоохранения РК от 10.07.2026 № 76",
+  "source_appendix": "Приложение 4, новая редакция приложения 7 к приказу от 30.10.2020 № ҚР ДСМ-170/2020",
+  "tariff_application_from": "2026-07-01",
+  "source_html_sha256": "19caede9108058f176cfb35567db718efd7f5816f3640b9afcdf292e8626fe8e",
+  "currency": "KZT",
+  "funding_scope": "Базовая стоимость ГОБМП и (или) ОСМС; не подтверждает право на оплату услуги по каждому пакету и не является платной ценой клиники.",
+  "verification_note": "Коды и суммы сверены с указанным приказом. Полнота изменений по 28.09.2026 и действующий платный прайс клиники пока не подтверждены. Не использовать как окончательный тариф для расчётов.",
+  "legacy_excel_rows": 180,
+  "unique_service_codes": 176,
+  "services": [
+    {
+      "code": "C03.001.004",
+      "name_ru": "УЗИ гепатобилиопанкреатической области (печень, желчный пузырь, поджелудочная железа, селезенка)",
+      "base_tariff_kzt": "6047.98",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.001.005",
+      "name_ru": "Диагностическая флюорография (1 проекция)",
+      "base_tariff_kzt": "868.46",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.001.006",
+      "name_ru": "Компьютерная томография головного мозга",
+      "base_tariff_kzt": "8200.90",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.001.007",
+      "name_ru": "Магниторезонансная томография головного мозга",
+      "base_tariff_kzt": "8967.08",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.002.004",
+      "name_ru": "УЗИ печени",
+      "base_tariff_kzt": "2647.93",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.002.005",
+      "name_ru": "Диагностическая флюорография (2 проекции)",
+      "base_tariff_kzt": "1050.86",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.002.006",
+      "name_ru": "Компьютерная томография шеи",
+      "base_tariff_kzt": "8200.90",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.002.007",
+      "name_ru": "Магниторезонансная томография органов грудной клетки",
+      "base_tariff_kzt": "8967.08",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.003.004",
+      "name_ru": "УЗИ желчного пузыря с определением функций",
+      "base_tariff_kzt": "5930.57",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.003.006",
+      "name_ru": "Компьютерная томография органов грудной клетки и средостения",
+      "base_tariff_kzt": "8200.90",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.003.007",
+      "name_ru": "Магниторезонансная томография органов брюшной полости и забрюшинного пространства",
+      "base_tariff_kzt": "8967.08",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.004.004",
+      "name_ru": "УЗИ селезенки",
+      "base_tariff_kzt": "4175.78",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.004.005",
+      "name_ru": "Рентгенография черепа (2 проекции)",
+      "base_tariff_kzt": "3220.69",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.004.007",
+      "name_ru": "Магниторезонансная томография органов таза",
+      "base_tariff_kzt": "8967.08",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.005.004",
+      "name_ru": "УЗИ поджелудочной железы",
+      "base_tariff_kzt": "2647.93",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.005.005",
+      "name_ru": "Рентгенография черепа (1 проекция)",
+      "base_tariff_kzt": "1791.81",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.005.006",
+      "name_ru": "Компьютерная томография органов брюшной полости и забрюшинного пространства",
+      "base_tariff_kzt": "8200.90",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.005.007",
+      "name_ru": "Магниторезонансная томография костей/суставов",
+      "base_tariff_kzt": "8967.08",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.006.004",
+      "name_ru": "УЗИ почек",
+      "base_tariff_kzt": "5005.30",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.006.006",
+      "name_ru": "Компьютерная томография органов малого таза",
+      "base_tariff_kzt": "8200.90",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.006.007",
+      "name_ru": "Магниторезонансная томография позвоночника (1 анатомическая зона)",
+      "base_tariff_kzt": "8967.08",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.007.004",
+      "name_ru": "УЗИ надпочечников",
+      "base_tariff_kzt": "2823.95",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.007.005",
+      "name_ru": "Рентгенография турецкого седла",
+      "base_tariff_kzt": "1699.36",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.007.006",
+      "name_ru": "Компьютерная томография костно-суставной системы (1 анатомическая зона)",
+      "base_tariff_kzt": "8200.90",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.007.007",
+      "name_ru": "Магниторезонансная томография прочих органов",
+      "base_tariff_kzt": "8967.08",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.008.004",
+      "name_ru": "Ультразвуковая диагностика комплексная (печень, желчный пузырь, поджелудочная железа, селезенка, почек)",
+      "base_tariff_kzt": "3543.62",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.008.006",
+      "name_ru": "Компьютерная томография придаточных пазух носа",
+      "base_tariff_kzt": "8200.90",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.008.007",
+      "name_ru": "Магниторезонансная томография головного мозга с контрастированием",
+      "base_tariff_kzt": "29856.77",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.009.004",
+      "name_ru": "УЗИ желудка трансабдоминальное",
+      "base_tariff_kzt": "3011.11",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.009.005",
+      "name_ru": "Рентгенография костей носа",
+      "base_tariff_kzt": "963.36",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.009.006",
+      "name_ru": "Компьютерная томография пирамид височных костей",
+      "base_tariff_kzt": "8200.90",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.009.007",
+      "name_ru": "Магниторезонансная томография органов средостения с контрастированием",
+      "base_tariff_kzt": "29856.53",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.010.004",
+      "name_ru": "УЗИ органов мочеполовой системы комплексное у мужчин (почки, надпочечники, мочевой пузырь с определением остаточной мочи, предстательная железа, яички)",
+      "base_tariff_kzt": "6027.80",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.010.006",
+      "name_ru": "Компьютерная томография прочих органов",
+      "base_tariff_kzt": "8200.90",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.010.007",
+      "name_ru": "Магниторезонансная томография органов брюшной полости и забрюшинного пространства с контрастированием",
+      "base_tariff_kzt": "29856.53",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.011.004",
+      "name_ru": "УЗИ почек, мочевого пузыря с определением остаточной мочи",
+      "base_tariff_kzt": "5367.17",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.011.005",
+      "name_ru": "Рентгенография сосцевидных отростков",
+      "base_tariff_kzt": "1941.27",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.011.006",
+      "name_ru": "Компьютерная томография головного мозга с контрастированием",
+      "base_tariff_kzt": "24989.01",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.011.007",
+      "name_ru": "Магниторезонансная томография органов таза с контрастированием",
+      "base_tariff_kzt": "29856.54",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.012.004",
+      "name_ru": "УЗИ мочевого пузыря с определением остаточной мочи",
+      "base_tariff_kzt": "3840.41",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.012.005",
+      "name_ru": "Рентгенография челюсти (1 проекция)",
+      "base_tariff_kzt": "958.33",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.012.006",
+      "name_ru": "Компьютерная томография шеи с контрастированием",
+      "base_tariff_kzt": "25031.07",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.012.007",
+      "name_ru": "Магниторезонансная томография костей/суставов с контрастированием",
+      "base_tariff_kzt": "29856.77",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.013.004",
+      "name_ru": "Трансабдоминальное УЗИ предстательной железы и мочевого пузыря с определением остаточной мочи",
+      "base_tariff_kzt": "6553.80",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.013.005",
+      "name_ru": "Рентгенография челюсти (2 проекциии)",
+      "base_tariff_kzt": "958.33",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.013.006",
+      "name_ru": "Компьютерная томография органов грудной клетки с контрастированием",
+      "base_tariff_kzt": "24987.02",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.013.007",
+      "name_ru": "Магниторезонансная томография позвоночника с контрастированием (1 анатомическая зона)",
+      "base_tariff_kzt": "29856.53",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.014.004",
+      "name_ru": "УЗИ трансректальное предстательной железы",
+      "base_tariff_kzt": "4154.95",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.014.005",
+      "name_ru": "Рентгенография зуба внутриротовая",
+      "base_tariff_kzt": "951.76",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.014.006",
+      "name_ru": "Компьютерная томография сердца с контрастированием",
+      "base_tariff_kzt": "25161.50",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.014.007",
+      "name_ru": "Магниторезонансная томография прочих органов с контрастированием",
+      "base_tariff_kzt": "29846.58",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.015.004",
+      "name_ru": "УЗИ трансуретральное предстательной железы и мочевого пузыря",
+      "base_tariff_kzt": "3317.41",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.015.005",
+      "name_ru": "Рентгенография шейного отдела позвоночника",
+      "base_tariff_kzt": "2147.72",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.015.006",
+      "name_ru": "Компьютерная томография органов брюшной полости и забрюшинного пространства с контрастированием",
+      "base_tariff_kzt": "25421.03",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.015.007",
+      "name_ru": "Магниторезонансная томография головного мозга с оценкой перфузии, МРТ-трактографией",
+      "base_tariff_kzt": "29975.85",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.016.004",
+      "name_ru": "УЗИ органов мошонки",
+      "base_tariff_kzt": "3581.75",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.016.005",
+      "name_ru": "Рентгенография шейного отдела позвоночника с функциональными пробами",
+      "base_tariff_kzt": "2309.20",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.016.006",
+      "name_ru": "Компьютерная томография органов малого таза с контрастированием",
+      "base_tariff_kzt": "24987.02",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.016.007",
+      "name_ru": "Магниторезонансная томография молочных желез с динамическим контрастным усилением",
+      "base_tariff_kzt": "29856.77",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.017.004",
+      "name_ru": "УЗИ щитовидной железы",
+      "base_tariff_kzt": "3917.49",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.017.005",
+      "name_ru": "Рентгенография грудного отдела позвоночника",
+      "base_tariff_kzt": "2147.72",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.017.006",
+      "name_ru": "Компьютерная томография прочих органов с контрастированием",
+      "base_tariff_kzt": "25161.50",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.017.007",
+      "name_ru": "Магниторезонансная томография сердца с контрастированием",
+      "base_tariff_kzt": "29856.77",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.018.004",
+      "name_ru": "УЗИ молочных желез",
+      "base_tariff_kzt": "3636.72",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.018.005",
+      "name_ru": "Рентгеноскопия органов грудной клетки",
+      "base_tariff_kzt": "1217.91",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.018.006",
+      "name_ru": "Компьютерная томография толстого кишечника (виртуальная колоноскопия)",
+      "base_tariff_kzt": "18936.10",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.019.004",
+      "name_ru": "УЗИ поверхностных лимфатических узлов (одна анатомическая зона)",
+      "base_tariff_kzt": "4242.48",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.019.005",
+      "name_ru": "Рентгенография обзорная органов грудной клетки (1 проекция)",
+      "base_tariff_kzt": "1865.65",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.020.004",
+      "name_ru": "Эхоэнцефалография",
+      "base_tariff_kzt": "4579.54",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.020.005",
+      "name_ru": "Рентгенография органов грудной клетки (2 проекции)",
+      "base_tariff_kzt": "2147.72",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.021.004",
+      "name_ru": "УЗИ легких",
+      "base_tariff_kzt": "1968.74",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.022.004",
+      "name_ru": "УЗИ плевры и плевральной полости",
+      "base_tariff_kzt": "4818.07",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.022.005",
+      "name_ru": "Рентгенография ребер",
+      "base_tariff_kzt": "2528.79",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.023.004",
+      "name_ru": "УЗИ мягких тканей",
+      "base_tariff_kzt": "7155.24",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.023.005",
+      "name_ru": "Рентгенография грудины",
+      "base_tariff_kzt": "1954.93",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.024.004",
+      "name_ru": "УЗИ забрюшинного пространства",
+      "base_tariff_kzt": "1654.18",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.024.005",
+      "name_ru": "Рентгенография ключицы",
+      "base_tariff_kzt": "1954.93",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.025.004",
+      "name_ru": "УЗИ слюнных желез",
+      "base_tariff_kzt": "1835.09",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.025.005",
+      "name_ru": "Рентгенография сердца с контрастированием пищевода",
+      "base_tariff_kzt": "5228.89",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.026.004",
+      "name_ru": "УЗИ придаточных пазух носа",
+      "base_tariff_kzt": "2510.63",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.026.005",
+      "name_ru": "Рентгенография гортани с контрастированием",
+      "base_tariff_kzt": "6513.65",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.027.005",
+      "name_ru": "Рентгеноскопия органов брюшной полости",
+      "base_tariff_kzt": "2099.53",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.028.004",
+      "name_ru": "УЗИ гинекологическое (трансабдоминальное)",
+      "base_tariff_kzt": "3541.60",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.028.005",
+      "name_ru": "Обзорная рентгенография органов брюшной полости",
+      "base_tariff_kzt": "2099.53",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.029.004",
+      "name_ru": "УЗИ гинекологическое (трансвагинальное)",
+      "base_tariff_kzt": "2993.06",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.029.005",
+      "name_ru": "Спленопортография",
+      "base_tariff_kzt": "94473.76",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.030.004",
+      "name_ru": "Гистеросальпингография под контролем УЗИ",
+      "base_tariff_kzt": "4579.54",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.030.005",
+      "name_ru": "Непрямая возвратная спленография",
+      "base_tariff_kzt": "47583.72",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.031.004",
+      "name_ru": "УЗИ акушерское в 1 триместре беременности",
+      "base_tariff_kzt": "4353.12",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.031.005",
+      "name_ru": "Рентгеноскопическое исследование пищевода с контрастированием",
+      "base_tariff_kzt": "7865.28",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.032.004",
+      "name_ru": "УЗИ акушерское во 2 - 3 триместре беременности",
+      "base_tariff_kzt": "4367.11",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.032.005",
+      "name_ru": "Рентгеноскопическое исследование желудка с контрастированием (двойное контрастирование)",
+      "base_tariff_kzt": "10061.52",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.033.004",
+      "name_ru": "УЗИ в 3-4 D режиме",
+      "base_tariff_kzt": "4870.35",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.033.005",
+      "name_ru": "Дуоденография",
+      "base_tariff_kzt": "5206.28",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.034.004",
+      "name_ru": "Трансабдоминальная аспирация ворсин хориона под контролем УЗИ",
+      "base_tariff_kzt": "8861.79",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.034.005",
+      "name_ru": "Ирригоскопия/ирригография (двойное контрастирование)",
+      "base_tariff_kzt": "9941.56",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.035.004",
+      "name_ru": "Трансабдоминальный кордоцентез под контролем УЗИ",
+      "base_tariff_kzt": "8861.79",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.035.005",
+      "name_ru": "Дуоденография с релаксацией",
+      "base_tariff_kzt": "5002.42",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.036.004",
+      "name_ru": "Трансабдоминальный плацентоцентез под контролем УЗИ",
+      "base_tariff_kzt": "8861.79",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.036.005",
+      "name_ru": "Рентгеноскопия тонкой кишки с контрастированием",
+      "base_tariff_kzt": "2245.30",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.037.004",
+      "name_ru": "УЗИ одного сустава конечностей",
+      "base_tariff_kzt": "5168.54",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.037.005",
+      "name_ru": "Рентгенография костей плеча",
+      "base_tariff_kzt": "2171.76",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.038.005",
+      "name_ru": "Рентгенография локтевого сустава",
+      "base_tariff_kzt": "2261.02",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.039.005",
+      "name_ru": "Рентгенография плечевого сустава",
+      "base_tariff_kzt": "1148.82",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.040.005",
+      "name_ru": "Рентгенография кисти с захватом лучезапястного сустава",
+      "base_tariff_kzt": "2080.11",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.041.005",
+      "name_ru": "Рентгенография пояснично-крестцового отдела позвоночника",
+      "base_tariff_kzt": "2555.34",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.042.005",
+      "name_ru": "Рентгенография пояснично-крестцового отдела позвоночника с функциональными пробами",
+      "base_tariff_kzt": "3065.15",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.043.004",
+      "name_ru": "УЗИ кисти",
+      "base_tariff_kzt": "3705.52",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.043.005",
+      "name_ru": "Рентгенография костей таза и тазобедренных суставов",
+      "base_tariff_kzt": "1856.90",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.044.004",
+      "name_ru": "УЗИ шейного отдела позвоночника",
+      "base_tariff_kzt": "4957.43",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.044.005",
+      "name_ru": "Рентгенография крестцово-подвздошных сочленений",
+      "base_tariff_kzt": "1305.89",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.045.004",
+      "name_ru": "УЗИ поясничного отдела позвоночника",
+      "base_tariff_kzt": "3822.10",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.045.005",
+      "name_ru": "Рентгенография бедренной кости",
+      "base_tariff_kzt": "2171.76",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.046.004",
+      "name_ru": "Соноэластография щитовидной железы",
+      "base_tariff_kzt": "6623.71",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.046.005",
+      "name_ru": "Рентгенография костей голени",
+      "base_tariff_kzt": "2171.76",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.047.004",
+      "name_ru": "Соноэластография молочной железы",
+      "base_tariff_kzt": "6757.36",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.048.004",
+      "name_ru": "Соноэластография печени",
+      "base_tariff_kzt": "4546.99",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.048.005",
+      "name_ru": "Рентгенография пальцев кисти/стопы",
+      "base_tariff_kzt": "1666.54",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.049.004",
+      "name_ru": "Соноэластография почек",
+      "base_tariff_kzt": "6757.36",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.049.005",
+      "name_ru": "Рентгенография стопы",
+      "base_tariff_kzt": "1856.53",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.050.004",
+      "name_ru": "Соноэластография женских половых органов",
+      "base_tariff_kzt": "6623.71",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.050.005",
+      "name_ru": "Рентгенография стоп в боковой проекции",
+      "base_tariff_kzt": "1856.53",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.051.004",
+      "name_ru": "Соноэластография предстательной железы",
+      "base_tariff_kzt": "13070.73",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.051.005",
+      "name_ru": "Рентгеноскопический контроль репозиции и фиксации",
+      "base_tariff_kzt": "1305.89",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.052.004",
+      "name_ru": "Соноэластография периферических лимфоузлов",
+      "base_tariff_kzt": "13070.73",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.052.005",
+      "name_ru": "Ортопантомография",
+      "base_tariff_kzt": "1442.15",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.053.004",
+      "name_ru": "Соноэластография мягких тканей",
+      "base_tariff_kzt": "13070.73",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.053.005",
+      "name_ru": "Холангиохолецистография внутривенная",
+      "base_tariff_kzt": "15351.56",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.054.004",
+      "name_ru": "Интраоперационные ультразвуковые исследования",
+      "base_tariff_kzt": "6870.86",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.055.004",
+      "name_ru": "УЗИ желчного пузыря и протоков",
+      "base_tariff_kzt": "2647.93",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.055.005",
+      "name_ru": "Фистулохолангиография",
+      "base_tariff_kzt": "11423.62",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.056.004",
+      "name_ru": "УЗИ забрюшинных лимфатических узлов",
+      "base_tariff_kzt": "3362.10",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.056.005",
+      "name_ru": "Обзорная урография",
+      "base_tariff_kzt": "7111.92",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.057.004",
+      "name_ru": "УЗИ брюшной полости, малого таза (наличие жидкости)",
+      "base_tariff_kzt": "5317.34",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.058.004",
+      "name_ru": "Фибросканирование печени",
+      "base_tariff_kzt": "8625.87",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.058.005",
+      "name_ru": "Урография внутривенная",
+      "base_tariff_kzt": "12971.08",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.059.005",
+      "name_ru": "Антеградная пиелоуретерография",
+      "base_tariff_kzt": "5933.19",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.060.005",
+      "name_ru": "Ретроградная пиелоуретерография",
+      "base_tariff_kzt": "3725.74",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.061.005",
+      "name_ru": "Цистография нисходящая",
+      "base_tariff_kzt": "4014.13",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.062.005",
+      "name_ru": "Цистография восходящая",
+      "base_tariff_kzt": "4014.13",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.063.005",
+      "name_ru": "Микционная цистоуретерография",
+      "base_tariff_kzt": "4320.02",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.064.005",
+      "name_ru": "Уретрография (нисходящая, восходящая)",
+      "base_tariff_kzt": "6995.38",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.065.005",
+      "name_ru": "Пневмоперитонеум, ретропневмоперитонеум",
+      "base_tariff_kzt": "6970.27",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.066.005",
+      "name_ru": "Фистулография",
+      "base_tariff_kzt": "4402.39",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.067.005",
+      "name_ru": "Гистеросальпингография",
+      "base_tariff_kzt": "4260.18",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.069.005",
+      "name_ru": "Рентгенография пазух носа",
+      "base_tariff_kzt": "3441.10",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.070.005",
+      "name_ru": "Рентгенография височных костей (по Стенверсу, Шюллеру, Майеру)",
+      "base_tariff_kzt": "3320.20",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.071.005",
+      "name_ru": "Томография гортани",
+      "base_tariff_kzt": "4550.86",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.072.005",
+      "name_ru": "Томография носоглотки, пазух носа",
+      "base_tariff_kzt": "9412.25",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.073.005",
+      "name_ru": "Томография черепа",
+      "base_tariff_kzt": "9628.65",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.076.005",
+      "name_ru": "Лимфография",
+      "base_tariff_kzt": "95354.68",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.077.005",
+      "name_ru": "Фистулоангиография под контролем ЭОП",
+      "base_tariff_kzt": "3145.51",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.078.005",
+      "name_ru": "Дакриоцистография",
+      "base_tariff_kzt": "1702.01",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.080.005",
+      "name_ru": "Рентгенография орбит по Резе",
+      "base_tariff_kzt": "2612.27",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.081.005",
+      "name_ru": "Сиалография",
+      "base_tariff_kzt": "5370.06",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.082.005",
+      "name_ru": "Маммография (4 снимка)",
+      "base_tariff_kzt": "7556.03",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.084.005",
+      "name_ru": "Прицельная маммография (1 проекция)",
+      "base_tariff_kzt": "6483.79",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.085.005",
+      "name_ru": "Дуктография (контрастирование млечных протоков)",
+      "base_tariff_kzt": "7689.32",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.086.005",
+      "name_ru": "Пункционная/аспирационная биопсия под стереотаксическим контролем",
+      "base_tariff_kzt": "19957.29",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.087.005",
+      "name_ru": "Продольная томография органов грудной клетки",
+      "base_tariff_kzt": "3246.06",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.089.005",
+      "name_ru": "Томография костей и суставов",
+      "base_tariff_kzt": "5259.05",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.090.005",
+      "name_ru": "Томография позвоночника",
+      "base_tariff_kzt": "5259.05",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.092.005",
+      "name_ru": "Рентгеновская денситометрия всего скелета",
+      "base_tariff_kzt": "6012.09",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.093.005",
+      "name_ru": "Контрастная бронхография",
+      "base_tariff_kzt": "9593.02",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.094.005",
+      "name_ru": "Рентгенография зуба внеротовая",
+      "base_tariff_kzt": "435.09",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.095.005",
+      "name_ru": "Рентгенография лопатки",
+      "base_tariff_kzt": "1954.93",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.096.005",
+      "name_ru": "Рентгенография костей предплечья",
+      "base_tariff_kzt": "2720.33",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.097.005",
+      "name_ru": "Рентгенография кисти",
+      "base_tariff_kzt": "2080.11",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.098.005",
+      "name_ru": "Рентгенография крестцово-копчикового отдела",
+      "base_tariff_kzt": "3619.08",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.099.005",
+      "name_ru": "Рентгенография тазобедренного сустава",
+      "base_tariff_kzt": "2171.76",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.100.005",
+      "name_ru": "Рентгенография коленного сустава (1 проекция)",
+      "base_tariff_kzt": "2171.76",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.101.005",
+      "name_ru": "Рентгенография коленного сустава (2 проекции)",
+      "base_tariff_kzt": "2171.76",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.102.005",
+      "name_ru": "Рентгенография голеностопного сустава (1 проекция)",
+      "base_tariff_kzt": "2171.76",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.103.005",
+      "name_ru": "Рентгенография голеностопного сустава (2 проекции)",
+      "base_tariff_kzt": "2171.76",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.104.005",
+      "name_ru": "Рентгеновская денситометрия поясничного отдела позвоночника",
+      "base_tariff_kzt": "3569.66",
+      "tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.105.005",
+      "name_ru": "Рентгеновская денситометрия тазобедренных суставов",
+      "base_tariff_kzt": "2664.57",
+      "tariff_paid_kzt": null
+    }
+  ]
+}

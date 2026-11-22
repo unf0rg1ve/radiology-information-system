@@ -1,0 +1,636 @@
+// @vitest-environment jsdom
+import {describe, test, assert, vi} from 'vitest';
+import {DicomParser} from '../../src/dicom/dicomParser.js';
+import {DataElement} from '../../src/dicom/dataElement.js';
+import {
+  DicomWriter,
+  getUID
+} from '../../src/dicom/dicomWriter.js';
+import {
+  getTagFromDictionary,
+} from '../../src/dicom/dicomTagInfo.js';
+import {
+  dictionary,
+  transferSyntaxKeywords
+} from '../../src/dicom/dictionary.js';
+import {
+  generateDataElements,
+  generateSliceBuffers
+} from '../../dev/dicom/dicomGenerator.js';
+import {b64urlToArrayBuffer} from './utils.js';
+
+/**
+ * @import {WriterRule} from '../../src/dicom/dicomWriter.js';
+ */
+
+// test data
+import multiframeTest from '/tests/data/multiframe-test1.dcm?inline';
+import dwvTestAnonymise from '/tests/data/dwv-test-anonymise.dcm?inline';
+import syntheticImgData from '/tests/data/synthetic-img.json';
+import syntheticSegData from '/tests/data/synthetic-seg.json';
+import syntheticRtssData from '/tests/data/synthetic-rtss.json';
+import syntheticKosData from '/tests/data/synthetic-kos.json';
+
+// this suite iterates over all synthetic entries regardless of modality
+const syntheticData = [
+  ...syntheticImgData,
+  ...syntheticSegData,
+  ...syntheticRtssData,
+  ...syntheticKosData
+];
+
+/**
+ * Tests for the 'dicom/dicomWriter.js' file.
+ */
+
+describe('dicom', () => {
+
+  /**
+   * Tests {@link getUID}.
+   *
+   * @function module:tests/dicom~getuid
+   */
+  test('getUID', () => {
+    // check size
+    const uid00 = getUID('mytag');
+    assert.ok(uid00.length <= 64, 'uid length #0');
+    const uid01 = getUID('mysuperlongtagthatneverfinishes');
+    assert.ok(uid01.length <= 64, 'uid length #1');
+
+    // consecutive for same tag are different
+    const uid10 = getUID('mytag');
+    const uid11 = getUID('mytag');
+    assert.notEqual(uid10, uid11, 'Consecutive getUID');
+
+    // groups do not start with 0
+    const parts = uid10.split('.');
+    let count = 0;
+    for (let i = 0; i < parts.length; ++i) {
+      const part = parts[i];
+      if (part[0] === '0' && part.length !== 1) {
+        ++count;
+      }
+    }
+    assert.ok(count === 0, 'Zero at start of part');
+  });
+
+  /**
+   * Tests for {@link DicomWriter} using multiframe DICOM data.
+   * Using remote file for CI integration.
+   *
+   * @function module:tests/dicom~writeMultiframe
+   */
+  test('Write multiframe - #DWV-REQ-IO-05-001 Write DICOM file',
+    () => {
+      // parse DICOM
+      let dicomParser = new DicomParser();
+      dicomParser.parse(b64urlToArrayBuffer(multiframeTest));
+
+      const numCols = 256;
+      const numRows = 256;
+      const numFrames = 16;
+      const bufferSize = numCols * numRows * numFrames;
+
+      // raw tags
+      let rawTags = dicomParser.getDicomElements();
+      // check values
+      assert.equal(rawTags['00280008'].value[0], numFrames, 'Number of frames');
+      assert.equal(rawTags['00280011'].value[0], numCols, 'Number of columns');
+      assert.equal(rawTags['00280010'].value[0], numRows, 'Number of rows');
+      // length of value array for pixel data
+      assert.equal(
+        rawTags['7FE00010'].value[0].length,
+        bufferSize,
+        'Length of value array for pixel data');
+
+      const dicomWriter = new DicomWriter();
+      const buffer = dicomWriter.getBuffer(rawTags);
+
+      dicomParser = new DicomParser();
+      dicomParser.parse(buffer);
+
+      rawTags = dicomParser.getDicomElements();
+
+      // check values
+      assert.equal(rawTags['00280008'].value[0], numFrames, 'Number of frames');
+      assert.equal(rawTags['00280011'].value[0], numCols, 'Number of columns');
+      assert.equal(rawTags['00280010'].value[0], numRows, 'Number of rows');
+      // length of value array for pixel data
+      assert.equal(
+        rawTags['7FE00010'].value[0].length,
+        bufferSize,
+        'Length of value array for pixel data');
+    }
+  );
+
+  /**
+   * Tests for {@link DicomWriter} anomnymisation.
+   * Using remote file for CI integration.
+   *
+   * @function module:tests/dicom~writeAnonymised
+   */
+  test('Write anonymised - #DWV-REQ-IO-05-002 Write anonymised DICOM file',
+    () => {
+      // parse DICOM
+      let dicomParser = new DicomParser();
+      dicomParser.parse(b64urlToArrayBuffer(dwvTestAnonymise));
+
+      const patientsNameAnonymised = 'anonymise-name';
+      const patientsIdAnonymised = 'anonymise-id';
+      // rules with different levels: full tag, tag name and group name
+      const rules = {
+        default: {
+          action: 'copy', value: null
+        },
+        '00100010': {
+          action: 'replace', value: patientsNameAnonymised
+        },
+        PatientID: {
+          action: 'replace', value: patientsIdAnonymised
+        },
+        Patient: {
+          action: 'remove', value: null
+        }
+      };
+
+      const patientsName = 'dwv^PatientName';
+      const patientID = 'dwv-patient-id123';
+      const patientsBirthDate = '19830101';
+      const patientsSex = 'M';
+
+      // raw tags
+      let rawTags = dicomParser.getDicomElements();
+      // check values
+      assert.equal(
+        rawTags['00100010'].value[0].trim(),
+        patientsName,
+        'patientsName #0');
+      assert.equal(
+        rawTags['00100020'].value[0].trim(),
+        patientID,
+        'patientID #0');
+      assert.equal(
+        rawTags['00100030'].value[0].trim(),
+        patientsBirthDate,
+        'patientsBirthDate #0');
+      assert.equal(
+        rawTags['00100040'].value[0].trim(),
+        patientsSex,
+        'patientsSex #0');
+      assert.notOk(rawTags['00104000'], 'patientsComments #0');
+
+      // write buffer
+      const dicomWriter = new DicomWriter();
+      dicomWriter.setRules(rules);
+      const buffer = dicomWriter.getBuffer(rawTags);
+      // parse new buffer
+      dicomParser = new DicomParser();
+      dicomParser.parse(buffer);
+      rawTags = dicomParser.getDicomElements();
+
+      // check values
+      assert.equal(
+        rawTags['00100010'].value[0],
+        patientsNameAnonymised,
+        'patientName #1');
+      assert.equal(
+        rawTags['00100020'].value[0],
+        patientsIdAnonymised,
+        'patientID #1');
+      assert.notOk(rawTags['00100030'], 'patientsBirthDate #1');
+      assert.notOk(rawTags['00100040'], 'patientsSex #1');
+      assert.notOk(rawTags['00104000'], 'patientsComments #1');
+    }
+  );
+
+  /**
+   * Tests for {@link DicomWriter} private tags removal.
+   *
+   * @function module:tests/dicom~writeRemovePrivateTags
+   */
+  test('Write remove private tags', () => {
+    /**
+     * Get a LO data element.
+     *
+     * @param {string} value The element value.
+     * @returns {DataElement} The data element.
+     */
+    const getLoElement = function (value) {
+      const element = new DataElement('LO');
+      element.value = [value];
+      return element;
+    };
+    /**
+     * Get the parsed elements of the test file with added private tags.
+     *
+     * @returns {Record<string, DataElement>} The data elements.
+     */
+    const getElements = function () {
+      const parser = new DicomParser();
+      parser.parse(b64urlToArrayBuffer(dwvTestAnonymise));
+      const elements = parser.getDicomElements();
+      // top level private tags
+      elements['00090010'] = getLoElement('DWV_TEST');
+      elements['00091001'] = getLoElement('private-top');
+      // private tags in ReferencedImageSequence item
+      const item = elements['00081140'].value[0];
+      item['00110010'] = getLoElement('DWV_TEST');
+      item['00111001'] = getLoElement('private-seq');
+      return elements;
+    };
+    /**
+     * Write and re-parse elements.
+     *
+     * @param {DicomWriter} writer The writer.
+     * @returns {Record<string, DataElement>} The parsed elements.
+     */
+    const writeAndParse = function (writer) {
+      const parser = new DicomParser();
+      parser.parse(writer.getBuffer(getElements()));
+      return parser.getDicomElements();
+    };
+
+    // default: private tags are kept
+    let tags = writeAndParse(new DicomWriter());
+    assert.equal(tags['00091001'].value[0], 'private-top', 'top #0');
+    assert.equal(tags['00081140'].value[0]['00111001'].value[0],
+      'private-seq', 'seq #0');
+
+    // remove private tags
+    const writer = new DicomWriter();
+    writer.setRemovePrivateTags(true);
+    tags = writeAndParse(writer);
+    assert.notOk(tags['00090010'], 'top creator #1');
+    assert.notOk(tags['00091001'], 'top #1');
+    const item = tags['00081140'].value[0];
+    assert.notOk(item['00110010'], 'seq creator #1');
+    assert.notOk(item['00111001'], 'seq #1');
+    // public tags are kept
+    assert.equal(item['00081155'].value[0],
+      '1.3.12.2.1107.5.2.32.35162.2012021515511672669154094',
+      'seq public #1');
+    assert.equal(tags['00100010'].value[0], 'dwv^PatientName', 'public #1');
+  });
+
+  /**
+   * Tests for {@link DicomWriter} anomnymisation and add tags.
+   * Using remote file for CI integration.
+   *
+   * @function module:tests/dicom~writeAnonymisedAndAddTags
+   */
+  test(
+    // eslint-disable-next-line @stylistic/js/max-len
+    'Write anonymised and add tags - #DWV-REQ-IO-05-002 Write anonymised DICOM file',
+    () => {
+      // parse test DICOM file
+      let dicomParser = new DicomParser();
+      dicomParser.parse(b64urlToArrayBuffer(dwvTestAnonymise));
+
+      const patientsName = 'dwv^PatientName';
+      const patientComments = '';
+      const issuerOfPatientID = 'dwv.org';
+      // rule with tagKey, tagName and non existing tag
+      const rules = {
+        default: {
+          action: 'copy', value: null
+        },
+        '00104000': {
+          action: 'replace', value: patientComments
+        },
+        IssuerOfPatientID: {
+          action: 'replace', value: issuerOfPatientID
+        },
+        PatientBirthDateInAlternativeCalendar: {
+          action: 'replace', value: null
+        },
+        BADKEY00: {
+          action: 'replace', value: ''
+        }
+      };
+
+
+      // initial tags
+      let rawTags = dicomParser.getDicomElements();
+
+      // check values
+      assert.equal(
+        rawTags['00100010'].value[0].trim(),
+        patientsName,
+        'patientsName #0');
+      assert.notOk(rawTags['00100033'], 'null replace #0');
+      assert.notOk(rawTags['00104000'], 'patientsComments #0');
+      assert.notOk(rawTags['00100021'], 'issuerOfPatientID #0');
+
+      // write buffer
+      const dicomWriter = new DicomWriter();
+      dicomWriter.setRules(rules, true);
+      const buffer = dicomWriter.getBuffer(rawTags);
+      // parse new buffer
+      dicomParser = new DicomParser();
+      dicomParser.parse(buffer);
+      rawTags = dicomParser.getDicomElements();
+
+      // check values
+      assert.equal(
+        rawTags['00100010'].value[0],
+        patientsName,
+        'patientName #1');
+      assert.notOk(rawTags['00100033'], 'null replace #1');
+      assert.equal(
+        rawTags['00104000'].value[0],
+        patientComments,
+        'patientComments #1');
+      assert.equal(
+        rawTags['00100021'].value[0],
+        issuerOfPatientID,
+        'issuerOfPatientID #1');
+    }
+  );
+
+  /**
+   * Compare JSON tags and DICOM elements.
+   *
+   * @param {object} jsonTags The JSON tags.
+   * @param {object} dicomElements The DICOM elements.
+   * @param {string} name The name of the test.
+   * @param {object} comparator An object with an equal function (such as
+   *   Qunit assert).
+   */
+  function compare(jsonTags, dicomElements, name, comparator) {
+    // check content
+    if (jsonTags === null || jsonTags === 0) {
+      return;
+    }
+    const keys = Object.keys(jsonTags);
+    for (let k = 0; k < keys.length; ++k) {
+      const tagName = keys[k];
+      const tag = getTagFromDictionary(tagName);
+      const tagKey = tag.getKey();
+      const element = dicomElements[tagKey];
+      const value = element.value;
+      if (element.vr !== 'SQ') {
+        let jsonTag = jsonTags[tagName];
+        // stringify possible array
+        if (Array.isArray(jsonTag)) {
+          jsonTag = jsonTag.join();
+        }
+        comparator.equal(
+          value.join(),
+          jsonTag,
+          `${name} - ${tagName}`);
+      } else {
+        // check content
+        if (jsonTags[tagName] === null || jsonTags[tagName] === 0) {
+          continue;
+        }
+        const sqValue = jsonTags[tagName].value;
+        if (typeof sqValue === 'undefined' ||
+          sqValue === null) {
+          continue;
+        }
+        // supposing same order of subkeys and indices...
+        for (let i = 0; i < sqValue.length; ++i) {
+          if (sqValue[i] !== 'undefinedLength') {
+            compare(
+              sqValue[i], value[i], name, comparator);
+          }
+        }
+      }
+    }
+  }
+
+  /**
+   * Test a JSON config: write a DICOM file and read it back.
+   *
+   * @param {object} config A JSON config representing DICOM tags.
+   * @param {Record<string, WriterRule>} [writerRules] Optional DICOM
+   *   writer rules.
+   * @param {object} [outConfig] Optional resulting JSON after
+   *   applying writer rules.
+   */
+  function testWriteReadDataFromConfig(config, writerRules, outConfig) {
+    // add private tags to dict if present
+    let useUnVrForPrivateSq = false;
+    let consoleSpy;
+    if (typeof config.privateDictionary !== 'undefined') {
+      // console warn spy
+      consoleSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+
+      const keys = Object.keys(config.privateDictionary);
+      for (let i = 0; i < keys.length; ++i) {
+        const group = keys[i];
+        const tags = config.privateDictionary[group];
+        dictionary[group] = tags;
+      }
+      if (typeof config.useUnVrForPrivateSq !== 'undefined') {
+        useUnVrForPrivateSq = config.useUnVrForPrivateSq;
+      }
+    }
+    // pass tags clone to avoid modifications (for ex by padElement)
+    const jsonTags = structuredClone(config.tags);
+
+    // generate buffer
+    const genOptions = {};
+    if (typeof config.segmentSquares !== 'undefined') {
+      genOptions.segmentSquares = config.segmentSquares;
+    }
+    const writerOptions = {useUnVrForPrivateSq};
+    if (typeof writerRules !== 'undefined') {
+      writerOptions.writerRules = writerRules;
+      writerOptions.addMissingTags = true;
+    }
+    let dicomBuffer;
+    try {
+      // data elements
+      const dataElementsList = generateDataElements(
+        jsonTags, genOptions
+      );
+      // buffer (only one)
+      dicomBuffer = generateSliceBuffers(
+        dataElementsList, writerOptions
+      )[0];
+    } catch (error) {
+      assert.ok(false, `Caught error: ${error}`);
+    }
+
+    // parse the buffer
+    const dicomParser = new DicomParser();
+    dicomParser.parse(dicomBuffer);
+    const elements = dicomParser.getDicomElements();
+
+    if (typeof outConfig === 'undefined') {
+      outConfig = config;
+    }
+
+    // compare contents
+    compare(outConfig.tags, elements, config.name, assert);
+
+    // reset spy
+    if (typeof consoleSpy !== 'undefined') {
+      // TODO could try to check message...
+      // reset
+      consoleSpy.mockReset();
+    }
+  }
+
+  /**
+   * Get writing rules #0 and resulting tags.
+   *
+   * @param {object} config A JSON config representing DICOM tags.
+   * @returns {object} Rules and resulting tags.
+   */
+  function getRulesAndResult0(config) {
+    const result = structuredClone(config);
+    // action: remove
+    delete result.tags.OtherPatientNames;
+    // action: clear
+    result.tags.PatientID = '';
+    // action: replace
+    result.tags.PatientName = 'Anonymized';
+    // addMissingTags should be true for writer.setRules
+    // -> these tags will be added if not present in input config
+    result.tags.ReferringPhysicianName = 'Asclepius';
+    result.tags.ReferringPhysicianIdentificationSequence = '';
+
+    return {
+      rules: {
+        default: {
+          action: 'copy', value: null
+        },
+        OtherPatientNames: {
+          action: 'remove', value: null
+        },
+        PatientID: {
+          action: 'clear', value: null
+        },
+        PatientName: {
+          action: 'replace', value: result.tags.PatientName
+        },
+        ReferringPhysicianName: {
+          action: 'replace', value: result.tags.ReferringPhysicianName
+        },
+        ReferringPhysicianIdentificationSequence: {
+          action: 'replace',
+          value: result.tags.ReferringPhysicianIdentificationSequence
+        }
+      },
+      result
+    };
+  }
+
+  /**
+   * Tests write/read DICOM data with explicit encoding.
+   * Using remote file for CI integration.
+   *
+   * @function module:tests/dicom~readWriteSyntheticExplicit
+   */
+  test(
+    'Read-write synthetic explicit - #DWV-REQ-IO-01-001 Load DICOM file(s)',
+    () => {
+      for (const config of syntheticData) {
+        config.tags.TransferSyntaxUID =
+          transferSyntaxKeywords.ExplicitVRLittleEndian;
+        testWriteReadDataFromConfig(config);
+      }
+    }
+  );
+
+  /**
+   * Tests write with rules / read DICOM data with explicit encoding.
+   * Using remote file for CI integration.
+   *
+   * @function module:tests/dicom~readWriteSyntheticExplicitWithRules
+   */
+  test(
+    // eslint-disable-next-line @stylistic/js/max-len
+    'Read-write synthetic explicit with rules - #DWV-REQ-IO-01-001 Load DICOM file(s)',
+    () => {
+      for (const config of syntheticData) {
+        config.tags.TransferSyntaxUID =
+          transferSyntaxKeywords.ExplicitVRLittleEndian;
+        const r20 = getRulesAndResult0(config);
+        testWriteReadDataFromConfig(
+          config, r20.rules, r20.result
+        );
+      }
+    }
+  );
+
+  /**
+   * Tests write/read DICOM data with implicit encoding.
+   * Using remote file for CI integration.
+   *
+   * @function module:tests/dicom~readWriteSyntheticImplicit
+   */
+  test(
+    'Read-write synthetic implicit - #DWV-REQ-IO-01-001 Load DICOM file(s)',
+    () => {
+      for (const config of syntheticData) {
+        config.tags.TransferSyntaxUID =
+          transferSyntaxKeywords.ImplicitVRLittleEndian;
+        testWriteReadDataFromConfig(config);
+      }
+    }
+  );
+
+  /**
+   * Tests write with rules / read DICOM data with implicit encoding.
+   * Using remote file for CI integration.
+   *
+   * @function module:tests/dicom~readWriteSyntheticImplicitWithRules
+   */
+  test(
+    // eslint-disable-next-line @stylistic/js/max-len
+    'Read-write synthetic implicit with rules - #DWV-REQ-IO-01-001 Load DICOM file(s)',
+    () => {
+      for (const config of syntheticData) {
+        config.tags.TransferSyntaxUID =
+          transferSyntaxKeywords.ImplicitVRLittleEndian;
+        const r20 = getRulesAndResult0(config);
+        testWriteReadDataFromConfig(
+          config, r20.rules, r20.result
+        );
+      }
+    }
+  );
+
+  /**
+   * Tests write/read DICOM data with explicit big endian encoding.
+   * Using remote file for CI integration.
+   *
+   * @function module:tests/dicom~readWriteSyntheticExplicitBigEndian
+   */
+  test(
+    // eslint-disable-next-line @stylistic/js/max-len
+    'Read-write synthetic explicit big endian - #DWV-REQ-IO-01-001 Load DICOM file(s)',
+    () => {
+      for (const config of syntheticData) {
+        config.tags.TransferSyntaxUID =
+          transferSyntaxKeywords.ExplicitVRBigEndian;
+        testWriteReadDataFromConfig(config);
+      }
+    }
+  );
+
+  /**
+   * Tests write with rules / read DICOM data with explicit big endian encoding.
+   * Using remote file for CI integration.
+   *
+   * @function module:tests/dicom~readWriteSyntheticExplicitBeWithRules
+   */
+  test(
+    // eslint-disable-next-line @stylistic/js/max-len
+    'Read-write synthetic explicit BE with rules - #DWV-REQ-IO-01-001 Load DICOM file(s)',
+    () => {
+      for (const config of syntheticData) {
+        config.tags.TransferSyntaxUID =
+          transferSyntaxKeywords.ExplicitVRBigEndian;
+        const r20 = getRulesAndResult0(config);
+        testWriteReadDataFromConfig(
+          config, r20.rules, r20.result
+        );
+      }
+    }
+  );
+
+});

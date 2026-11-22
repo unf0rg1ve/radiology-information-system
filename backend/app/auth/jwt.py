@@ -39,6 +39,8 @@ def decode_token(token: str) -> dict:
 
 
 async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)) -> UserMe:
+    if credentials is None:
+        raise HTTPException(status_code=401, detail="Требуется авторизация", headers={"WWW-Authenticate": "Bearer"})
     payload = decode_token(credentials.credentials)
     user_id = payload.get("sub")
     if user_id is None:

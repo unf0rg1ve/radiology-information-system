@@ -10,6 +10,10 @@
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
   },
   "dependencies": {
+    "dcmstdtojs": "0.2.0",
+    "jszip": "^3.10.1",
+    "konva": "~10.7.0",
+    "magic-wand-tool": "~1.1.7",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.0.0",

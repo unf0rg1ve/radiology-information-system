@@ -13,6 +13,8 @@ from app.api import (
 )
 from app.api.pdf_endpoints import router as pdf_router
 from app.api.ws import router as ws_router
+from app.api.service_import import router as service_import_router
+from app.api.pacs import router as pacs_router
 from app.services.archiver import run_archive
 
 logger = logging.getLogger(__name__)
@@ -64,6 +66,8 @@ app.include_router(patients_router, prefix="/api")
 app.include_router(orders_router, prefix="/api")
 app.include_router(reports_router, prefix="/api")
 app.include_router(refs_router, prefix="/api")
+app.include_router(service_import_router, prefix="/api")
+app.include_router(pacs_router, prefix="/api")
 app.include_router(schedule_router, prefix="/api")
 app.include_router(worklist_router, prefix="/api")
 app.include_router(stats_router, prefix="/api")

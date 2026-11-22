@@ -52,7 +52,7 @@ class TestAuthLogout:
     @pytest.mark.asyncio
     async def test_logout_requires_auth(self, client):
         response = await client.post("/api/auth/logout")
-        assert response.status_code == 403
+        assert response.status_code == 401
 
 
 class TestAuthRefresh:

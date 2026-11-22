@@ -48,7 +48,7 @@ export const WorklistPage: React.FC = () => {
   const roleStatusOptions: Record<string, string[]> = {
     REGISTRAR: ['SCHEDULED', 'ARRIVED'],
     TECHNOLOGIST: ['SCHEDULED', 'ARRIVED', 'IN_PROGRESS', 'ACQUIRED', 'TO_REPORT'],
-    RADIOLOGIST: ['TO_REPORT', 'REPORTING'],
+    RADIOLOGIST: ['ARRIVED', 'IN_PROGRESS', 'ACQUIRED', 'TO_REPORT', 'REPORTING'],
     HEAD: ['TO_REPORT', 'REPORTING', 'SIGNED'],
     REFERRER: ['SIGNED', 'ISSUED'],
     ADMIN: Object.keys(STATUS_MAP),
@@ -385,7 +385,9 @@ export const WorklistPage: React.FC = () => {
                       <ExperimentOutlined style={{ fontSize: 40, marginBottom: 12, opacity: 0.3 }} />
                       <div style={{ fontSize: 14, fontWeight: 500 }}>Очередь пуста</div>
                       <div style={{ fontSize: 12, marginTop: 4 }}>
-                        {canRunStudy
+                        {canWriteReport
+                          ? 'Очередь пуста. Прибывшие пациенты будут видны здесь; заключение доступно после загрузки снимков и контроля качества.'
+                          : canRunStudy
                           ? 'Записи появятся после того, как регистратор запишет пациентов на ваш аппарат'
                           : 'Выберите статус или аппарат для просмотра'}
                       </div>

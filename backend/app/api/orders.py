@@ -24,9 +24,33 @@ from app.services.accession_number import generate_accession_number
 from app.services.status_machine import validate_status_transition, InvalidStatusTransition
 from app.services.orthanc_sync import resolve_study_for_order
 from app.core.utils import utc_now
-from app.services.access_control import apply_order_scope, can_view_order, visible_patient_predicate
+from app.services.access_control import apply_order_scope, can_view_order
 
 router = APIRouter(prefix="/orders", tags=["Orders"])
+
+
+def _service_body_part(service: Service, requested: str | None) -> str | None:
+    if not service.body_part:
+        return requested
+    if requested and requested.strip().casefold() != service.body_part.strip().casefold():
+        raise HTTPException(status_code=422, detail="Область исследования не соответствует выбранной услуге")
+    return service.body_part
+
+
+async def _validate_service_diagnosis(db: AsyncSession, service: Service, diagnosis_id: UUID | None):
+    if diagnosis_id is None:
+        return
+    diagnosis = await db.get(DiagnosisICD, diagnosis_id)
+    if not diagnosis or not diagnosis.is_leaf or diagnosis.code not in (service.diagnosis_codes or []):
+        raise HTTPException(
+            status_code=422,
+            detail="Диагноз не включён в список выбранной услуги. Выберите связанный код или обратитесь к администратору для настройки справочника.",
+        )
+
+
+def _service_contrast(service: Service, requested: bool) -> bool:
+    """Imported services describe a specific protocol; use its contrast setting."""
+    return bool(service.contrast_agent) if service.catalog_key else requested
 
 
 def _format_patient_initials(patient) -> str:
@@ -157,22 +181,24 @@ async def create_order(
 ):
     if current_user.role == "REFERRER":
         patient_result = await db.execute(
-            select(Patient.id).where(
-                Patient.id == data.patient_id,
-                visible_patient_predicate(Patient.id, current_user, Patient.created_by),
-            )
+            select(Patient.id).where(Patient.id == data.patient_id)
         )
         if patient_result.scalar_one_or_none() is None:
             raise HTTPException(status_code=404, detail="Пациент не найден")
 
+    service = await db.get(Service, data.service_id)
+    if not service or not service.is_active:
+        raise HTTPException(status_code=404, detail="Услуга не найдена или неактивна")
+    body_part = _service_body_part(service, data.body_part)
+    await _validate_service_diagnosis(db, service, data.diagnosis_icd_id)
     an = await generate_accession_number(db)
 
     order = Order(
         accession_number=an,
         patient_id=data.patient_id,
         service_id=data.service_id,
-        modality=data.modality,
-        body_part=data.body_part,
+        modality=service.modality,
+        body_part=body_part,
         priority=data.priority,
         financing_type=data.financing_type,
         referring_physician_id=(current_user.id if current_user.role == "REFERRER" else data.referring_physician_id),
@@ -184,7 +210,7 @@ async def create_order(
         ),
         diagnosis_icd_id=data.diagnosis_icd_id,
         clinical_notes=data.clinical_notes,
-        contrast_agent=data.contrast_agent,
+        contrast_agent=_service_contrast(service, data.contrast_agent),
         status=OrderStatus.NEW,
         created_by=current_user.id,
     )
@@ -360,6 +386,12 @@ async def update_order(
         )
 
     update_data = data.model_dump(exclude_unset=True)
+    if "body_part" in update_data:
+        update_data["body_part"] = _service_body_part(order.service, data.body_part)
+    if "diagnosis_icd_id" in update_data:
+        await _validate_service_diagnosis(db, order.service, data.diagnosis_icd_id)
+    if "contrast_agent" in update_data:
+        update_data["contrast_agent"] = _service_contrast(order.service, data.contrast_agent)
     if current_user.role == "REFERRER":
         update_data.pop("referring_physician_id", None)
         update_data.pop("referring_physician_name", None)

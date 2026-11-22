@@ -22,12 +22,38 @@ from app.models.service import Service
 from app.models.device import Device
 from app.models.protocol_template import ProtocolTemplate
 from app.auth.password import hash_password
+from scripts.import_service_catalog import import_catalog
 
 settings = get_settings()
 
 # Use sync engine for seeding
 engine = create_async_engine(settings.DATABASE_URL, echo=False)
 AsyncSessionLocal = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
+
+
+async def seed_referral_settings(session: AsyncSession):
+    """Demo data only. Preserve edited lists (including deliberately empty lists)."""
+    path = os.path.join(os.path.dirname(__file__), "..", "..", "docs", "service-referral-demo.json")
+    with open(path, encoding="utf-8") as source:
+        defaults = json.load(source)
+    existing_codes = set((await session.execute(select(DiagnosisICD.code))).scalars())
+    for item in defaults["additional_diagnoses"]:
+        if item["code"] not in existing_codes:
+            session.add(DiagnosisICD(**item))
+    await session.flush()
+    leaf_codes = set((await session.execute(
+        select(DiagnosisICD.code).where(DiagnosisICD.is_leaf == True)
+    )).scalars())
+    services = (await session.execute(select(Service))).scalars().all()
+    defaults_by_key = {(row["code_gombp"], row["name_ru"]): row for row in defaults["services"]}
+    for service in services:
+        row = defaults_by_key.get((service.code_gombp, service.name_ru))
+        if row and service.diagnosis_codes is None:
+            if not set(row["diagnosis_codes"]) <= leaf_codes:
+                raise ValueError(f"Missing ICD-10 codes for demo service {service.code_gombp}")
+            service.body_part = service.body_part or row["body_part"]
+            service.diagnosis_codes = row["diagnosis_codes"]
+    await session.flush()
 
 
 async def seed():
@@ -134,6 +160,8 @@ async def seed():
             print(f"Loaded {len(services_data)} services")
         else:
             print("Services already loaded, skipping")
+
+        await seed_referral_settings(session)
         
         # 5. Seed demo devices
         result = await session.execute(Device.__table__.select().limit(1))
@@ -301,6 +329,9 @@ async def seed():
         else:
             print("Protocol templates already loaded, skipping")
         
+        # Import after legacy templates/settings exist, without changing their IDs.
+        catalog_result = await import_catalog(session)
+        print(f"Service catalogue: {catalog_result}")
         await session.commit()
         print("\nSeed completed successfully!")
         print("Default admin: login=admin, password=admin123")

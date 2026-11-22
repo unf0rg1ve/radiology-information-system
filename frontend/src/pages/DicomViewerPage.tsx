@@ -1,12 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Button, Descriptions, Space, Typography } from 'antd';
 import { ArrowLeftOutlined, FileTextOutlined } from '@ant-design/icons';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ordersApi } from '../api/client';
 import { DicomViewer } from '../components/dicom/DicomViewer';
 import { useAuthStore } from '../stores/authStore';
-
-const { Title, Text } = Typography;
 
 export const DicomViewerPage: React.FC = () => {
   const { orderId } = useParams();
@@ -29,52 +26,26 @@ export const DicomViewerPage: React.FC = () => {
   }, [orderId]);
 
   return (
-    <div>
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 16,
-        marginBottom: 16,
-      }}>
-        <Space>
-          <Button icon={<ArrowLeftOutlined />} onClick={() => navigate(-1)}>
-            Назад
-          </Button>
-          <div>
-            <Title level={4} style={{ margin: 0, color: 'var(--c-text)' }}>
-              Просмотр снимков
-            </Title>
-            <Text type="secondary">
-              {orderInfo?.accession_number || 'Направление'} · {orderInfo?.patient_name || 'Пациент'}
-            </Text>
-          </div>
-        </Space>
+    <div className="dicom-viewer-page">
+      <header className="dicom-study-header">
+        <button type="button" onClick={() => navigate(-1)}><ArrowLeftOutlined /> Назад</button>
+        <div className="dicom-study-heading">
+          <strong>{orderInfo?.patient_name || 'Исследование'}</strong>
+          <small title={orderInfo?.service_name}>
+            {orderInfo?.accession_number || 'Направление'} · {orderInfo?.service_name || 'Загрузка информации…'}
+          </small>
+        </div>
         {orderId && !isAdmin && (
-          <Button
-            type="primary"
-            icon={<FileTextOutlined />}
+          <button type="button"
             onClick={() => navigate(`/reports/new?order_id=${orderId}`)}
           >
-            Описание
-          </Button>
+            <FileTextOutlined /> Описание
+          </button>
         )}
-      </div>
-
-      {orderInfo && (
-        <Descriptions
-          size="small"
-          column={{ xs: 1, sm: 2, lg: 4 }}
-          style={{ marginBottom: 12 }}
-        >
-          <Descriptions.Item label="AN">{orderInfo.accession_number || '—'}</Descriptions.Item>
-          <Descriptions.Item label="Пациент">{orderInfo.patient_name || '—'}</Descriptions.Item>
-          <Descriptions.Item label="Услуга">{orderInfo.service_name || '—'}</Descriptions.Item>
-          <Descriptions.Item label="Модальность">{orderInfo.modality || '—'}</Descriptions.Item>
-        </Descriptions>
-      )}
-
-      <DicomViewer orderId={orderId} height="calc(100vh - 220px)" />
+      </header>
+      <DicomViewer orderId={orderId} height="100%" studyContext={{
+        patientName: orderInfo?.patient_name, accessionNumber: orderInfo?.accession_number, studyName: orderInfo?.service_name,
+      }} />
     </div>
   );
 };

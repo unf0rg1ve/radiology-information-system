@@ -12,7 +12,7 @@ from app.models.order import Order
 from app.models.audit_log import AuditLog
 from app.services.audit import json_safe
 from app.core.utils import utc_now
-from app.services.access_control import visible_patient_predicate
+from app.services.access_control import referrer_order_scope, visible_patient_predicate
 
 router = APIRouter(prefix="/patients", tags=["Patients"])
 
@@ -44,9 +44,6 @@ async def list_patients(
     current_user: UserMe = Depends(any_authenticated),
 ):
     query = select(Patient)
-    if current_user.role == "REFERRER":
-        query = query.where(visible_patient_predicate(Patient.id, current_user, Patient.created_by))
-
     if search:
         search_lower = f"%{search.lower()}%"
         query = query.where(
@@ -62,8 +59,6 @@ async def list_patients(
         )
 
     count_query = select(func.count(Patient.id))
-    if current_user.role == "REFERRER":
-        count_query = count_query.where(visible_patient_predicate(Patient.id, current_user, Patient.created_by))
     if search:
         count_query = count_query.where(
             or_(
@@ -88,15 +83,13 @@ async def list_patients(
     order_map = {}
     if patients:
         patient_ids = [p.id for p in patients]
-        latest_subq = (
-            select(
-                Order.patient_id,
-                func.max(Order.created_at).label("max_created_at"),
-            )
-            .where(Order.patient_id.in_(patient_ids))
-            .group_by(Order.patient_id)
-            .subquery()
-        )
+        latest_orders = select(
+            Order.patient_id,
+            func.max(Order.created_at).label("max_created_at"),
+        ).where(Order.patient_id.in_(patient_ids))
+        if current_user.role == "REFERRER":
+            latest_orders = latest_orders.where(referrer_order_scope(current_user))
+        latest_subq = latest_orders.group_by(Order.patient_id).subquery()
         latest_query = (
             select(Order)
             .join(
@@ -107,6 +100,8 @@ async def list_patients(
                 ),
             )
         )
+        if current_user.role == "REFERRER":
+            latest_query = latest_query.where(referrer_order_scope(current_user))
         latest_result = await db.execute(latest_query)
         for o in latest_result.scalars().all():
             order_map[o.patient_id] = o
@@ -119,6 +114,7 @@ async def list_patients(
             birth_date=p.birth_date,
             phone=p.phone,
             benefit_category=p.benefit_category,
+            last_order_id=order_map[p.id].id if p.id in order_map else None,
             last_order_status=order_map[p.id].status.value if p.id in order_map else None,
             last_order_arrived_at=order_map[p.id].arrived_at if p.id in order_map else None,
         )

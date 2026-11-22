@@ -78,15 +78,19 @@ export const orderPdfApi = {
 };
 
 export const refsApi = {
-  services: (params?: { modality?: string; search?: string }) =>
+  services: (params?: { modality?: string; search?: string; include_inactive?: boolean }) =>
     apiClient.get('/refs/services', { params }),
   createService: (data: unknown) => apiClient.post('/refs/services', data),
-  devices: (params?: { modality?: string; status?: string }) =>
+  updateService: (id: string, data: unknown) => apiClient.put(`/refs/services/${id}`, data),
+  customizeService: (id: string) => apiClient.post(`/refs/services/${id}/customize`),
+  updateServiceReferralSettings: (id: string, data: { body_part: string; diagnosis_codes: string[] }) =>
+    apiClient.put(`/refs/services/${id}/referral-settings`, data),
+  devices: (params?: { modality?: string; status?: string; include_retired?: boolean }) =>
     apiClient.get('/refs/devices', { params }),
   createDevice: (data: unknown) => apiClient.post('/refs/devices', data),
   updateDevice: (id: string, data: unknown) => apiClient.put(`/refs/devices/${id}`, data),
   deleteDevice: (id: string) => apiClient.delete(`/refs/devices/${id}`),
-  icd10: (params?: { q?: string; chapter?: string; limit?: number }) =>
+  icd10: (params?: { q?: string; chapter?: string; limit?: number; service_id?: string }) =>
     apiClient.get('/refs/icd10', { params }),
   protocolTemplates: (params?: { modality?: string; service_id?: string }) =>
     apiClient.get('/refs/protocol-templates', { params }),

@@ -15,6 +15,7 @@ from app.models.archive_queue import ArchiveQueue
 from app.models.archive_log import ArchiveLog
 from app.models.device_downtime import DeviceDowntime
 from app.models.ai_provider import AIProviderConfig, AIRequestLog
+from app.models.pacs import PACSConfig
 
 __all__ = [
     "Organization",
@@ -35,4 +36,5 @@ __all__ = [
     "DeviceDowntime",
     "AIProviderConfig",
     "AIRequestLog",
+    "PACSConfig",
 ]

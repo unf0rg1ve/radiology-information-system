@@ -1,0 +1,214 @@
+import {MultiProgressHandler} from '../utils/progress.js';
+import {getLoaderList} from './loaderList.js';
+import {LoadHandlers} from './loadHandlers.js';
+
+/**
+ * Memory loader.
+ */
+export class MemoryLoader extends LoadHandlers {
+
+  /**
+   * Input data.
+   *
+   * @type {Array}
+   */
+  #inputData = null;
+
+  /**
+   * Data loader.
+   *
+   * @type {object}
+   */
+  #runningLoader = null;
+
+  /**
+   * Number of loaded data.
+   *
+   * @type {number}
+   */
+  #nLoad = 0;
+
+  /**
+   * Number of load end events.
+   *
+   * @type {number}
+   */
+  #nLoadend = 0;
+
+  /**
+   * The default character set (optional).
+   *
+   * @type {string}
+   */
+  #defaultCharacterSet;
+
+  /**
+   * Get the default character set.
+   *
+   * @returns {string} The default character set.
+   */
+  getDefaultCharacterSet() {
+    return this.#defaultCharacterSet;
+  }
+
+  /**
+   * Set the default character set.
+   *
+   * @param {string} characterSet The character set.
+   */
+  setDefaultCharacterSet(characterSet) {
+    this.#defaultCharacterSet = characterSet;
+  }
+
+  /**
+   * Store the current input.
+   *
+   * @param {object} data The input data.
+   */
+  #storeInputData(data) {
+    this.#inputData = data;
+    // reset counters
+    this.#nLoad = 0;
+    this.#nLoadend = 0;
+    // clear storage
+    this.#clearStoredLoader();
+  }
+
+  /**
+   * Store the launched loader.
+   *
+   * @param {object} loader The launched loader.
+   */
+  #storeLoader(loader) {
+    this.#runningLoader = loader;
+  }
+
+  /**
+   * Clear the stored loader.
+   *
+   */
+  #clearStoredLoader() {
+    this.#runningLoader = null;
+  }
+
+  /**
+   * Increment the number of loaded data
+   *   and call onload if loaded all data.
+   *
+   * @param {object} _event The load data event.
+   */
+  #addLoad = (_event) => {
+    this.#nLoad++;
+    // call onload when all is loaded
+    // (not using the input event since it is not the
+    //   general load)
+    if (this.#nLoad === this.#inputData.length) {
+      this.onload({
+        source: this.#inputData
+      });
+    }
+  };
+
+  /**
+   * Increment the counter of load end events
+   *   and run callbacks when all done, erroneus or not.
+   *
+   * @param {object} _event The load end event.
+   */
+  #addLoadend = (_event) => {
+    this.#nLoadend++;
+    // call onloadend when all is run
+    // (not using the input event since it is not the
+    //   general load end)
+    if (this.#nLoadend === this.#inputData.length) {
+      this.onloadend({
+        source: this.#inputData
+      });
+    }
+  };
+
+  /**
+   * Load a list of buffers.
+   *
+   * @param {Array} data The list of buffers to load.
+   */
+  load(data) {
+    // check input
+    if (typeof data === 'undefined' || data.length === 0) {
+      return;
+    }
+    this.#storeInputData(data);
+
+    // send start event
+    this.onloadstart({
+      source: data
+    });
+
+    // create prgress handler
+    const mproghandler = new MultiProgressHandler(this.onprogress);
+    mproghandler.setNToLoad(data.length);
+    mproghandler.setNumberOfDimensions(1);
+
+    // create loaders
+    const loaderList = getLoaderList();
+    const loaders = [];
+    for (let m = 0; m < loaderList.length; ++m) {
+      loaders.push(new loaderList[m]());
+    }
+
+    // find an appropriate loader
+    let dataElement = data[0];
+    let loader = null;
+    let foundLoader = false;
+    for (let l = 0; l < loaders.length; ++l) {
+      loader = loaders[l];
+      if (loader.canLoadMemory(dataElement)) {
+        foundLoader = true;
+        // load options
+        loader.setOptions({
+          numberOfItems: data.length,
+          defaultCharacterSet: this.getDefaultCharacterSet()
+        });
+        // set loader callbacks
+        // loader.onloadstart: nothing to do
+        loader.onprogress = mproghandler.getUndefinedMonoProgressHandler(0);
+        loader.onloaditem = this.onloaditem;
+        loader.onload = this.#addLoad;
+        loader.onloadend = this.#addLoadend;
+        loader.onerror = this.onerror;
+        loader.onabort = this.onabort;
+
+        // store loader
+        this.#storeLoader(loader);
+        // exit
+        break;
+      }
+    }
+    if (!foundLoader) {
+      throw new Error(`No loader found for data: ${dataElement.filename}`);
+    }
+
+    // loop on I/O elements
+    for (let i = 0; i < data.length; ++i) {
+      dataElement = data[i];
+      // check loader
+      if (!loader.canLoadMemory(dataElement)) {
+        throw new Error(`Input data of different type: ${
+          dataElement.filename }`);
+      }
+      // read
+      loader.load(dataElement.data, dataElement.filename, i);
+    }
+  }
+
+  /**
+   * Abort a load.
+   */
+  abort() {
+    // abort loader
+    if (this.#runningLoader && this.#runningLoader.isLoading()) {
+      this.#runningLoader.abort();
+    }
+  }
+
+} // class MemoryLoader

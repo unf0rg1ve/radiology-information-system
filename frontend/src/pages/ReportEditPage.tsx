@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
-  Alert, Button, Checkbox, Descriptions, Divider, Form, Input, InputNumber, message, Modal,
+  Alert, Button, Checkbox, Collapse, Descriptions, Divider, Form, Input, InputNumber, message, Modal,
   Select, Space, Spin, Tag, Tooltip, Typography,
 } from 'antd';
 import {
@@ -53,7 +53,7 @@ export const ReportEditPage: React.FC = () => {
   const [aiIssues, setAiIssues] = useState<any[]>([]);
   const [aiIcdSuggestions, setAiIcdSuggestions] = useState<any[]>([]);
   const [dictationTarget, setDictationTarget] = useState<'description' | 'conclusion'>('description');
-  const [viewerVisible, setViewerVisible] = useState(true);
+  const [viewerVisible, setViewerVisible] = useState(false);
   const { user } = useAuthStore();
   const isAdmin = user?.role === 'ADMIN';
 
@@ -73,6 +73,7 @@ export const ReportEditPage: React.FC = () => {
 
     const res = await refsApi.protocolTemplates(params);
     let nextTemplates = res.data || [];
+    const hasServiceTemplate = !!order?.service_id && nextTemplates.length > 0;
 
     if (nextTemplates.length === 0 && order?.modality) {
       const fallback = await refsApi.protocolTemplates({ modality: order.modality });
@@ -80,7 +81,8 @@ export const ReportEditPage: React.FC = () => {
     }
 
     setTemplates(nextTemplates);
-    const nextTemplateId = preferredTemplateId || nextTemplates[0]?.id || null;
+    // A modality match alone must not insert another organ's normal report.
+    const nextTemplateId = preferredTemplateId || (hasServiceTemplate ? nextTemplates[0]?.id : null);
     setSelectedTemplateId(nextTemplateId);
     form.setFieldValue('protocol_template_id', nextTemplateId);
 
@@ -282,8 +284,9 @@ export const ReportEditPage: React.FC = () => {
   };
 
   const handleTranscript = (text: string) => {
-    const current = form.getFieldValue(dictationTarget) || '';
-    form.setFieldValue(dictationTarget, current + (current ? ' ' : '') + text);
+    const field = `${dictationTarget}_text`;
+    const current = form.getFieldValue(field) || '';
+    form.setFieldValue(field, current + (current ? ' ' : '') + text);
   };
 
   useEffect(() => {
@@ -432,13 +435,7 @@ export const ReportEditPage: React.FC = () => {
   return (
     <div>
       <Form form={form} layout="vertical">
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 16,
-          marginBottom: 16,
-        }}>
+        <div className="report-editor-toolbar">
           <Space>
             <Button icon={<ArrowLeftOutlined />} onClick={() => navigate('/reports')}>
               Назад
@@ -454,13 +451,13 @@ export const ReportEditPage: React.FC = () => {
             </div>
           </Space>
           <Space wrap>
-            <Tooltip title={viewerVisible ? 'Скрыть снимок (только заключение)' : 'Показать снимок рядом с заключением (сплит-скрин)'}>
+            <Tooltip title={viewerVisible ? 'Скрыть область просмотра снимков' : 'Показать область просмотра снимков'}>
               <Button
                 icon={viewerVisible ? <FullscreenExitOutlined /> : <FullscreenOutlined />}
                 disabled={!currentOrderId}
                 onClick={() => setViewerVisible(!viewerVisible)}
               >
-                {viewerVisible ? 'Скрыть снимок' : 'Снимок рядом'}
+                {viewerVisible ? 'Скрыть снимок' : 'Показать снимок'}
               </Button>
             </Tooltip>
             <Tooltip title="Открыть снимок в отдельной вкладке (для второго монитора)">
@@ -529,35 +526,28 @@ export const ReportEditPage: React.FC = () => {
           />
         )}
 
-        <div className={viewerVisible ? "report-editor-grid report-editor-grid-with-viewer" : "report-editor-grid"}>
-          {viewerVisible && currentOrderId && (
-            <section className="report-editor-panel report-editor-viewer-panel">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                <Title level={5} style={{ margin: 0 }}>Снимок</Title>
-                <Button size="small" icon={<EyeOutlined />} onClick={() => window.open(`/viewer/${currentOrderId}`, '_blank')}>
-                  Развернуть
-                </Button>
-              </div>
-              <DicomViewer orderId={currentOrderId} height={520} />
-            </section>
-          )}
-          <section className="report-editor-panel">
-            <Title level={5} style={{ marginTop: 0 }}>Направление</Title>
+        <div className="report-editor-grid">
+          <section className="report-editor-panel report-editor-order-panel">
+            <Collapse className="report-editor-order-details" ghost items={[{
+              key: 'order',
+              label: <Text strong>{orderInfo ? `${orderInfo.patient_name || 'Пациент'} · ${orderInfo.modality} · ${orderInfo.accession_number}` : 'Сведения о направлении'}</Text>,
+              children: <>
             {orderInfo ? (
-              <Descriptions column={1} size="small">
+              <Descriptions column={{ xs: 1, sm: 2, lg: 3 }} size="small">
                 <Descriptions.Item label="Пациент">{orderInfo.patient_name || '—'}</Descriptions.Item>
                 <Descriptions.Item label="AN">{orderInfo.accession_number || '—'}</Descriptions.Item>
                 <Descriptions.Item label="Услуга">{orderInfo.service_name || '—'}</Descriptions.Item>
                 <Descriptions.Item label="Модальность">{orderInfo.modality || '—'}</Descriptions.Item>
                 <Descriptions.Item label="Область">{orderInfo.body_part || '—'}</Descriptions.Item>
-                <Descriptions.Item label="Приоритет">{orderInfo.priority || '—'}</Descriptions.Item>
-                <Descriptions.Item label="Финансирование">{orderInfo.financing_type || '—'}</Descriptions.Item>
-                <Descriptions.Item label="Клиника">{orderInfo.clinical_notes || '—'}</Descriptions.Item>
+                <Descriptions.Item label="Приоритет">{orderInfo.priority === 'URGENT' ? 'Срочный' : 'Плановый'}</Descriptions.Item>
+                <Descriptions.Item label="Финансирование">{({ PAID: 'Платно', OSMS: 'ОСМС', GOMBP: 'ГОБМП' } as Record<string, string>)[orderInfo.financing_type] || '—'}</Descriptions.Item>
+                <Descriptions.Item label="Клинические сведения" span={3}>{orderInfo.clinical_notes || '—'}</Descriptions.Item>
               </Descriptions>
             ) : (
               <Text type="secondary">Выберите направление для начала описания</Text>
             )}
-            <Divider />
+              </>,
+            }]} />
             <Form.Item name="order_id" label="Направление" rules={[{ required: true, message: 'Выберите направление' }]}>
               <Select
                 showSearch
@@ -570,7 +560,8 @@ export const ReportEditPage: React.FC = () => {
                 onChange={(orderId) => loadOrder(orderId)}
               />
             </Form.Item>
-            <Form.Item name="protocol_template_id" label="Шаблон протокола">
+            <Form.Item name="protocol_template_id" label="Шаблон протокола"
+              extra="Если для услуги нет связанного шаблона, подходящий вариант выбирает врач вручную.">
               <Select
                 placeholder="Выберите шаблон"
                 allowClear
@@ -579,8 +570,9 @@ export const ReportEditPage: React.FC = () => {
                 onChange={handleTemplateChange}
               />
             </Form.Item>
+            <div className="report-editor-template-actions">
+            <Space wrap>
             <Button
-              block
               icon={<FileDoneOutlined />}
               disabled={!currentTemplate || readonly}
               onClick={insertNormalTemplate}
@@ -588,16 +580,16 @@ export const ReportEditPage: React.FC = () => {
               Вставить норму
             </Button>
             <Button
-              block
               icon={<ThunderboltOutlined />}
               disabled={!orderInfo || readonly}
               loading={aiGenerating}
               onClick={generateAiDraft}
-              style={{ marginTop: 8 }}
             >
               AI Черновик
               </Button>
+              </Space>
               <Text type="secondary" style={{ display: 'block', marginTop: 6, fontSize: 11 }}>ИИ-сгенерированный текст нужно проверить и отредактировать. Он не сохраняется и не подписывается автоматически.</Text>
+            </div>
             {report?.content_hash && (
               <>
                 <Divider />
@@ -609,22 +601,31 @@ export const ReportEditPage: React.FC = () => {
             )}
           </section>
 
+          {viewerVisible && currentOrderId && (
+            <section className="report-editor-panel report-editor-viewer-panel">
+              <Title level={5} style={{ marginTop: 0 }}>Снимки исследования</Title>
+              <DicomViewer orderId={currentOrderId} height="clamp(520px, 75vh, 900px)" studyContext={{
+                patientName: orderInfo?.patient_name, accessionNumber: orderInfo?.accession_number, studyName: orderInfo?.service_name,
+              }} />
+            </section>
+          )}
+
           <section className="report-editor-panel">
             <Form.Item name="description_text" label="Описание исследования">
               <TextArea
                 ref={descriptionRef}
-                rows={10}
+                autoSize={{ minRows: 10, maxRows: 24 }}
                 placeholder="Подробное описание исследования..."
                 disabled={readonly}
-                style={{ fontFamily: 'var(--font-main)', fontSize: 13 }}
+                style={{ fontFamily: 'var(--font-main)', fontSize: 15, lineHeight: 1.7 }}
               />
             </Form.Item>
             <Form.Item name="conclusion_text" label="Заключение" rules={[{ required: true, message: 'Заполните заключение' }]}>
               <TextArea
-                rows={5}
+                autoSize={{ minRows: 5, maxRows: 14 }}
                 placeholder="Краткое диагностическое заключение..."
                 disabled={readonly}
-                style={{ fontFamily: 'var(--font-main)', fontSize: 13 }}
+                style={{ fontFamily: 'var(--font-main)', fontSize: 15, lineHeight: 1.7 }}
               />
             </Form.Item>
             {aiIssues.length > 0 && <Alert type="warning" showIcon message="Замечания ИИ — проверьте перед подписанием"

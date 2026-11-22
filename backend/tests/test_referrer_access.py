@@ -59,6 +59,7 @@ async def test_referrer_is_limited_to_assigned_patients_orders_and_reports(
         first_name="Пациент",
         birth_date=date(1990, 1, 1),
         gender="F",
+        created_by=test_admin.id,
     )
     test_db.add_all([referrer, other_referrer, service, device, own_patient, other_patient])
     await test_db.flush()
@@ -132,7 +133,10 @@ async def test_referrer_is_limited_to_assigned_patients_orders_and_reports(
 
     patients = await client.get("/api/patients", headers=headers)
     assert patients.status_code == 200
-    assert {row["id"] for row in patients.json()} == {str(own_patient.id)}
+    patient_rows = {row["id"]: row for row in patients.json()}
+    assert set(patient_rows) == {str(own_patient.id), str(other_patient.id)}
+    # Shared registry visibility must not expose someone else's latest-order status.
+    assert patient_rows[str(other_patient.id)]["last_order_status"] is None
 
     assert (await client.get(f"/api/patients/{other_patient.id}", headers=headers)).status_code == 404
     assert (await client.get(f"/api/patients/{other_patient.id}/history", headers=headers)).status_code == 404
@@ -156,7 +160,7 @@ async def test_referrer_is_limited_to_assigned_patients_orders_and_reports(
         headers=headers,
         json={"phone": "+77000000000"},
     )).status_code == 404
-    assert (await client.post(
+    own_referral = await client.post(
         "/api/orders",
         headers=headers,
         json={
@@ -164,7 +168,9 @@ async def test_referrer_is_limited_to_assigned_patients_orders_and_reports(
             "service_id": str(service.id),
             "modality": "CT",
         },
-    )).status_code == 404
+    )
+    assert own_referral.status_code == 200, own_referral.text
+    assert own_referral.json()["referring_physician_id"] == str(referrer.id)
 
     reports = await client.get("/api/reports", headers=headers)
     assert reports.status_code == 200

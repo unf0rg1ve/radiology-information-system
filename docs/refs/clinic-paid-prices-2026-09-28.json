@@ -1,0 +1,2641 @@
+{
+  "status": "RESEARCH_NOT_IMPORTED",
+  "requested_as_of": "2026-09-28",
+  "retrieved_on": "2026-09-28",
+  "currency": "KZT",
+  "effective_from": null,
+  "effective_date_verified": false,
+  "clinic_branch_verified": false,
+  "source_priority": [
+    "Divera",
+    "Dea"
+  ],
+  "scope": "176 уникальных услуг из проекта. Divera — основной источник; Dea — дополнение отсутствующих позиций. Это не единый утверждённый прайс одной клиники.",
+  "verification_note": "Дата чтения сайта не доказывает дату вступления тарифа в силу. Филиал, состав исследования, включение контрастного препарата и окончательную стоимость необходимо подтвердить у клиники. Утверждённые платные тарифы не заполнены; БД и seed не изменены.",
+  "sources": [
+    {
+      "clinic": "Divera",
+      "url": "https://divera.kz/ru/service/price-list",
+      "html_sha256": "d3e3e59d5426d703e993dd9eb71e21b7c3751bfc88336717a4f046ecb3a96f76",
+      "branch": null,
+      "note": "Русская версия таблицы, город не выбран. Суммы без «от». Дата действия прайса не найдена."
+    },
+    {
+      "clinic": "Dea",
+      "url": "https://dea.kz/diagnostics",
+      "branch": null,
+      "note": "Каталог по всем филиалам: цены «от». Проверены также 22 карточки выбранных услуг: суммы совпадают с нижней границей каталога, в карточках КТ/фиброскана требуется уточнение стоимости."
+    }
+  ],
+  "match_status_meanings": {
+    "name_match": "53 названия совпадают после нормализации пробелов, регистра и ё/е. Это не подтверждение клиникой кода тарификатора.",
+    "proposed_match": "16 предложений соответствия по сокращению/формулировке. Нужна проверка ответственным специалистом.",
+    "protocol_review": "30 услуг имеют только связанные варианты с отличающимся или неуточнённым составом. Не переносить их цену автоматически.",
+    "not_found": "77 услуг: подходящая платная позиция в проверенных прайсах не найдена; это не доказательство отсутствия услуги у клиники."
+  },
+  "price_kind_meanings": {
+    "listed": "Сумма указана в таблице без «от», но не утверждена для филиала/даты.",
+    "from": "Нижняя граница каталога Dea, даже если карточка показывает эту же сумму без «от»."
+  },
+  "services": [
+    {
+      "code": "C03.001.004",
+      "name_ru": "УЗИ гепатобилиопанкреатической области (печень, желчный пузырь, поджелудочная железа, селезенка)",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ гепатобилиопанкреатической области (печень, желчный пузырь, поджелудочная железа, селезенка)",
+          "price_text": "13 200,00",
+          "amount_kzt": "13200.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.001.005",
+      "name_ru": "Диагностическая флюорография (1 проекция)",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Диагностическая флюорография (1 проекция)",
+          "price_text": "4 400,00",
+          "amount_kzt": "4400.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.001.006",
+      "name_ru": "Компьютерная томография головного мозга",
+      "match_status": "proposed_match",
+      "note": "КТ — сокращение компьютерной томографии; каталог относит услугу к исследованиям без контраста.",
+      "offers": [
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/kt-golovnogo-mozga-5211d14e",
+          "source_label": "КТ головного мозга",
+          "source_category": "Компьютерный томограф платные услуги без контраста",
+          "price_text": "от 12 500 ₸",
+          "amount_kzt": "12500.00",
+          "price_kind": "from",
+          "detail_price_text": "12 500 ₸",
+          "detail_html_sha256": "bd9753de0ec8234cc69c7362974120e55ff98fb86bb444f5029196ac65f814b1",
+          "detail_requires_price_confirmation": true
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.001.007",
+      "name_ru": "Магниторезонансная томография головного мозга",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.002.004",
+      "name_ru": "УЗИ печени",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ печени",
+          "price_text": "6 050,00",
+          "amount_kzt": "6050.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.002.005",
+      "name_ru": "Диагностическая флюорография (2 проекции)",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Диагностическая флюорография (2 проекции)",
+          "price_text": "5 500,00",
+          "amount_kzt": "5500.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.002.006",
+      "name_ru": "Компьютерная томография шеи",
+      "match_status": "protocol_review",
+      "note": "Прайс ограничен мягкими тканями шеи; исходное название шире.",
+      "offers": [
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/kt-myagkikh-tkanej-shei-5211d143",
+          "source_label": "КТ мягких тканей шеи",
+          "source_category": "Компьютерный томограф платные услуги без контраста",
+          "price_text": "от 12 500 ₸",
+          "amount_kzt": "12500.00",
+          "price_kind": "from",
+          "detail_price_text": "12 500 ₸",
+          "detail_html_sha256": "0c4d54d14a027f0478f208570a1b2758c51bb39c7029a3edf9c183a15fc54c53",
+          "detail_requires_price_confirmation": true
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.002.007",
+      "name_ru": "Магниторезонансная томография органов грудной клетки",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.003.004",
+      "name_ru": "УЗИ желчного пузыря с определением функций",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ желчного пузыря с определением функций",
+          "price_text": "6 600,00",
+          "amount_kzt": "6600.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.003.006",
+      "name_ru": "Компьютерная томография органов грудной клетки и средостения",
+      "match_status": "protocol_review",
+      "note": "В прайсе не указано средостение; уточнить охват протокола.",
+      "offers": [
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/kt-organov-grudnoj-kletki-5211d14f",
+          "source_label": "КТ органов грудной клетки",
+          "source_category": "Компьютерный томограф платные услуги без контраста",
+          "price_text": "от 12 500 ₸",
+          "amount_kzt": "12500.00",
+          "price_kind": "from",
+          "detail_price_text": "12 500 ₸",
+          "detail_html_sha256": "0c44ce2fd8a531bd7d13c268e6df6dfa0eb3a38bbd7073d5cdcc6dabdcad8c58",
+          "detail_requires_price_confirmation": true
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.003.007",
+      "name_ru": "Магниторезонансная томография органов брюшной полости и забрюшинного пространства",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.004.004",
+      "name_ru": "УЗИ селезенки",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ селезенки",
+          "price_text": "6 050,00",
+          "amount_kzt": "6050.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.004.005",
+      "name_ru": "Рентгенография черепа (2 проекции)",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография черепа (2 проекции)",
+          "price_text": "7 700,00",
+          "amount_kzt": "7700.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.004.007",
+      "name_ru": "Магниторезонансная томография органов таза",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.005.004",
+      "name_ru": "УЗИ поджелудочной железы",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ поджелудочной железы",
+          "price_text": "6 050,00",
+          "amount_kzt": "6050.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.005.005",
+      "name_ru": "Рентгенография черепа (1 проекция)",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография черепа (1 проекция)",
+          "price_text": "4 950,00",
+          "amount_kzt": "4950.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.005.006",
+      "name_ru": "Компьютерная томография органов брюшной полости и забрюшинного пространства",
+      "match_status": "protocol_review",
+      "note": "В прайсе уточнение «почек на конкременты»; нельзя считать универсальной КТ брюшной полости.",
+      "offers": [
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/kt-bryushnoj-polosti-i-zabryushinnogo-prostranstva-pochek-na-konkrementy-5211d150",
+          "source_label": "КТ брюшной полости и забрюшинного пространства (почек на конкременты)",
+          "source_category": "Компьютерный томограф платные услуги без контраста",
+          "price_text": "от 12 500 ₸",
+          "amount_kzt": "12500.00",
+          "price_kind": "from",
+          "detail_price_text": "12 500 ₸",
+          "detail_html_sha256": "b2739550c105b5ecf7010554c6b9eeb76a5fba789106f77821d40a959c1a78db",
+          "detail_requires_price_confirmation": true
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.005.007",
+      "name_ru": "Магниторезонансная томография костей/суставов",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.006.004",
+      "name_ru": "УЗИ почек",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ почек",
+          "price_text": "6 050,00",
+          "amount_kzt": "6050.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.006.006",
+      "name_ru": "Компьютерная томография органов малого таза",
+      "match_status": "proposed_match",
+      "note": "Совпадает область; каталог относит услугу к исследованиям без контраста.",
+      "offers": [
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/kt-organov-malogo-taza-5211d145",
+          "source_label": "КТ органов малого таза",
+          "source_category": "Компьютерный томограф платные услуги без контраста",
+          "price_text": "от 12 500 ₸",
+          "amount_kzt": "12500.00",
+          "price_kind": "from",
+          "detail_price_text": "12 500 ₸",
+          "detail_html_sha256": "7638854a70837056919d89075403c375acf81196527b519520cbf75fa67a2c31",
+          "detail_requires_price_confirmation": true
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.006.007",
+      "name_ru": "Магниторезонансная томография позвоночника (1 анатомическая зона)",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.007.004",
+      "name_ru": "УЗИ надпочечников",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ надпочечников",
+          "price_text": "6 050,00",
+          "amount_kzt": "6050.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.007.005",
+      "name_ru": "Рентгенография турецкого седла",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография турецкого седла",
+          "price_text": "5 500,00",
+          "amount_kzt": "5500.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.007.006",
+      "name_ru": "Компьютерная томография костно-суставной системы (1 анатомическая зона)",
+      "match_status": "protocol_review",
+      "note": "Примеры конкретных суставов. Уточнить анатомическую зону и сторону; не единая цена на всю костно-суставную систему.",
+      "offers": [
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/kt-visochno-nizhnechelyustnogo-sustava-5211d140",
+          "source_label": "КТ височно- нижнечелюстного сустава",
+          "source_category": "Компьютерный томограф платные услуги без контраста",
+          "price_text": "от 12 500 ₸",
+          "amount_kzt": "12500.00",
+          "price_kind": "from",
+          "detail_price_text": "12 500 ₸",
+          "detail_html_sha256": "0ef5513c46786e560a8ca2882e6188fc159acececc62f8ce619b8a272d60083a",
+          "detail_requires_price_confirmation": true
+        },
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/kt-kolennykh-sustavov-5211d14a",
+          "source_label": "КТ коленных суставов",
+          "source_category": "Компьютерный томограф платные услуги без контраста",
+          "price_text": "от 12 500 ₸",
+          "amount_kzt": "12500.00",
+          "price_kind": "from",
+          "detail_price_text": "12 500 ₸",
+          "detail_html_sha256": "31eac34a8a4b732e1beb71da87f6cf5ae47abe37eceabf81aed02890099aceaa",
+          "detail_requires_price_confirmation": true
+        },
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/kt-loktevogo-sustava-5211d14c",
+          "source_label": "КТ локтевого сустава",
+          "source_category": "Компьютерный томограф платные услуги без контраста",
+          "price_text": "от 12 500 ₸",
+          "amount_kzt": "12500.00",
+          "price_kind": "from",
+          "detail_price_text": "12 500 ₸",
+          "detail_html_sha256": "8a7cc64a7a534c185514f03b545830bf0316e7ad47011632bad81940ec479f1a",
+          "detail_requires_price_confirmation": true
+        },
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/kt-plechevogo-sustava-5211d152",
+          "source_label": "КТ плечевого сустава",
+          "source_category": "Компьютерный томограф платные услуги без контраста",
+          "price_text": "от 12 500 ₸",
+          "amount_kzt": "12500.00",
+          "price_kind": "from",
+          "detail_price_text": "12 500 ₸",
+          "detail_html_sha256": "90a66f03ceb7f3f93a597a2ed1f09978268c450496fcb11c2a8380bed7d57d78",
+          "detail_requires_price_confirmation": true
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.007.007",
+      "name_ru": "Магниторезонансная томография прочих органов",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.008.004",
+      "name_ru": "Ультразвуковая диагностика комплексная (печень, желчный пузырь, поджелудочная железа, селезенка, почек)",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Ультразвуковая диагностика комплексная (печень, желчный пузырь, поджелудочная железа, селезенка, почек)",
+          "price_text": "15 400,00",
+          "amount_kzt": "15400.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.008.006",
+      "name_ru": "Компьютерная томография придаточных пазух носа",
+      "match_status": "proposed_match",
+      "note": "Околоносовые/придаточные пазухи: предложение сопоставления по названию.",
+      "offers": [
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/kt-okolonosovykh-pazukh-5211d13e",
+          "source_label": "КТ околоносовых пазух",
+          "source_category": "Компьютерный томограф платные услуги без контраста",
+          "price_text": "от 12 500 ₸",
+          "amount_kzt": "12500.00",
+          "price_kind": "from",
+          "detail_price_text": "12 500 ₸",
+          "detail_html_sha256": "eca3a12fb02886c477410b346fd6c08ae25aa4a87cd9057d612ebeea68d7ae5a",
+          "detail_requires_price_confirmation": true
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.008.007",
+      "name_ru": "Магниторезонансная томография головного мозга с контрастированием",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.009.004",
+      "name_ru": "УЗИ желудка трансабдоминальное",
+      "match_status": "protocol_review",
+      "note": "В прайсе не указан трансабдоминальный доступ; уточнить метод.",
+      "offers": [
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/uzi-zheludka-c6b979bb",
+          "source_label": "УЗИ желудка",
+          "source_category": null,
+          "price_text": "от 3 500 ₸",
+          "amount_kzt": "3500.00",
+          "price_kind": "from",
+          "detail_price_text": "3 500 ₸",
+          "detail_html_sha256": "f1aa10ae508c4025e0b30f0a88e0bc781da3ad0dfb9b809914f2f5cf3bb069c7",
+          "detail_requires_price_confirmation": false
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.009.005",
+      "name_ru": "Рентгенография костей носа",
+      "match_status": "protocol_review",
+      "note": "В источнике две проекции; в исходной услуге число не задано.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография костей носа (2 проекции)",
+          "price_text": "6 050,00",
+          "amount_kzt": "6050.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.009.006",
+      "name_ru": "Компьютерная томография пирамид височных костей",
+      "match_status": "protocol_review",
+      "note": "В прайсе пирамида одной височной кости, исходная услуга во множественном числе; уточнить стороны.",
+      "offers": [
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/kt-piramidy-visochnoj-kosti-5211d13c",
+          "source_label": "КТ пирамиды височной кости",
+          "source_category": "Компьютерный томограф платные услуги без контраста",
+          "price_text": "от 12 500 ₸",
+          "amount_kzt": "12500.00",
+          "price_kind": "from",
+          "detail_price_text": "12 500 ₸",
+          "detail_html_sha256": "4027b96c902ce96f45dc5f35a20dfa13dbe329f6b6d32df2d91fb4ee018cd550",
+          "detail_requires_price_confirmation": true
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.009.007",
+      "name_ru": "Магниторезонансная томография органов средостения с контрастированием",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.010.004",
+      "name_ru": "УЗИ органов мочеполовой системы комплексное у мужчин (почки, надпочечники, мочевой пузырь с определением остаточной мочи, предстательная железа, яички)",
+      "match_status": "proposed_match",
+      "note": "В прайсе не закрыта скобка; перечень органов совпадает.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ органов мочеполовой системы комплексное у мужчин (почки, надпочечники, мочевой пузырь с определением остаточной мочи, предстательная железа, яички",
+          "price_text": "30 800,00",
+          "amount_kzt": "30800.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.010.006",
+      "name_ru": "Компьютерная томография прочих органов",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.010.007",
+      "name_ru": "Магниторезонансная томография органов брюшной полости и забрюшинного пространства с контрастированием",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.011.004",
+      "name_ru": "УЗИ почек, мочевого пузыря с определением остаточной мочи",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ почек, мочевого пузыря с определением остаточной мочи",
+          "price_text": "9 350,00",
+          "amount_kzt": "9350.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.011.005",
+      "name_ru": "Рентгенография сосцевидных отростков",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография сосцевидных отростков",
+          "price_text": "4 400,00",
+          "amount_kzt": "4400.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.011.006",
+      "name_ru": "Компьютерная томография головного мозга с контрастированием",
+      "match_status": "proposed_match",
+      "note": "Совпадают область и наличие контраста. Состав контрастного тарифа нужно подтвердить.",
+      "offers": [
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/kt-golovnogo-mozga-s-kontrastom-5211d156",
+          "source_label": "КТ головного мозга с контрастом",
+          "source_category": "Компьютерный томограф платные услуги с контрастом",
+          "price_text": "от 32 500 ₸",
+          "amount_kzt": "32500.00",
+          "price_kind": "from",
+          "detail_price_text": "32 500 ₸",
+          "detail_html_sha256": "6f529b824816638495cd51d88c9a0f3abf1fa5bfde3cf18e3c1bd4af484bbb0e",
+          "detail_requires_price_confirmation": true
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.011.007",
+      "name_ru": "Магниторезонансная томография органов таза с контрастированием",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.012.004",
+      "name_ru": "УЗИ мочевого пузыря с определением остаточной мочи",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ мочевого пузыря с определением остаточной мочи",
+          "price_text": "7 700,00",
+          "amount_kzt": "7700.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.012.005",
+      "name_ru": "Рентгенография челюсти (1 проекция)",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография челюсти (1 проекция)",
+          "price_text": "4 400,00",
+          "amount_kzt": "4400.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.012.006",
+      "name_ru": "Компьютерная томография шеи с контрастированием",
+      "match_status": "protocol_review",
+      "note": "В прайсе мягкие ткани шеи с контрастом; исходное название шире.",
+      "offers": [
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/kt-myagkikh-tkanej-shei-s-kontrastom-5211d15d",
+          "source_label": "КТ мягких тканей шеи с контрастом",
+          "source_category": "Компьютерный томограф платные услуги с контрастом",
+          "price_text": "от 32 500 ₸",
+          "amount_kzt": "32500.00",
+          "price_kind": "from",
+          "detail_price_text": "32 500 ₸",
+          "detail_html_sha256": "c91463423903e26ae4f6fae1e290283c196a6d494595937c274ed945227d65c8",
+          "detail_requires_price_confirmation": true
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.012.007",
+      "name_ru": "Магниторезонансная томография костей/суставов с контрастированием",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.013.004",
+      "name_ru": "Трансабдоминальное УЗИ предстательной железы и мочевого пузыря с определением остаточной мочи",
+      "match_status": "proposed_match",
+      "note": "Источник дополнительно указывает условие подготовки: полный мочевой пузырь.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Трансабдоминальное УЗИ предстательной железы и мочевого пузыря с определением остаточной мочи (при полном мочевом пузыре)",
+          "price_text": "11 000,00",
+          "amount_kzt": "11000.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.013.005",
+      "name_ru": "Рентгенография челюсти (2 проекциии)",
+      "match_status": "proposed_match",
+      "note": "В исходном перечне опечатка «проекциии».",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография челюсти (2 проекции)",
+          "price_text": "4 400,00",
+          "amount_kzt": "4400.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.013.006",
+      "name_ru": "Компьютерная томография органов грудной клетки с контрастированием",
+      "match_status": "proposed_match",
+      "note": "Совпадают область и наличие контраста. Состав контрастного тарифа нужно подтвердить.",
+      "offers": [
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/kt-organov-grudnoj-kletki-s-kontrastom-5211d158",
+          "source_label": "КТ органов грудной клетки с контрастом",
+          "source_category": "Компьютерный томограф платные услуги с контрастом",
+          "price_text": "от 32 500 ₸",
+          "amount_kzt": "32500.00",
+          "price_kind": "from",
+          "detail_price_text": "32 500 ₸",
+          "detail_html_sha256": "4701ef7190f5a229f37489d6c3de20744cce07577fb4b133f0231a6aa7ad9308",
+          "detail_requires_price_confirmation": true
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.013.007",
+      "name_ru": "Магниторезонансная томография позвоночника с контрастированием (1 анатомическая зона)",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.014.004",
+      "name_ru": "УЗИ трансректальное предстательной железы",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ трансректальное предстательной железы",
+          "price_text": "14 800,00",
+          "amount_kzt": "14800.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.014.005",
+      "name_ru": "Рентгенография зуба внутриротовая",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.014.006",
+      "name_ru": "Компьютерная томография сердца с контрастированием",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.014.007",
+      "name_ru": "Магниторезонансная томография прочих органов с контрастированием",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.015.004",
+      "name_ru": "УЗИ трансуретральное предстательной железы и мочевого пузыря",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.015.005",
+      "name_ru": "Рентгенография шейного отдела позвоночника",
+      "match_status": "protocol_review",
+      "note": "В источнике две проекции; в исходной услуге число не задано.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография шейного отдела позвоночника (2 проекции)",
+          "price_text": "7 700,00",
+          "amount_kzt": "7700.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.015.006",
+      "name_ru": "Компьютерная томография органов брюшной полости и забрюшинного пространства с контрастированием",
+      "match_status": "proposed_match",
+      "note": "Совпадают обе области и наличие контраста. Состав контрастного тарифа нужно подтвердить.",
+      "offers": [
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/kt-bryushnoj-polosti-i-zabryushinnogo-prostranstva-s-kontrastom-5211d159",
+          "source_label": "КТ брюшной полости и забрюшинного пространства  с контрастом",
+          "source_category": "Компьютерный томограф платные услуги с контрастом",
+          "price_text": "от 32 500 ₸",
+          "amount_kzt": "32500.00",
+          "price_kind": "from",
+          "detail_price_text": "32 500 ₸",
+          "detail_html_sha256": "fc4ed0e7a39078970a00291a9ec67aef9f014eb5adc230c1ed9d8f8061d946d1",
+          "detail_requires_price_confirmation": true
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.015.007",
+      "name_ru": "Магниторезонансная томография головного мозга с оценкой перфузии, МРТ-трактографией",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.016.004",
+      "name_ru": "УЗИ органов мошонки",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ органов мошонки",
+          "price_text": "8 800,00",
+          "amount_kzt": "8800.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.016.005",
+      "name_ru": "Рентгенография шейного отдела позвоночника с функциональными пробами",
+      "match_status": "protocol_review",
+      "note": "В источнике четыре снимка; в исходной услуге число не задано.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография шейного отдела позвоночника с функциональными пробами (4 снимка)",
+          "price_text": "14 850,00",
+          "amount_kzt": "14850.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.016.006",
+      "name_ru": "Компьютерная томография органов малого таза с контрастированием",
+      "match_status": "proposed_match",
+      "note": "Совпадают область и наличие контраста. Состав контрастного тарифа нужно подтвердить.",
+      "offers": [
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/kt-organov-malogo-taza-s-kontrastom-5211d157",
+          "source_label": "КТ органов малого таза с контрастом",
+          "source_category": "Компьютерный томограф платные услуги с контрастом",
+          "price_text": "от 32 500 ₸",
+          "amount_kzt": "32500.00",
+          "price_kind": "from",
+          "detail_price_text": "32 500 ₸",
+          "detail_html_sha256": "36bc1ced98704b358306a29f6c8de8672f823db27079a87bce5c27dbf0f5d7e7",
+          "detail_requires_price_confirmation": true
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.016.007",
+      "name_ru": "Магниторезонансная томография молочных желез с динамическим контрастным усилением",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.017.004",
+      "name_ru": "УЗИ щитовидной железы",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ щитовидной железы",
+          "price_text": "9 350,00",
+          "amount_kzt": "9350.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.017.005",
+      "name_ru": "Рентгенография грудного отдела позвоночника",
+      "match_status": "protocol_review",
+      "note": "В источнике две проекции; в исходной услуге число не задано. Протоколы на сколиоз не подменяют обычное исследование.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография грудного отдела позвоночника (2 проекции)",
+          "price_text": "7 700,00",
+          "amount_kzt": "7700.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.017.006",
+      "name_ru": "Компьютерная томография прочих органов с контрастированием",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.017.007",
+      "name_ru": "Магниторезонансная томография сердца с контрастированием",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.018.004",
+      "name_ru": "УЗИ молочных желез",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ молочных желёз",
+          "price_text": "11 000,00",
+          "amount_kzt": "11000.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.018.005",
+      "name_ru": "Рентгеноскопия органов грудной клетки",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.018.006",
+      "name_ru": "Компьютерная томография толстого кишечника (виртуальная колоноскопия)",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.019.004",
+      "name_ru": "УЗИ поверхностных лимфатических узлов (одна анатомическая зона)",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ поверхностных лимфатических узлов (одна анатомическая зона)",
+          "price_text": "7 700,00",
+          "amount_kzt": "7700.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.019.005",
+      "name_ru": "Рентгенография обзорная органов грудной клетки (1 проекция)",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография обзорная органов грудной клетки (1 проекция)",
+          "price_text": "6 050,00",
+          "amount_kzt": "6050.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.020.004",
+      "name_ru": "Эхоэнцефалография",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.020.005",
+      "name_ru": "Рентгенография органов грудной клетки (2 проекции)",
+      "match_status": "proposed_match",
+      "note": "В прайсе уточнение «обзорная»; две проекции сохранены.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография обзорная органов грудной клетки (2 проекции)",
+          "price_text": "7 700,00",
+          "amount_kzt": "7700.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.021.004",
+      "name_ru": "УЗИ легких",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ легких",
+          "price_text": "5 500,00",
+          "amount_kzt": "5500.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.022.004",
+      "name_ru": "УЗИ плевры и плевральной полости",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ плевры и плевральной полости",
+          "price_text": "6 600,00",
+          "amount_kzt": "6600.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.022.005",
+      "name_ru": "Рентгенография ребер",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография ребер",
+          "price_text": "5 500,00",
+          "amount_kzt": "5500.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.023.004",
+      "name_ru": "УЗИ мягких тканей",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ мягких тканей",
+          "price_text": "6 050,00",
+          "amount_kzt": "6050.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.023.005",
+      "name_ru": "Рентгенография грудины",
+      "match_status": "protocol_review",
+      "note": "Разные цены за одну и две проекции; нельзя выбрать без уточнения.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография грудины (1 проекция)",
+          "price_text": "4 400,00",
+          "amount_kzt": "4400.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        },
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография грудины (2 проекции)",
+          "price_text": "6 600,00",
+          "amount_kzt": "6600.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.024.004",
+      "name_ru": "УЗИ забрюшинного пространства",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ забрюшинного пространства",
+          "price_text": "7 700,00",
+          "amount_kzt": "7700.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.024.005",
+      "name_ru": "Рентгенография ключицы",
+      "match_status": "protocol_review",
+      "note": "В источнике одна проекция; в исходной услуге число не задано.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография ключицы (1 проекция)",
+          "price_text": "5 500,00",
+          "amount_kzt": "5500.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.025.004",
+      "name_ru": "УЗИ слюнных желез",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ слюнных желез",
+          "price_text": "5 500,00",
+          "amount_kzt": "5500.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.025.005",
+      "name_ru": "Рентгенография сердца с контрастированием пищевода",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.026.004",
+      "name_ru": "УЗИ придаточных пазух носа",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ придаточных пазух носа",
+          "price_text": "3 850,00",
+          "amount_kzt": "3850.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.026.005",
+      "name_ru": "Рентгенография гортани с контрастированием",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.027.005",
+      "name_ru": "Рентгеноскопия органов брюшной полости",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.028.004",
+      "name_ru": "УЗИ гинекологическое (трансабдоминальное)",
+      "match_status": "proposed_match",
+      "note": "Источник дополнительно указывает условие подготовки: полный мочевой пузырь.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ гинекологическое (трансабдоминальное) (при полном мочевом пузыре)",
+          "price_text": "9 900,00",
+          "amount_kzt": "9900.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.028.005",
+      "name_ru": "Обзорная рентгенография органов брюшной полости",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Обзорная рентгенография органов брюшной полости",
+          "price_text": "7 700,00",
+          "amount_kzt": "7700.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.029.004",
+      "name_ru": "УЗИ гинекологическое (трансвагинальное)",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ гинекологическое (трансвагинальное)",
+          "price_text": "9 900,00",
+          "amount_kzt": "9900.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.029.005",
+      "name_ru": "Спленопортография",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.030.004",
+      "name_ru": "Гистеросальпингография под контролем УЗИ",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Гистеросальпингография под контролем УЗИ",
+          "price_text": "33 000,00",
+          "amount_kzt": "33000.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.030.005",
+      "name_ru": "Непрямая возвратная спленография",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.031.004",
+      "name_ru": "УЗИ акушерское в 1 триместре беременности",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ акушерское в 1 триместре беременности",
+          "price_text": "13 200,00",
+          "amount_kzt": "13200.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.031.005",
+      "name_ru": "Рентгеноскопическое исследование пищевода с контрастированием",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.032.004",
+      "name_ru": "УЗИ акушерское во 2 - 3 триместре беременности",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ акушерское во 2 - 3 триместре беременности",
+          "price_text": "12 000,00",
+          "amount_kzt": "12000.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.032.005",
+      "name_ru": "Рентгеноскопическое исследование желудка с контрастированием (двойное контрастирование)",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.033.004",
+      "name_ru": "УЗИ в 3-4 D режиме",
+      "match_status": "protocol_review",
+      "note": "В прайсе специализированные 3D–5D исследования разных органов/сроков, а не универсальное УЗИ в 3–4D. Это варианты для уточнения, не взаимозаменяемый тариф.",
+      "offers": [
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/1-uzi-skrining-pri-beremennosti-v-3d-5d-hd-live-rodionova-es-bejsenbaeva-gd-cc3b6ad0",
+          "source_label": "1 УЗИ скрининг при беременности  в 3D- 5D/HD Live(Родионова ЕС,Бейсенбаева ГД)",
+          "source_category": null,
+          "price_text": "от 15 500 ₸",
+          "amount_kzt": "15500.00",
+          "price_kind": "from",
+          "detail_price_text": "15 500 ₸",
+          "detail_html_sha256": "18cf1a18b57fce946ce63e43431794ea97b05fe1a8bee269a2837cfb0af0be1f",
+          "detail_requires_price_confirmation": false
+        },
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/2-uzi-ploda-ii-skrining-v-sroke-19-21-6-dnej-2-skrining-ploda-3d-5d-bejsenbaeva-c6b979a6",
+          "source_label": "2 УЗИ плода II скрининг  в сроке 19-21.6 дней (2 скрининг) плода 3D - 5D (Бейсенбаева Г.Д.)",
+          "source_category": null,
+          "price_text": "от 23 500 ₸",
+          "amount_kzt": "23500.00",
+          "price_kind": "from",
+          "detail_price_text": "23 500 ₸",
+          "detail_html_sha256": "c647b36dd4375ee3360a688a250111af3e770074f16524c412cf0af601d776ef",
+          "detail_requires_price_confirmation": false
+        },
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/3-uzi-skrining-3d-5d-hd-live-po-beremennosti-na-apparate-ekspertnogo-urovnya-sam-dd10f57d",
+          "source_label": "3 УЗИ скрининг 3D- 5D/HD Live  по беременности на аппарате Экспертного уровня Samsung HERA Z20 в 30-34 недели (врач Бейсенбаева Г.Д. Родионова Е.С.)",
+          "source_category": null,
+          "price_text": "от 19 000 ₸",
+          "amount_kzt": "19000.00",
+          "price_kind": "from",
+          "detail_price_text": "19 000 ₸",
+          "detail_html_sha256": "892785e39f72a371a0236a6709693811fc0f263aa8098d150e3c6a890d64fa1c",
+          "detail_requires_price_confirmation": false
+        },
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/uzi-matki-yaichnikov-tv-ekspertnoe-3d-5d-vypolnyaet-rodionova-e-s-bejsenbaeva-g-c6b9799f",
+          "source_label": "УЗИ матки, яичников TV экспертное 3D-5D (выполняет Родионова Е.С.,Бейсенбаева Г.Д,Макенова М.В.)",
+          "source_category": null,
+          "price_text": "от 15 000 ₸",
+          "amount_kzt": "15000.00",
+          "price_kind": "from",
+          "detail_price_text": "15 000 ₸",
+          "detail_html_sha256": "3720221896d135abc5bf0639998a9f9eb63517c174838912fcb1c0e2c5a0dc99",
+          "detail_requires_price_confirmation": false
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.033.005",
+      "name_ru": "Дуоденография",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.034.004",
+      "name_ru": "Трансабдоминальная аспирация ворсин хориона под контролем УЗИ",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.034.005",
+      "name_ru": "Ирригоскопия/ирригография (двойное контрастирование)",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.035.004",
+      "name_ru": "Трансабдоминальный кордоцентез под контролем УЗИ",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.035.005",
+      "name_ru": "Дуоденография с релаксацией",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.036.004",
+      "name_ru": "Трансабдоминальный плацентоцентез под контролем УЗИ",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.036.005",
+      "name_ru": "Рентгеноскопия тонкой кишки с контрастированием",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.037.004",
+      "name_ru": "УЗИ одного сустава конечностей",
+      "match_status": "protocol_review",
+      "note": "Выбрать конкретный сустав и сторону; единая цена для любого сустава не подтверждена.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ тазобедренного сустава",
+          "price_text": "8 800,00",
+          "amount_kzt": "8800.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        },
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ коленного сустава",
+          "price_text": "8 800,00",
+          "amount_kzt": "8800.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        },
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ голеностопного сустава",
+          "price_text": "8 800,00",
+          "amount_kzt": "8800.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        },
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ плечевого сустава",
+          "price_text": "8 800,00",
+          "amount_kzt": "8800.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        },
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ локтевого сустава",
+          "price_text": "8 800,00",
+          "amount_kzt": "8800.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        },
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ лучезапястного сустава",
+          "price_text": "8 800,00",
+          "amount_kzt": "8800.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.037.005",
+      "name_ru": "Рентгенография костей плеча",
+      "match_status": "protocol_review",
+      "note": "В источнике две проекции; в исходной услуге число не задано.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография костей плеча (2 проекции)",
+          "price_text": "7 150,00",
+          "amount_kzt": "7150.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.038.005",
+      "name_ru": "Рентгенография локтевого сустава",
+      "match_status": "protocol_review",
+      "note": "В источнике две проекции; в исходной услуге число не задано.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография локтевого сустава (2 проекции)",
+          "price_text": "7 700,00",
+          "amount_kzt": "7700.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.039.005",
+      "name_ru": "Рентгенография плечевого сустава",
+      "match_status": "protocol_review",
+      "note": "В источнике две проекции; в исходной услуге число не задано.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография плечевого сустава (2 проекции)",
+          "price_text": "7 700,00",
+          "amount_kzt": "7700.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.040.005",
+      "name_ru": "Рентгенография кисти с захватом лучезапястного сустава",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография кисти с захватом лучезапястного сустава",
+          "price_text": "7 700,00",
+          "amount_kzt": "7700.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.041.005",
+      "name_ru": "Рентгенография пояснично-крестцового отдела позвоночника",
+      "match_status": "protocol_review",
+      "note": "В источнике две проекции; в исходной услуге число не задано.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография пояснично-крестцового отдела позвоночника (2 проекции)",
+          "price_text": "8 800,00",
+          "amount_kzt": "8800.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.042.005",
+      "name_ru": "Рентгенография пояснично-крестцового отдела позвоночника с функциональными пробами",
+      "match_status": "protocol_review",
+      "note": "В источнике четыре снимка; в исходной услуге число не задано.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография пояснично-крестцового отдела позвоночника с функциональными пробами (4 снимка)",
+          "price_text": "9 900,00",
+          "amount_kzt": "9900.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.043.004",
+      "name_ru": "УЗИ кисти",
+      "match_status": "protocol_review",
+      "note": "В прайсе УЗИ суставов кисти, а не всей кисти; объём требует уточнения.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ суставов кисти",
+          "price_text": "8 800,00",
+          "amount_kzt": "8800.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.043.005",
+      "name_ru": "Рентгенография костей таза и тазобедренных суставов",
+      "match_status": "protocol_review",
+      "note": "Разные цены за прямую и две проекции; нельзя выбрать без уточнения.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография костей таза и тазобедренных суставов в прямой проекции",
+          "price_text": "8 800,00",
+          "amount_kzt": "8800.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        },
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография костей таза и тазобедренных суставов (2 проекции)",
+          "price_text": "12 100,00",
+          "amount_kzt": "12100.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.044.004",
+      "name_ru": "УЗИ шейного отдела позвоночника",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ шейного отдела позвоночника",
+          "price_text": "8 800,00",
+          "amount_kzt": "8800.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.044.005",
+      "name_ru": "Рентгенография крестцово-подвздошных сочленений",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография крестцово-подвздошных сочленений",
+          "price_text": "7 700,00",
+          "amount_kzt": "7700.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.045.004",
+      "name_ru": "УЗИ поясничного отдела позвоночника",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ поясничного отдела позвоночника",
+          "price_text": "8 800,00",
+          "amount_kzt": "8800.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.045.005",
+      "name_ru": "Рентгенография бедренной кости",
+      "match_status": "protocol_review",
+      "note": "В источнике две проекции; в исходной услуге число не задано.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография бедренной кости (2 проекции)",
+          "price_text": "7 150,00",
+          "amount_kzt": "7150.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.046.004",
+      "name_ru": "Соноэластография щитовидной железы",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.046.005",
+      "name_ru": "Рентгенография костей голени",
+      "match_status": "protocol_review",
+      "note": "В источнике две проекции; в исходной услуге число не задано.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография костей голени (2 проекции)",
+          "price_text": "7 150,00",
+          "amount_kzt": "7150.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.047.004",
+      "name_ru": "Соноэластография молочной железы",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.048.004",
+      "name_ru": "Соноэластография печени",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.048.005",
+      "name_ru": "Рентгенография пальцев кисти/стопы",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография пальцев кисти/стопы",
+          "price_text": "6 050,00",
+          "amount_kzt": "6050.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.049.004",
+      "name_ru": "Соноэластография почек",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.049.005",
+      "name_ru": "Рентгенография стопы",
+      "match_status": "protocol_review",
+      "note": "В источнике две проекции; в исходной услуге число не задано.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография стопы (2 проекции)",
+          "price_text": "5 500,00",
+          "amount_kzt": "5500.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.050.004",
+      "name_ru": "Соноэластография женских половых органов",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.050.005",
+      "name_ru": "Рентгенография стоп в боковой проекции",
+      "match_status": "protocol_review",
+      "note": "Источник ограничен исследованием на плоскостопие.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография стоп в боковой проекции на плоскостопие",
+          "price_text": "5 500,00",
+          "amount_kzt": "5500.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.051.004",
+      "name_ru": "Соноэластография предстательной железы",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.051.005",
+      "name_ru": "Рентгеноскопический контроль репозиции и фиксации",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.052.004",
+      "name_ru": "Соноэластография периферических лимфоузлов",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.052.005",
+      "name_ru": "Ортопантомография",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.053.004",
+      "name_ru": "Соноэластография мягких тканей",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.053.005",
+      "name_ru": "Холангиохолецистография внутривенная",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.054.004",
+      "name_ru": "Интраоперационные ультразвуковые исследования",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.055.004",
+      "name_ru": "УЗИ желчного пузыря и протоков",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ желчного пузыря и протоков",
+          "price_text": "6 600,00",
+          "amount_kzt": "6600.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.055.005",
+      "name_ru": "Фистулохолангиография",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.056.004",
+      "name_ru": "УЗИ забрюшинных лимфатических узлов",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ забрюшинных лимфатических узлов",
+          "price_text": "6 050,00",
+          "amount_kzt": "6050.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.056.005",
+      "name_ru": "Обзорная урография",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Обзорная урография",
+          "price_text": "11 000,00",
+          "amount_kzt": "11000.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.057.004",
+      "name_ru": "УЗИ брюшной полости, малого таза (наличие жидкости)",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "УЗИ брюшной полости, малого таза (наличие жидкости)",
+          "price_text": "9 350,00",
+          "amount_kzt": "9350.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.058.004",
+      "name_ru": "Фибросканирование печени",
+      "match_status": "proposed_match",
+      "note": "Транзиентная эластография/фибросканирование: предложение сопоставления; орган и протокол подтвердить.",
+      "offers": [
+        {
+          "clinic": "Dea",
+          "source_url": "https://dea.kz/service/tranzientnaya-elastografiya-na-statsionarnom-apparate-fibroskan-ilivtouch-ft-900-c6b979b0",
+          "source_label": "Транзиентная эластография на стационарном аппарате  ФИБРОСКАН iLivtouch FT 9000",
+          "source_category": null,
+          "price_text": "от 10 000 ₸",
+          "amount_kzt": "10000.00",
+          "price_kind": "from",
+          "detail_price_text": "10 000 ₸",
+          "detail_html_sha256": "7632d20cea2752fa3fbba7710f0daad594e7df300c2c43fa73cbd951599363c9",
+          "detail_requires_price_confirmation": true
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.058.005",
+      "name_ru": "Урография внутривенная",
+      "match_status": "proposed_match",
+      "note": "Источник: внутривенная (экскреторная) урография.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Внутривенная (экскреторная) урография",
+          "price_text": "24 200,00",
+          "amount_kzt": "24200.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.059.005",
+      "name_ru": "Антеградная пиелоуретерография",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.060.005",
+      "name_ru": "Ретроградная пиелоуретерография",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.061.005",
+      "name_ru": "Цистография нисходящая",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.062.005",
+      "name_ru": "Цистография восходящая",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.063.005",
+      "name_ru": "Микционная цистоуретерография",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.064.005",
+      "name_ru": "Уретрография (нисходящая, восходящая)",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.065.005",
+      "name_ru": "Пневмоперитонеум, ретропневмоперитонеум",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.066.005",
+      "name_ru": "Фистулография",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.067.005",
+      "name_ru": "Гистеросальпингография",
+      "match_status": "proposed_match",
+      "note": "Взята рентгеновская ГСГ, не вариант под контролем УЗИ.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Гистеросальпингография под контролем рентгена",
+          "price_text": "36 000,00",
+          "amount_kzt": "36000.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.069.005",
+      "name_ru": "Рентгенография пазух носа",
+      "match_status": "protocol_review",
+      "note": "Разные цены за одну и две проекции; нельзя выбрать без уточнения.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография придаточных пазух носа (1 проекция)",
+          "price_text": "6 050,00",
+          "amount_kzt": "6050.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        },
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография придаточных пазух носа (2 проекции)",
+          "price_text": "7 700,00",
+          "amount_kzt": "7700.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.070.005",
+      "name_ru": "Рентгенография височных костей (по Стенверсу, Шюллеру, Майеру)",
+      "match_status": "protocol_review",
+      "note": "В прайсе только проекция по Шюллеру; Стенверс и Майер не подтверждены.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография височных костей (по Шюллеру)",
+          "price_text": "6 050,00",
+          "amount_kzt": "6050.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.071.005",
+      "name_ru": "Томография гортани",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.072.005",
+      "name_ru": "Томография носоглотки, пазух носа",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.073.005",
+      "name_ru": "Томография черепа",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.076.005",
+      "name_ru": "Лимфография",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.077.005",
+      "name_ru": "Фистулоангиография под контролем ЭОП",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.078.005",
+      "name_ru": "Дакриоцистография",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.080.005",
+      "name_ru": "Рентгенография орбит по Резе",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.081.005",
+      "name_ru": "Сиалография",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.082.005",
+      "name_ru": "Маммография (4 снимка)",
+      "match_status": "proposed_match",
+      "note": "В прайсе две проекции и четыре снимка; проверить протокол перед импортом.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Маммография в 2 проекциях (4 снимка)",
+          "price_text": "14 300,00",
+          "amount_kzt": "14300.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.084.005",
+      "name_ru": "Прицельная маммография (1 проекция)",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Прицельная маммография (1 проекция)",
+          "price_text": "9 900,00",
+          "amount_kzt": "9900.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.085.005",
+      "name_ru": "Дуктография (контрастирование млечных протоков)",
+      "match_status": "protocol_review",
+      "note": "Разные цены за одну и две молочные железы; исходная услуга не уточняет объём.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Дуктография (контрастирование млечных протоков одной молочной железы)",
+          "price_text": "19 800,00",
+          "amount_kzt": "19800.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        },
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Дуктография (контрастирование млечных протоков двух молочных желез)",
+          "price_text": "27 500,00",
+          "amount_kzt": "27500.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.086.005",
+      "name_ru": "Пункционная/аспирационная биопсия под стереотаксическим контролем",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.087.005",
+      "name_ru": "Продольная томография органов грудной клетки",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.089.005",
+      "name_ru": "Томография костей и суставов",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.090.005",
+      "name_ru": "Томография позвоночника",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.092.005",
+      "name_ru": "Рентгеновская денситометрия всего скелета",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.093.005",
+      "name_ru": "Контрастная бронхография",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.094.005",
+      "name_ru": "Рентгенография зуба внеротовая",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.095.005",
+      "name_ru": "Рентгенография лопатки",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография лопатки",
+          "price_text": "4 400,00",
+          "amount_kzt": "4400.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.096.005",
+      "name_ru": "Рентгенография костей предплечья",
+      "match_status": "protocol_review",
+      "note": "В источнике две проекции; в исходной услуге число не задано.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография костей предплечья (2 проекции)",
+          "price_text": "7 150,00",
+          "amount_kzt": "7150.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.097.005",
+      "name_ru": "Рентгенография кисти",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография кисти",
+          "price_text": "6 600,00",
+          "amount_kzt": "6600.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.098.005",
+      "name_ru": "Рентгенография крестцово-копчикового отдела",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография крестцово-копчикового отдела",
+          "price_text": "5 500,00",
+          "amount_kzt": "5500.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.099.005",
+      "name_ru": "Рентгенография тазобедренного сустава",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография тазобедренного сустава",
+          "price_text": "6 600,00",
+          "amount_kzt": "6600.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.100.005",
+      "name_ru": "Рентгенография коленного сустава (1 проекция)",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография коленного сустава (1 проекция)",
+          "price_text": "4 400,00",
+          "amount_kzt": "4400.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.101.005",
+      "name_ru": "Рентгенография коленного сустава (2 проекции)",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография коленного сустава (2 проекции)",
+          "price_text": "7 700,00",
+          "amount_kzt": "7700.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.102.005",
+      "name_ru": "Рентгенография голеностопного сустава (1 проекция)",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография голеностопного сустава (1 проекция)",
+          "price_text": "4 400,00",
+          "amount_kzt": "4400.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.103.005",
+      "name_ru": "Рентгенография голеностопного сустава (2 проекции)",
+      "match_status": "name_match",
+      "note": "Совпадение названия после нормализации пробелов, регистра и ё/е.",
+      "offers": [
+        {
+          "clinic": "Divera",
+          "source_url": "https://divera.kz/ru/service/price-list",
+          "source_label": "Рентгенография голеностопного сустава (2 проекции)",
+          "price_text": "6 600,00",
+          "amount_kzt": "6600.00",
+          "price_kind": "listed",
+          "detail_price_text": null
+        }
+      ],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.104.005",
+      "name_ru": "Рентгеновская денситометрия поясничного отдела позвоночника",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    },
+    {
+      "code": "C03.105.005",
+      "name_ru": "Рентгеновская денситометрия тазобедренных суставов",
+      "match_status": "not_found",
+      "note": "Соответствующая платная позиция в проверенных источниках не найдена.",
+      "offers": [],
+      "approved_tariff_paid_kzt": null
+    }
+  ]
+}
