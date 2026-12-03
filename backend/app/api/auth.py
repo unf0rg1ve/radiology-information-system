@@ -67,7 +67,7 @@ async def logout(
     db: AsyncSession = Depends(get_db),
     current_user: UserMe = Depends(get_current_user),
 ):
-    """Минимальный logout: записывает LOGOUT в audit_log. Токен не инвалидируется (см. SECURITY_AUDIT.md)."""
+    """Минимальный logout: записывает LOGOUT в audit_log. Токен не инвалидируется (см. docs/SECURITY_AUDIT.md)."""
     audit = AuditLog(
         entity_type="User",
         entity_id=current_user.id,
@@ -86,7 +86,7 @@ async def refresh_placeholder():
     """Refresh tokens не реализованы в MVP — JWT живёт 8 часов (ACCESS_TOKEN_EXPIRE_MINUTES=480).
 
     Для полноценной реализации нужна отдельная таблица refresh_tokens (или поле в users),
-    эндпоинт выдачи пары access/refresh, их хранение и ротация. См. ARCHITECTURE_DECISIONS.md.
+    эндпоинт выдачи пары access/refresh, их хранение и ротация. См. docs/ARCHITECTURE_DECISIONS.md.
     """
     raise HTTPException(
         status_code=status.HTTP_501_NOT_IMPLEMENTED,

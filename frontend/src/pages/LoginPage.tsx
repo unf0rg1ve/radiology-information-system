@@ -65,7 +65,7 @@ export const LoginPage: React.FC = () => {
           }}>
             <MedicineBoxOutlined />
           </div>
-          <Title level={3} style={{ margin: 0, color: 'var(--c-text)' }}>RIS MVP</Title>
+          <Title level={3} style={{ margin: 0, color: 'var(--c-text)' }}>{t('app.title')}</Title>
           <Text type="secondary" style={{ fontSize: 13 }}>{t('app.subtitle')}</Text>
           <Text type="secondary" style={{ fontSize: 11 }}>Республика Казахстан</Text>
         </Space>
@@ -91,9 +91,6 @@ export const LoginPage: React.FC = () => {
           </Form.Item>
         </Form>
 
-        <div style={{ marginTop: 24, textAlign: 'center' }}>
-          <Text type="secondary" style={{ fontSize: 11 }}>Демо: admin / admin123</Text>
-        </div>
         <div style={{ marginTop: 16, textAlign: 'center' }}>
           <Space size="small">
             <Button size="small" type={i18n.language === 'ru' ? 'primary' : 'text'}

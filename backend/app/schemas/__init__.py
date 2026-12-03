@@ -10,7 +10,6 @@ from app.schemas.diagnosis_icd import DiagnosisICDResponse
 from app.schemas.protocol_template import ProtocolTemplateResponse
 from app.schemas.ai import (
     AIDraftRequest, AIDraftResponse,
-    AIIcd10Request, AIIcd10Response,
     AIHealthResponse,
 )
 
@@ -26,6 +25,5 @@ __all__ = [
     "ArchiveQueueResponse",
     "ArchiveLogResponse",
     "AIDraftRequest", "AIDraftResponse",
-    "AIIcd10Request", "AIIcd10Response",
     "AIHealthResponse",
 ]

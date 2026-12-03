@@ -5,6 +5,7 @@ from app.models.order import Order
 from app.models.appointment import Appointment
 from app.models.study import Study
 from app.models.report import Report
+from app.models.report_embedding import ReportEmbedding
 from app.models.service import Service
 from app.models.diagnosis_icd import DiagnosisICD
 from app.models.device import Device
@@ -25,6 +26,7 @@ __all__ = [
     "Appointment",
     "Study",
     "Report",
+    "ReportEmbedding",
     "Service",
     "DiagnosisICD",
     "Device",

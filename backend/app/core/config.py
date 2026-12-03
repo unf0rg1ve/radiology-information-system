@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     APP_VERSION: str = "1.0.0"
     ENVIRONMENT: str = "development"
     DEBUG: bool = False
+    APP_TIMEZONE: str = os.environ.get("APP_TIMEZONE", "Asia/Almaty")
 
     SECRET_KEY: str = os.environ.get("SECRET_KEY", "")
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 480
@@ -27,6 +28,7 @@ class Settings(BaseSettings):
 
     ARCHIVE_PATH: str = os.environ.get("ARCHIVE_PATH", "/cold_data/archive")
     OLLAMA_URL: str = os.environ.get("OLLAMA_URL", "http://ollama:11434")
+    EMBEDDING_MODEL: str = os.environ.get("EMBEDDING_MODEL", "embeddinggemma")
     # Fernet key for encrypting provider API keys in the database. Never use a model key here.
     AI_ENCRYPTION_KEY: str = os.environ.get("AI_ENCRYPTION_KEY", "")
 

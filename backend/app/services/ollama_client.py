@@ -11,26 +11,18 @@ settings = get_settings()
 OLLAMA_URL = settings.OLLAMA_URL.rstrip("/")
 
 SYSTEM_PROMPT = (
-    "Ты — ассистент врача-радиолога. Твоя задача — помочь написать медицинское заключение "
-    "по результатам радиологического исследования. Отвечай на русском языке, "
-    "используй профессиональную медицинскую терминологию. "
-    "Будь краток, точен и структурирован."
+    "Ты — помощник врача-радиолога по оформлению текста наблюдений, уже введённых врачом. "
+    "Не интерпретируй снимки, не ставь диагноз, не формулируй медицинский вывод "
+    "и не предлагай коды МКБ-10. Отвечай по-русски и не добавляй факты."
 )
 
 DRAFT_PROMPT_TEMPLATE = (
-    "Напиши заключение радиолога по следующим данным:\n"
+    "Помоги структурировать только текст описания наблюдений врача. "
+    "Не пиши заключение, вывод или диагноз.\n"
     "Модальность: {modality}\n"
     "Область исследования: {body_part}\n"
     "Клинические заметки: {clinical_notes}\n\n"
-    "Формат ответа:\n"
-    "Описание: [подробное описание]\n"
-    "Заключение: [итоговое заключение]"
-)
-
-ICD10_PROMPT_TEMPLATE = (
-    "На основе следующего заключения радиолога предложи наиболее подходящие "
-    "коды МКБ-10 (до 3 вариантов). Ответь в формате: код — описание\n\n"
-    "Заключение: {conclusion_text}"
+    "Верни только структурированный текст описания наблюдений врача."
 )
 
 
@@ -69,20 +61,6 @@ async def generate_draft(
         clinical_notes=clinical_notes or "не указаны",
     )
     return await _call_ollama(prompt, system=SYSTEM_PROMPT, max_tokens=1024)
-
-
-async def suggest_icd10(conclusion_text: str) -> list[dict]:
-    prompt = ICD10_PROMPT_TEMPLATE.format(conclusion_text=conclusion_text)
-    result = await _call_ollama(prompt, system=SYSTEM_PROMPT, max_tokens=512)
-    if not result:
-        return []
-    suggestions = []
-    for line in result.split("\n"):
-        line = line.strip()
-        if " — " in line:
-            parts = line.split(" — ", 1)
-            suggestions.append({"code": parts[0].strip(), "description": parts[1].strip()})
-    return suggestions
 
 
 async def health_check() -> bool:

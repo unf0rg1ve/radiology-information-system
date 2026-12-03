@@ -3,7 +3,9 @@ but audit records contain only a SHA-256 digest and operational metadata.
 """
 import hashlib
 import logging
+import time
 from cryptography.fernet import Fernet, InvalidToken
+import httpx
 from httpx import AsyncClient, Timeout
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -139,6 +141,8 @@ async def generate(db: AsyncSession, *, user_id, module: str, prompt: str,
     """Call selected model; input_material is hashed but never persisted/logged."""
     config = None
     success = False
+    error_code = None
+    started = time.perf_counter()
     try:
         config = await _active_provider(db)
         result = await _send(config, prompt, system, max_tokens)
@@ -146,19 +150,25 @@ async def generate(db: AsyncSession, *, user_id, module: str, prompt: str,
             raise RuntimeError("Модель вернула пустой ответ")
         success = True
         return result
+    except Exception as exc:
+        error_code = type(exc).__name__[:80]
+        raise
     finally:
         # Intentionally exclude patient identifiers, report text, prompts and model output.
         # Only a one-way digest is stored to support operational audit without retaining PHI.
         await log_request(db, user_id=user_id, module=module, input_material=input_material,
-                          success=success, provider_config_id=config.id if config else None)
+                          success=success, provider_config_id=config.id if config else None,
+                          duration_ms=round((time.perf_counter() - started) * 1000), error_code=error_code)
 
 
 async def log_request(db: AsyncSession, *, user_id, module: str, input_material: str,
-                      success: bool, provider_config_id=None) -> None:
+                      success: bool, provider_config_id=None, duration_ms: int | None = None,
+                      error_code: str | None = None) -> None:
     """Persist operational metadata only; never pass prompt/output/PHI here."""
     db.add(AIRequestLog(
         user_id=user_id, provider_config_id=provider_config_id, module=module,
         input_hash=hashlib.sha256(input_material.encode("utf-8")).hexdigest(), success=success,
+        duration_ms=duration_ms, error_code=error_code,
     ))
     await db.flush()
 
@@ -178,18 +188,53 @@ async def health(db: AsyncSession) -> tuple[bool, str]:
         return False, ""
 
 
-async def test_provider(db: AsyncSession, *, row_id, user_id) -> tuple[bool, str]:
+def _connection_error_message(exc: Exception) -> str:
+    """Return useful but credential-safe diagnostics for provider connection failures."""
+    if isinstance(exc, httpx.HTTPStatusError):
+        status = exc.response.status_code
+        if status in (401, 403):
+            return f"Провайдер отклонил API-ключ или доступ (HTTP {status})."
+        if status == 404:
+            return "Не найдена модель или адрес API (HTTP 404). Проверьте название модели и API URL."
+        if status == 429:
+            return "Провайдер ограничил запрос: проверьте квоту, лимит запросов или баланс (HTTP 429)."
+        if status == 400:
+            return "Провайдер отклонил параметры запроса (HTTP 400). Проверьте модель и настройки подключения."
+        return f"Провайдер вернул ошибку HTTP {status}."
+    if isinstance(exc, httpx.TimeoutException):
+        return "Истекло время ожидания ответа провайдера."
+    if isinstance(exc, httpx.ConnectError):
+        return "Не удалось подключиться к API URL. Проверьте адрес, доступность сервера и сеть."
+    if isinstance(exc, ValueError):
+        return str(exc)
+    return f"Проверка завершилась ошибкой ({type(exc).__name__}). Подробности доступны в журнале сервера."
+
+
+async def test_provider(db: AsyncSession, *, row_id, user_id) -> tuple[bool, str, str | None]:
     config = await db.get(AIProviderConfig, row_id)
     message = "Проверка соединения. Верни только OK."
     success = False
+    error_code = None
+    error_message = None
+    started = time.perf_counter()
     try:
-        if not config or not config.is_active:
-            raise RuntimeError("Провайдер не найден или отключён")
-        answer = await _send(config, message, "Проверка доступности подключения.", 24)
-        success = bool(answer)
-        return success, config.model if success else ""
-    except Exception:
-        return False, ""
+        if not config:
+            error_code = "ProviderNotFound"
+            error_message = "Подключение не найдено. Сохраните настройки и повторите проверку."
+        elif not config.is_active:
+            error_code = "ProviderInactive"
+            error_message = "Подключение отключено. Включите его и повторите проверку."
+        else:
+            answer = await _send(config, message, "Проверка доступности подключения.", 24)
+            success = bool(answer)
+        if config and config.is_active and not success and not error_message:
+            error_code = "EmptyResponse"
+            error_message = "Модель ответила пустым сообщением. Проверьте название модели и доступ к ней."
+    except Exception as exc:
+        error_code = type(exc).__name__[:80]
+        error_message = _connection_error_message(exc)
     finally:
         await log_request(db, user_id=user_id, module="connection_test", input_material=message,
-                          success=success, provider_config_id=config.id if config else None)
+                          success=success, provider_config_id=config.id if config else None,
+                          duration_ms=round((time.perf_counter() - started) * 1000), error_code=error_code)
+    return success, config.model if success and config else "", error_message

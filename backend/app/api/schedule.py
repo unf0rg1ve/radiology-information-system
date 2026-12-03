@@ -1,8 +1,10 @@
 from uuid import UUID
 from datetime import datetime, date, time, timedelta, timezone
+from zoneinfo import ZoneInfo
 from fastapi import APIRouter, HTTPException, Depends, Query
 from sqlalchemy import select, and_, func
 from sqlalchemy.ext.asyncio import AsyncSession
+from app.core.config import get_settings
 from app.core.database import get_db
 from app.auth.rbac import registrar_only, any_authenticated, head_only
 from app.schemas.auth import UserMe
@@ -22,10 +24,30 @@ from app.services.access_control import can_view_order
 router = APIRouter(prefix="/schedule", tags=["Schedule"])
 
 
+def _app_timezone() -> ZoneInfo:
+    return ZoneInfo(get_settings().APP_TIMEZONE)
+
+
 def _as_utc(dt: datetime) -> datetime:
     if dt.tzinfo is None:
-        return dt.replace(tzinfo=timezone.utc)
+        dt = dt.replace(tzinfo=_app_timezone())
     return dt.astimezone(timezone.utc)
+
+
+def _validate_device_slot(device: Device, slot_start: datetime, slot_end: datetime) -> None:
+    """Validate a 30-minute calendar start in the diagnostic center's local time."""
+    app_tz = _app_timezone()
+    local_start = slot_start.astimezone(app_tz)
+    local_end = slot_end.astimezone(app_tz)
+    work_start = datetime.combine(local_start.date(), device.schedule_start or time(8, 0), tzinfo=app_tz)
+    work_end = datetime.combine(local_start.date(), device.schedule_end or time(18, 0), tzinfo=app_tz)
+
+    if local_start.date() != local_end.date() or local_start < work_start or local_end > work_end:
+        raise HTTPException(status_code=422, detail="Выберите время в пределах рабочего графика аппарата")
+
+    offset_seconds = (local_start - work_start).total_seconds()
+    if offset_seconds < 0 or offset_seconds % (30 * 60) != 0:
+        raise HTTPException(status_code=422, detail="Начало записи должно совпадать со свободным 30-минутным слотом")
 
 
 async def _check_device_downtime(
@@ -58,9 +80,9 @@ async def list_device_downtime(
         raise HTTPException(status_code=404, detail="Аппарат не найден")
     query = select(DeviceDowntime).where(DeviceDowntime.device_id == device_id)
     if date_from:
-        query = query.where(DeviceDowntime.ends_at >= datetime.combine(date_from, time.min, tzinfo=timezone.utc))
+        query = query.where(DeviceDowntime.ends_at >= datetime.combine(date_from, time.min, tzinfo=_app_timezone()).astimezone(timezone.utc))
     if date_to:
-        query = query.where(DeviceDowntime.starts_at < datetime.combine(date_to + timedelta(days=1), time.min, tzinfo=timezone.utc))
+        query = query.where(DeviceDowntime.starts_at < datetime.combine(date_to + timedelta(days=1), time.min, tzinfo=_app_timezone()).astimezone(timezone.utc))
     rows = (await db.execute(query.order_by(DeviceDowntime.starts_at))).scalars().all()
     return rows
 
@@ -131,8 +153,8 @@ async def get_slots(
     if not device:
         raise HTTPException(status_code=404, detail="Аппарат не найден")
     
-    start_dt = datetime.combine(date, time(0, 0), tzinfo=timezone.utc)
-    end_dt = start_dt + timedelta(days=1)
+    start_dt = datetime.combine(date, time(0, 0), tzinfo=_app_timezone()).astimezone(timezone.utc)
+    end_dt = datetime.combine(date + timedelta(days=1), time(0, 0), tzinfo=_app_timezone()).astimezone(timezone.utc)
     
     result = await db.execute(
         select(Appointment).where(
@@ -156,8 +178,8 @@ async def get_slots(
     
     # Generate time slots
     slots = []
-    current = datetime.combine(date, device.schedule_start or time(8, 0), tzinfo=timezone.utc)
-    end = datetime.combine(date, device.schedule_end or time(18, 0), tzinfo=timezone.utc)
+    current = datetime.combine(date, device.schedule_start or time(8, 0), tzinfo=_app_timezone())
+    end = datetime.combine(date, device.schedule_end or time(18, 0), tzinfo=_app_timezone())
     slot_duration = timedelta(minutes=30)  # Default slot duration
     
     while current + slot_duration <= end:
@@ -243,6 +265,7 @@ async def create_appointment(
     service = service_result.scalar_one_or_none()
     duration_min = service.duration_min if service and service.duration_min else 30
     actual_slot_end = slot_start + timedelta(minutes=duration_min)
+    _validate_device_slot(device, slot_start, actual_slot_end)
     await _check_device_downtime(db, data.device_id, slot_start, actual_slot_end)
 
     # Check for double booking using actual duration
@@ -296,8 +319,9 @@ async def create_appointment(
                 patient = order.patient
                 # Форматы дат по DICOM: YYYYMMDD
                 birth_date = patient.birth_date.strftime("%Y%m%d") if patient.birth_date else ""
-                sched_date = slot_start.strftime("%Y%m%d")
-                sched_time = slot_start.strftime("%H%M%S")
+                scheduled_local = slot_start.astimezone(_app_timezone())
+                sched_date = scheduled_local.strftime("%Y%m%d")
+                sched_time = scheduled_local.strftime("%H%M%S")
 
                 await orthanc_adapter.publish_mwl(
                     accession_number=order.accession_number,
@@ -366,6 +390,13 @@ async def update_appointment(
         raise HTTPException(status_code=422, detail="Нельзя перенести запись на прошедшее время")
     if slot_end <= slot_start:
         raise HTTPException(status_code=422, detail="Время окончания записи должно быть позже времени начала")
+    if slot_end - slot_start != appointment.slot_end - appointment.slot_start:
+        raise HTTPException(status_code=422, detail="Длительность исследования нельзя менять при переносе")
+
+    device = await db.get(Device, appointment.device_id)
+    if not device:
+        raise HTTPException(status_code=404, detail="Аппарат не найден")
+    _validate_device_slot(device, slot_start, slot_end)
     await _check_device_downtime(db, appointment.device_id, slot_start, slot_end)
 
     # Проверяем конфликт с другими записями (исключая текущую)

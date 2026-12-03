@@ -50,8 +50,10 @@ export const ReportEditPage: React.FC = () => {
   const [issuing, setIssuing] = useState(false);
   const [aiGenerating, setAiGenerating] = useState(false);
   const [aiReviewing, setAiReviewing] = useState(false);
+  const [aiOperation, setAiOperation] = useState('');
+  const [aiDraftPreview, setAiDraftPreview] = useState<{ description_text: string } | null>(null);
+  const aiAbortRef = useRef<AbortController | null>(null);
   const [aiIssues, setAiIssues] = useState<any[]>([]);
-  const [aiIcdSuggestions, setAiIcdSuggestions] = useState<any[]>([]);
   const [dictationTarget, setDictationTarget] = useState<'description' | 'conclusion'>('description');
   const [viewerVisible, setViewerVisible] = useState(false);
   const { user } = useAuthStore();
@@ -205,6 +207,7 @@ export const ReportEditPage: React.FC = () => {
     try {
       const values = form.getFieldsValue(true);
       setAiReviewing(true);
+      setAiOperation('Проверка заключения перед подписанием');
       let reviewComments: any[] = [];
       try {
         const review = await aiApi.review({
@@ -222,7 +225,7 @@ export const ReportEditPage: React.FC = () => {
           okText: 'Продолжить без проверки', cancelText: 'Отмена', onOk: () => resolve(true), onCancel: () => resolve(false),
         }));
         if (!proceed) return;
-      } finally { setAiReviewing(false); }
+      } finally { setAiReviewing(false); setAiOperation(''); }
       if (reviewComments.length) {
         const proceed = await new Promise<boolean>((resolve) => Modal.confirm({
           title: `ИИ-проверка: замечаний ${reviewComments.length}`,
@@ -264,7 +267,11 @@ export const ReportEditPage: React.FC = () => {
 
   const generateAiDraft = async () => {
     if (readonly || !orderInfo) return;
+    aiAbortRef.current?.abort();
+    const controller = new AbortController();
+    aiAbortRef.current = controller;
     setAiGenerating(true);
+    setAiOperation('Формирование черновика заключения');
     try {
       const res = await aiApi.draft({
         clinical_notes: orderInfo.clinical_notes,
@@ -272,14 +279,12 @@ export const ReportEditPage: React.FC = () => {
         body_part: orderInfo.body_part,
         template_id: selectedTemplateId || undefined,
       });
-      const { description_text, conclusion_text } = res.data;
-      if (description_text) form.setFieldValue('description_text', description_text);
-      if (conclusion_text) form.setFieldValue('conclusion_text', conclusion_text);
-      message.success('Черновик сгенерирован AI');
+      const { description_text } = res.data;
+      setAiDraftPreview({ description_text: description_text || '' });
     } catch (error: any) {
-      message.error(error.response?.data?.detail || 'AI сервис недоступен');
+      if (error?.code !== 'ERR_CANCELED') message.error(error.response?.data?.detail || 'AI сервис недоступен');
     } finally {
-      setAiGenerating(false);
+      if (!controller.signal.aborted) { setAiGenerating(false); setAiOperation(''); }
     }
   };
 
@@ -587,9 +592,22 @@ export const ReportEditPage: React.FC = () => {
             >
               AI Черновик
               </Button>
+              {aiGenerating && <Button size="small" onClick={() => { aiAbortRef.current?.abort(); setAiGenerating(false); setAiOperation(''); }}>Отменить запрос</Button>}
               </Space>
+              {aiOperation && <Alert type="info" showIcon message={`ИИ: ${aiOperation}`} description="Результат будет показан для подтверждения и не изменит заключение автоматически." style={{ marginTop: 8 }} />}
               <Text type="secondary" style={{ display: 'block', marginTop: 6, fontSize: 11 }}>ИИ-сгенерированный текст нужно проверить и отредактировать. Он не сохраняется и не подписывается автоматически.</Text>
             </div>
+            <Modal title="Предпросмотр AI-черновика" open={!!aiDraftPreview} okText="Вставить в описание" cancelText="Отмена"
+              onCancel={() => setAiDraftPreview(null)} onOk={() => {
+                if (aiDraftPreview) {
+                  if (aiDraftPreview.description_text) form.setFieldValue('description_text', aiDraftPreview.description_text);
+                }
+                setAiDraftPreview(null); message.success('AI-предложение вставлено в описание для редактирования');
+              }} width={760}>
+              <Alert type="warning" showIcon message="AI-предложение для раздела описания"
+                description="ИИ помогает оформить текст наблюдений врача. Медицинский вывод и диагноз формулирует только врач." />
+              <Typography.Paragraph><Text strong>Описание исследования</Text><br />{aiDraftPreview?.description_text || '—'}</Typography.Paragraph>
+            </Modal>
             {report?.content_hash && (
               <>
                 <Divider />
@@ -651,21 +669,9 @@ export const ReportEditPage: React.FC = () => {
                 filterOption={(input, option) => (option?.label ?? '').toLowerCase().includes(input.toLowerCase())}
               />
             </Form.Item>
-            <Button block loading={aiGenerating} disabled={readonly || !form.getFieldValue('conclusion_text')}
-              onClick={async () => {
-                setAiGenerating(true);
-                try { const response = await aiApi.icd10({ conclusion_text: form.getFieldValue('conclusion_text') || '' }); setAiIcdSuggestions(response.data.suggestions || []); }
-                catch (error: any) { message.error(error.response?.data?.detail || 'Не удалось подобрать коды'); }
-                finally { setAiGenerating(false); }
-              }}>Предложить коды МКБ-10 с помощью ИИ</Button>
-            {aiIcdSuggestions.length > 0 && <Alert type="info" showIcon message="Варианты ИИ — код выбирает врач"
-              description={<Space direction="vertical" style={{ width: '100%' }}>{aiIcdSuggestions.map((item: any) => <Space key={item.code} wrap>
-                <Tag>{item.code}</Tag><Text>{item.description}</Text><Text type="secondary">{item.rationale}</Text>
-                <Button size="small" disabled={readonly} onClick={() => {
-                  const current = form.getFieldValue('diagnosis_icd_codes') || [];
-                  if (!current.includes(item.code)) form.setFieldValue('diagnosis_icd_codes', [...current, item.code]);
-                }}>Выбрать</Button>
-              </Space>)}</Space>} style={{ marginTop: 12 }} />}
+            <Text type="secondary" style={{ display: 'block', marginBottom: 12 }}>
+              Диагноз и код МКБ-10 выбирает врач. ИИ не анализирует снимки и не предлагает диагнозы.
+            </Text>
             <Form.Item name="critical_finding" valuePropName="checked">
               <Checkbox disabled={readonly}>Критическая находка</Checkbox>
             </Form.Item>

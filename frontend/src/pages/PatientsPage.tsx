@@ -45,6 +45,7 @@ export const PatientsPage: React.FC = () => {
   const [historyLoading, setHistoryLoading] = useState(false);
   const [aiSummary, setAiSummary] = useState('');
   const [aiSummaryLoading, setAiSummaryLoading] = useState(false);
+  const [aiSummaryOperation, setAiSummaryOperation] = useState(false);
   const [form] = Form.useForm();
   const [editForm] = Form.useForm();
   const navigate = useNavigate();
@@ -128,12 +129,13 @@ export const PatientsPage: React.FC = () => {
   const loadAiSummary = async () => {
     if (!historyDrawer.patientId) return;
     setAiSummaryLoading(true);
+    setAiSummaryOperation(true);
     try {
       const response = await aiApi.patientSummary(historyDrawer.patientId);
       setAiSummary(response.data.summary || '');
     } catch (error: any) {
       message.error(error.response?.data?.detail || 'Не удалось подготовить сводку ИИ');
-    } finally { setAiSummaryLoading(false); }
+    } finally { setAiSummaryLoading(false); setAiSummaryOperation(false); }
   };
 
   const openEdit = (patient: any) => {
@@ -394,6 +396,8 @@ export const PatientsPage: React.FC = () => {
               <Button loading={aiSummaryLoading} onClick={loadAiSummary} style={{ marginBottom: 12 }}>
                 Сводка истории с помощью ИИ
               </Button>
+              {aiSummaryOperation && <Alert type="info" showIcon message="ИИ обрабатывает историю исследований"
+                description="Сводка будет показана как справочная подсказка и не заменяет врача." style={{ marginBottom: 12 }} />}
               {aiSummary && <Alert type="info" showIcon message="Сгенерировано ИИ — справочно, проверьте перед использованием"
                 description={aiSummary} style={{ marginBottom: 16 }} />}
               <List

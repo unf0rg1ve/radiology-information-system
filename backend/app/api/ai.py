@@ -1,5 +1,6 @@
 import json
 import re
+import httpx
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query
@@ -8,20 +9,25 @@ from sqlalchemy import case, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.auth.rbac import admin_only, any_authenticated, radiologist_only
+from app.core.config import get_settings
 from app.core.database import get_db
 from app.models.ai_provider import AIProviderConfig
 from app.models.order import Order
 from app.models.patient import Patient
 from app.models.protocol_template import ProtocolTemplate
 from app.models.report import Report
+from app.models.report_embedding import ReportEmbedding
 from app.models.user import User
 from app.models.ai_provider import AIRequestLog
 from app.schemas.auth import UserMe
 from app.services.access_control import apply_order_scope, visible_patient_predicate
 from app.services.ai_service import configure_provider, generate, health, log_request, provider_summary, test_provider
+from app.services.embedding_service import cosine_similarity, embed_text, rebuild_embeddings, report_text
 
 router = APIRouter(prefix="/ai", tags=["AI"])
-SYSTEM = "Ты — помощник врача-рентгенолога. Отвечай по-русски. Предложения носят справочный характер и требуют проверки врачом. Не добавляй факты, которых нет во входных данных."
+SYSTEM = ("Ты — помощник врача-рентгенолога по оформлению и поиску текста. Отвечай по-русски. "
+         "Не ставь диагноз, не выбирай и не предлагай коды МКБ-10, не формулируй медицинский вывод. "
+         "Не добавляй факты, которых нет во входных данных.")
 
 
 def _minimize_clinical_text(value: str | None) -> str:
@@ -56,10 +62,6 @@ class ReviewRequest(BaseModel):
     conclusion_text: str = ""
     structured_fields: dict = Field(default_factory=dict)
     template_id: UUID | None = None
-
-
-class ICDRequest(BaseModel):
-    conclusion_text: str = Field(..., min_length=4, max_length=10000)
 
 
 class SearchRequest(BaseModel):
@@ -108,19 +110,21 @@ async def draft(data: DraftRequest, db: AsyncSession = Depends(get_db), current_
     # Demographics, patient/order identifiers, DICOM tags and contact fields are intentionally excluded.
     minimized_notes = _minimize_clinical_text(data.clinical_notes)
     material = json.dumps({"notes": minimized_notes, "modality": data.modality or "", "body_part": data.body_part or ""}, ensure_ascii=False)
-    prompt = (f"Сформируй редактируемый черновик структурированного радиологического заключения. "
-              f"Не подписывай и не сохраняй его. Если данных недостаточно — не додумывай.\n{template_context}\n"
+    prompt = ("Подготовь редактируемый текст только для раздела «Описание исследования» на основе "
+              "наблюдений, которые ввёл врач. Не интерпретируй снимки, не формулируй медицинский вывод, "
+              "диагноз или код МКБ-10. Не подписывай и не сохраняй документ. Если данных недостаточно — "
+              f"не додумывай.\n{template_context}\n"
               f"Модальность: {data.modality or 'не указана'}\nОбласть: {data.body_part or 'не указана'}\n"
               f"Наблюдения врача: {minimized_notes or 'не указаны'}\n"
-              'Верни только JSON: {"description_text":"...","conclusion_text":"..."}')
+              'Верни только JSON: {"description_text":"..."}')
     raw = await _call_or_503(db, current_user=current_user, module="draft", prompt=prompt, input_material=material)
     try:
         parsed = json.loads(raw[raw.index("{"):raw.rindex("}") + 1])
     except (ValueError, json.JSONDecodeError):
-        parsed = {"description_text": raw, "conclusion_text": ""}
+        parsed = {"description_text": raw}
     return {"ai_generated": True, "requires_doctor_confirmation": True,
             "description_text": str(parsed.get("description_text", "")),
-            "conclusion_text": str(parsed.get("conclusion_text", ""))}
+            "conclusion_text": ""}
 
 
 @router.post("/review")
@@ -153,24 +157,6 @@ async def review(data: ReviewRequest, db: AsyncSession = Depends(get_db), curren
     return {"ai_generated": True, "requires_doctor_confirmation": True, "comments": comments}
 
 
-@router.post("/icd10")
-async def icd10(data: ICDRequest, db: AsyncSession = Depends(get_db), current_user: UserMe = Depends(radiologist_only)):
-    conclusion = _minimize_clinical_text(data.conclusion_text)
-    prompt = ("Предложи от 3 до 5 наиболее вероятных кодов МКБ-10 по заключению. "
-              "Не ставь диагноз и не выбирай код за врача. Ответ JSON-массив: [{code, description, rationale}].\n"
-              f"Заключение: {conclusion}")
-    raw = await _call_or_503(db, current_user=current_user, module="icd10", prompt=prompt,
-                             input_material=conclusion, max_tokens=700)
-    try:
-        parsed = json.loads(raw[raw.index("["):raw.rindex("]") + 1])
-    except (ValueError, json.JSONDecodeError):
-        parsed = []
-        for line in raw.splitlines():
-            match = re.match(r"\s*([A-Z]\d{2}(?:\.\d{1,2})?)\s*[—:-]\s*(.+)", line, re.I)
-            if match: parsed.append({"code": match.group(1), "description": match.group(2), "rationale": ""})
-    return {"ai_generated": True, "requires_doctor_confirmation": True, "suggestions": parsed[:5]}
-
-
 @router.get("/patients/{patient_id}/summary")
 async def patient_summary(patient_id: UUID, db: AsyncSession = Depends(get_db), current_user: UserMe = Depends(any_authenticated)):
     patient_query = select(Patient).where(Patient.id == patient_id)
@@ -198,6 +184,26 @@ async def patient_summary(patient_id: UUID, db: AsyncSession = Depends(get_db), 
 
 @router.post("/search")
 async def search(data: SearchRequest, db: AsyncSession = Depends(get_db), current_user: UserMe = Depends(any_authenticated)):
+    # Prefer local semantic retrieval. Only clinical text is sent to Ollama; patient identifiers are never included.
+    try:
+        query_vector = await embed_text(data.query)
+        semantic_query = select(ReportEmbedding, Report, Order, Patient).join(Report, ReportEmbedding.report_id == Report.id).join(Order, Report.order_id == Order.id).join(Patient, Order.patient_id == Patient.id)
+        if data.patient_id:
+            semantic_query = semantic_query.where(Order.patient_id == data.patient_id)
+            if current_user.role == "REFERRER" and not (await db.execute(select(Patient).where(Patient.id == data.patient_id, visible_patient_predicate(Patient.id, current_user, Patient.created_by)))).scalar_one_or_none():
+                raise HTTPException(status_code=404, detail="Пациент не найден")
+        semantic_query = apply_order_scope(semantic_query, current_user)
+        candidates = (await db.execute(semantic_query)).all()
+        ranked = sorted(((cosine_similarity(query_vector, embedding.vector), report, order, patient) for embedding, report, order, patient in candidates), key=lambda item: item[0], reverse=True)[:data.limit]
+        if ranked:
+            await log_request(db, user_id=current_user.id, module="search_semantic", input_material=data.query, success=True)
+            return {"ai_generated": True, "requires_doctor_confirmation": True, "search_mode": "semantic", "results": [
+                {"report_id": str(report.id), "date": report.created_at.date().isoformat(), "patient_name": f"{patient.last_name} {patient.first_name}",
+                 "modality": order.modality, "body_part": order.body_part, "conclusion": report.conclusion_text,
+                 "similarity": round(score, 4), "matched_terms": []}
+                for score, report, order, patient in ranked]}
+    except (httpx.HTTPError, ValueError, KeyError):
+        pass
     # Local lexical retrieval avoids sending free-text queries or patient identifiers to an external model.
     stopword_roots = ("покаж", "найд", "предыдущ", "исслед", "заключ", "эт", "пациент", "где", "упомин", "орган", "по", "для", "про")
     terms = [word for word in re.findall(r"[\w-]{3,}", data.query.lower())
@@ -230,11 +236,21 @@ async def search(data: SearchRequest, db: AsyncSession = Depends(get_db), curren
     query = apply_order_scope(query, current_user)
     rows = (await db.execute(query.order_by(relevance.desc(), Report.created_at.desc()).limit(data.limit))).all()
     await log_request(db, user_id=current_user.id, module="search", input_material=data.query + str(data.patient_id or ""), success=True)
-    return {"ai_generated": True, "requires_doctor_confirmation": True, "results": [
+    return {"ai_generated": True, "requires_doctor_confirmation": True, "search_mode": "lexical_fallback", "results": [
         {"report_id": str(report.id), "date": report.created_at.date().isoformat(), "patient_name": f"{patient.last_name} {patient.first_name}",
          "modality": order.modality, "body_part": order.body_part, "conclusion": report.conclusion_text,
          "matched_terms": [term for term, variants in term_groups.items() if any(variant in f"{report.description_text or ''} {report.conclusion_text or ''} {order.body_part or ''}".lower() for variant in variants)]}
         for report, order, patient in rows]}
+
+
+@router.post("/embeddings/rebuild")
+async def rebuild_report_embeddings(db: AsyncSession = Depends(get_db), current_user: UserMe = Depends(admin_only)):
+    try:
+        count = await rebuild_embeddings(db)
+    except Exception as exc:
+        await db.rollback()
+        raise HTTPException(status_code=503, detail="Локальная модель embeddinggemma недоступна") from exc
+    return {"success": True, "indexed": count, "model": get_settings().EMBEDDING_MODEL}
 
 
 @router.get("/providers")
@@ -251,7 +267,8 @@ async def ai_audit(limit: int = Query(default=100, ge=1, le=500), db: AsyncSessi
     rows = (await db.execute(query)).all()
     return [{"id": str(log.id), "user": user.login, "module": log.module, "input_hash": log.input_hash,
              "provider": provider.provider if provider else None, "model": provider.model if provider else None,
-             "success": log.success, "created_at": log.created_at}
+             "success": log.success, "duration_ms": log.duration_ms, "error_code": log.error_code,
+             "created_at": log.created_at}
             for log, user, provider in rows]
 
 
@@ -277,8 +294,8 @@ async def delete_provider(provider_id: UUID, db: AsyncSession = Depends(get_db),
 
 @router.post("/providers/{provider_id}/test")
 async def test_connection(provider_id: UUID, db: AsyncSession = Depends(get_db), current_user: UserMe = Depends(admin_only)):
-    available, model = await test_provider(db, row_id=provider_id, user_id=current_user.id)
-    return {"available": available, "model": model}
+    available, model, detail = await test_provider(db, row_id=provider_id, user_id=current_user.id)
+    return {"available": available, "model": model, "detail": detail}
 
 
 @router.get("/health")

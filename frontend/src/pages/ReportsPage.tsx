@@ -52,23 +52,32 @@ export const ReportsPage: React.FC = () => {
   const [filterDate, setFilterDate] = useState<[dayjs.Dayjs | null, dayjs.Dayjs | null] | null>(null);
   const [aiQuery, setAiQuery] = useState('');
   const [aiSearchResults, setAiSearchResults] = useState<any[]>([]);
+  const [aiSearchMode, setAiSearchMode] = useState<string | null>(null);
   const [aiSearchLoading, setAiSearchLoading] = useState(false);
   const [aiSearchDone, setAiSearchDone] = useState(false);
   const [aiSearchPatient, setAiSearchPatient] = useState<string | undefined>();
   const [aiPatientOptions, setAiPatientOptions] = useState<any[]>([]);
+  const [aiSearchOperation, setAiSearchOperation] = useState(false);
+  const aiSearchAbortRef = React.useRef<AbortController | null>(null);
 
   const runAiSearch = async () => {
     if (!aiQuery.trim()) return;
     setAiSearchLoading(true);
+    setAiSearchOperation(true);
+    aiSearchAbortRef.current?.abort();
+    const controller = new AbortController();
+    aiSearchAbortRef.current = controller;
     setAiSearchDone(false);
     setAiSearchResults([]);
+    setAiSearchMode(null);
     try {
-      const response = await aiApi.search({ query: aiQuery, patient_id: aiSearchPatient, limit: 10 });
+      const response = await aiApi.search({ query: aiQuery, patient_id: aiSearchPatient, limit: 10 }, { signal: controller.signal });
       setAiSearchResults(response.data.results || []);
+      setAiSearchMode(response.data.search_mode || null);
       setAiSearchDone(true);
     } catch (error: any) {
-      message.error(error.response?.data?.detail || 'Не удалось выполнить поиск');
-    } finally { setAiSearchLoading(false); }
+      if (error?.code !== 'ERR_CANCELED') message.error(error.response?.data?.detail || 'Не удалось выполнить поиск');
+    } finally { setAiSearchLoading(false); setAiSearchOperation(false); }
   };
 
   const fetchReports = async () => {
@@ -408,12 +417,20 @@ export const ReportsPage: React.FC = () => {
             }} onChange={setAiSearchPatient} /></Col>
           <Col><Button icon={<SearchOutlined />} loading={aiSearchLoading} onClick={runAiSearch}>Интеллектуальный поиск</Button></Col>
         </Row>
-        {aiSearchResults.length > 0 && <Alert type="info" showIcon message="Результаты интеллектуального поиска — совпадения и подсветка причин"
+        {aiSearchDone && aiSearchMode === 'semantic' && <Tag color="green" style={{ marginBottom: 12 }}>Семантический поиск: EmbeddingGemma через Ollama</Tag>}
+        {aiSearchDone && aiSearchMode === 'lexical_fallback' && <Alert type="warning" showIcon message="Выполнен резервный поиск по словам"
+          description="Локальная модель поиска недоступна либо ещё нет векторного индекса. Администратор может проверить Ollama и переиндексировать заключения." style={{ marginBottom: 12 }} />}
+        {aiSearchResults.length > 0 && <Alert type="info" showIcon message="Результаты интеллектуального поиска"
           description={<List size="small" dataSource={aiSearchResults} renderItem={(item: any) => <List.Item actions={[
             <Button size="small" onClick={() => navigate(`/reports/${item.report_id}/edit`)}>Открыть</Button>,
           ]}><List.Item.Meta title={`${item.date} · ${item.patient_name} · ${item.modality} ${item.body_part || ''}`}
-            description={<>{item.conclusion || 'Без текста заключения'}<div>Совпало: {(item.matched_terms || []).join(', ') || 'по контексту исследования'}</div></>} /></List.Item>} />}
+            description={<>{item.conclusion || 'Без текста заключения'}<div>{aiSearchMode === 'semantic'
+              ? `Коэффициент смысловой близости: ${Number(item.similarity ?? 0).toFixed(3)}`
+              : `Совпавшие слова: ${(item.matched_terms || []).join(', ') || '—'}`}</div></>} /></List.Item>} />}
           style={{ marginBottom: 12 }} />}
+        {aiSearchOperation && <Alert type="info" showIcon message="ИИ выполняет поиск по заключениям"
+          description="Результат будет показан как справочная выборка. Отменить поиск можно до завершения запроса."
+          action={<Button size="small" onClick={() => aiSearchAbortRef.current?.abort()}>Отменить</Button>} style={{ marginBottom: 12 }} />}
         {aiSearchDone && aiSearchResults.length === 0 && <Alert type="info" message="По запросу ничего не найдено" style={{ marginBottom: 12 }} />}
         <Row gutter={[12, 12]}>
           <Col xs={24} sm={12} md={6}>

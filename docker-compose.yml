@@ -33,6 +33,7 @@ services:
       CORS_ORIGINS: '["http://${HOST_IP:-localhost}:3000", "http://localhost:3000", "http://localhost:5173", "http://frontend:3000"]'
       ENVIRONMENT: development
       DEBUG: "true"
+      APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Almaty}
       ARCHIVE_PATH: /cold_data/archive
       ARCHIVE_AFTER_DAYS: "30"
       OLLAMA_URL: http://ollama:11434

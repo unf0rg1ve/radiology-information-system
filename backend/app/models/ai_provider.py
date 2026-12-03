@@ -1,5 +1,5 @@
 import uuid
-from sqlalchemy import Boolean, Column, DateTime, String, Text, ForeignKey
+from sqlalchemy import Boolean, Column, DateTime, Integer, String, Text, ForeignKey
 from sqlalchemy.dialects.postgresql import UUID
 from app.core.database import Base
 from app.core.utils import utc_now
@@ -29,4 +29,6 @@ class AIRequestLog(Base):
     module = Column(String(40), nullable=False, index=True)
     input_hash = Column(String(64), nullable=False)
     success = Column(Boolean, nullable=False)
+    duration_ms = Column(Integer, nullable=True)
+    error_code = Column(String(80), nullable=True)
     created_at = Column(DateTime(timezone=True), nullable=False, default=utc_now, index=True)

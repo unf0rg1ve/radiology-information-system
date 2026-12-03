@@ -33,7 +33,9 @@ export const SchedulePage: React.FC = () => {
   const [weekStart, setWeekStart] = useState(dayjs().startOf('day'));
   const [orders, setOrders] = useState<any[]>([]);
   const [bookModal, setBookModal] = useState<{ open: boolean; slot: any }>({ open: false, slot: null });
-  const [moveModal, setMoveModal] = useState<{ open: boolean; appointment: any; date: string; start: string; end: string } | null>(null);
+  const [moveModal, setMoveModal] = useState<{ open: boolean; appointment: any; date: string; start: string } | null>(null);
+  const [moveSlots, setMoveSlots] = useState<any[]>([]);
+  const [moveSlotsLoading, setMoveSlotsLoading] = useState(false);
   const [bookError, setBookError] = useState<string | null>(null);
   const [form] = Form.useForm();
   const today = dayjs().startOf('day');
@@ -106,6 +108,20 @@ export const SchedulePage: React.FC = () => {
     fetchOrders();
   }, []);
 
+  useEffect(() => {
+    if (!moveModal?.open || !selectedDevice) {
+      setMoveSlots([]);
+      return;
+    }
+    let cancelled = false;
+    setMoveSlotsLoading(true);
+    scheduleApi.slots({ device_id: selectedDevice, date: moveModal.date })
+      .then((response) => { if (!cancelled) setMoveSlots(response.data?.slots || []); })
+      .catch(() => { if (!cancelled) message.error('Не удалось загрузить свободные слоты'); })
+      .finally(() => { if (!cancelled) setMoveSlotsLoading(false); });
+    return () => { cancelled = true; };
+  }, [moveModal?.open, moveModal?.date, selectedDevice]);
+
   const handleBook = async (values: any) => {
     if (!bookModal.slot) return;
     setBookError(null);
@@ -144,10 +160,20 @@ export const SchedulePage: React.FC = () => {
 
   const handleMove = async () => {
     if (!moveModal) return;
+    const targetSlot = moveSlots.find((slot) =>
+      dayjs(slot.start).format('HH:mm') === moveModal.start && !slot.occupied && !slot.downtime,
+    );
+    if (!targetSlot) {
+      message.warning('Выберите свободный слот из расписания');
+      return;
+    }
     try {
+      const durationMs = dayjs(moveModal.appointment.slot_end).diff(dayjs(moveModal.appointment.slot_start));
+      const newStart = dayjs(targetSlot.start);
+      const newEnd = newStart.add(durationMs, 'millisecond');
       await scheduleApi.updateAppointment(moveModal.appointment.id, {
-        slot_start: `${moveModal.date}T${moveModal.start}`,
-        slot_end: `${moveModal.date}T${moveModal.end}`,
+        slot_start: newStart.toISOString(),
+        slot_end: newEnd.toISOString(),
       });
       message.success('Запись перенесена');
       setMoveModal(null);
@@ -344,8 +370,7 @@ export const SchedulePage: React.FC = () => {
                                 open: true,
                                 appointment: slot.appointment,
                                 date: dateStr,
-                                start: dayjs(slot.appointment?.slot_start || slot.start).format('HH:mm'),
-                                end: dayjs(slot.appointment?.slot_end || slot.end).format('HH:mm'),
+                                start: '',
                               })}>Перенести</Button>
                               <Button size="small" block type="text" danger style={{ fontSize: 10, padding: '2px 4px', height: 'auto', whiteSpace: 'normal', lineHeight: 1.2 }} onClick={() => handleCancelSlot(slot.appointment?.id)}>{t('schedule.cancel')}</Button>
                             </div>
@@ -422,21 +447,34 @@ export const SchedulePage: React.FC = () => {
 
       <Modal title="Перенести запись" open={moveModal?.open || false}
         onCancel={() => setMoveModal(null)}
-        onOk={handleMove}>
+        onOk={handleMove}
+        okButtonProps={{ disabled: !moveModal?.start || moveSlotsLoading }}>
         {moveModal && (
           <Form layout="vertical">
             <Form.Item label="Пациент">
               <Text strong>{moveModal.appointment.patient_name}</Text>
             </Form.Item>
             <Form.Item label="Новая дата">
-              <DatePicker value={dayjs(moveModal.date)} onChange={(d) => d && setMoveModal({ ...moveModal, date: d.format('YYYY-MM-DD') })} disabledDate={disabledPastDate} format="DD.MM.YYYY" />
+              <DatePicker value={dayjs(moveModal.date)} onChange={(d) => {
+                if (d) {
+                  setMoveSlots([]);
+                  setMoveModal({ ...moveModal, date: d.format('YYYY-MM-DD'), start: '' });
+                }
+              }} disabledDate={disabledPastDate} format="DD.MM.YYYY" />
             </Form.Item>
-            <Form.Item label="Новое время начала">
-              <DatePicker.TimePicker value={dayjs(`2000-01-01T${moveModal.start}`)} onChange={(t) => t && setMoveModal({ ...moveModal, start: t.format('HH:mm') })} format="HH:mm" />
+            <Form.Item label="Новое время начала" extra="Выберите свободный слот. Длительность исследования сохранится автоматически.">
+              <Select
+                value={moveModal.start || undefined}
+                loading={moveSlotsLoading}
+                placeholder="Выберите свободное время"
+                options={moveSlots
+                  .filter((slot) => !slot.occupied && !slot.downtime)
+                  .map((slot) => ({ value: dayjs(slot.start).format('HH:mm'), label: dayjs(slot.start).format('HH:mm') }))}
+                onChange={(start) => setMoveModal({ ...moveModal, start })}
+                notFoundContent={moveSlotsLoading ? 'Загрузка...' : 'Свободных слотов нет'}
+              />
             </Form.Item>
-            <Form.Item label="Новое время окончания">
-              <DatePicker.TimePicker value={dayjs(`2000-01-01T${moveModal.end}`)} onChange={(t) => t && setMoveModal({ ...moveModal, end: t.format('HH:mm') })} format="HH:mm" />
-            </Form.Item>
+            <Text type="secondary">Длительность: {dayjs(moveModal.appointment.slot_end).diff(dayjs(moveModal.appointment.slot_start), 'minute')} мин.</Text>
           </Form>
         )}
       </Modal>

@@ -65,6 +65,7 @@ pnpm-debug.log*
 tmp/
 temp/
 *.tmp
+docs/local-exam-materials/
 
 # Personal / practice files
 .vite/

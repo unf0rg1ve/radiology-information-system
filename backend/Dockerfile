@@ -2,9 +2,10 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN DEBIAN_FRONTEND=noninteractive apt-get update && apt-get install -y --no-install-recommends \
     gcc \
     libffi-dev \
+    tzdata \
     libpango-1.0-0 \
     libpangoft2-1.0-0 \
     && rm -rf /var/lib/apt/lists/*

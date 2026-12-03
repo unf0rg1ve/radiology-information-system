@@ -160,19 +160,18 @@ export const archiveApi = {
 };
 
 export const aiApi = {
-  draft: (data: { clinical_notes?: string; modality?: string; body_part?: string; template_id?: string }) =>
-    apiClient.post('/ai/draft', data),
-  icd10: (data: { conclusion_text: string }) =>
-    apiClient.post('/ai/icd10', data),
+  draft: (data: { clinical_notes?: string; modality?: string; body_part?: string; template_id?: string }, config?: { signal?: AbortSignal }) =>
+    apiClient.post('/ai/draft', data, config),
   review: (data: { description_text: string; conclusion_text: string; structured_fields: Record<string, unknown>; template_id?: string }) =>
     apiClient.post('/ai/review', data),
-  patientSummary: (patientId: string) => apiClient.get(`/ai/patients/${patientId}/summary`),
-  search: (data: { query: string; patient_id?: string; limit?: number }) => apiClient.post('/ai/search', data),
+  patientSummary: (patientId: string, config?: { signal?: AbortSignal }) => apiClient.get(`/ai/patients/${patientId}/summary`, config),
+  search: (data: { query: string; patient_id?: string; limit?: number }, config?: { signal?: AbortSignal }) => apiClient.post('/ai/search', data, config),
   providers: () => apiClient.get('/ai/providers'),
   audit: () => apiClient.get('/ai/audit'),
   saveProvider: (data: any) => apiClient.post('/ai/providers', data),
   deleteProvider: (id: string) => apiClient.delete(`/ai/providers/${id}`),
   testProvider: (id: string) => apiClient.post(`/ai/providers/${id}/test`),
+  rebuildEmbeddings: () => apiClient.post('/ai/embeddings/rebuild'),
   health: () => apiClient.get('/ai/health'),
 };
 

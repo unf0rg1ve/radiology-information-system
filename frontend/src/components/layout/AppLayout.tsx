@@ -194,7 +194,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
           {!collapsed && (
             <div>
               <div style={{ color: '#fff', fontSize: 16, fontWeight: 700, letterSpacing: 0.5 }}>
-                RIS MVP
+                {t('app.title')}
               </div>
               <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 10, marginTop: 2 }}>
                 {t('app.subtitle')}
@@ -202,7 +202,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
             </div>
           )}
           {collapsed && (
-            <div style={{ color: '#fff', fontSize: 18, fontWeight: 700 }}>R</div>
+            <div style={{ color: '#fff', fontSize: 18, fontWeight: 700 }}>Р</div>
           )}
         </div>
 
@@ -373,7 +373,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
           {children}
         </Content>
       </Layout>
-      <Drawer title="RIS MVP" placement="left" width={280} open={mobileMenuOpen}
+      <Drawer title={t('app.title')} placement="left" width={280} open={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)} styles={{ body: { padding: '8px 0' } }}>
         {menuItems.map(item => (
           <div key={item.key} onClick={() => handleMenuClick(item.key)}
